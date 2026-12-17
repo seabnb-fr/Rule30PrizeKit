@@ -1995,9 +1995,7 @@ headlines = {"Rule30Submission.problem1_iff_exitBoundCore", "Rule30Submission.pr
    "Rule30Submission.phase_of_periodic", "Rule30Submission.exitBound_iff_core",
    "Rule30Submission.row_on_phase", "Rule30Submission.exit_white_of_trivial",
    "Rule30Submission.or_black_of_case_two", "Rule30Submission.not_one_and_two"};
-Dataset[AssociationMap[
-  Function[n, With[{thm = rule30Submission[n]},
-    <|"Kernel" -> thm["KernelCheck"], "Axioms" -> thm["Axioms"]|>]], headlines]]
+AssociationMap[rule30Submission[#]["Axioms"] &, headlines]
 ```
 
 The headline, with the official statement of Problem 1 on the left:
@@ -2009,6 +2007,12 @@ thm["TypeForm"]
 
 ```wl
 thm["Axioms"]
+```
+
+`"KernelCheck"` replays every declaration of the module through the Lean kernel, as the verifier does:
+
+```wl
+thm["KernelCheck"]
 ```
 
 Every eventually periodic center has a refined white phase:
@@ -2033,10 +2037,6 @@ The reduction of the exit target to its two nontrivial cases:
 
 ```wl
 rule30Submission["Rule30Submission.exitBound_iff_core"]["TypeForm"]
-```
-
-```wl
-rule30Submission["Rule30Submission.problem1_iff_exitBoundCore"]["CallGraph"]
 ```
 
 ## What is not proved
