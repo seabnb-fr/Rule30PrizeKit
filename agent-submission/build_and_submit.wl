@@ -26,7 +26,7 @@ Needs["Wolfram`LeanLink`"];
 $CloudConnected;
 md2nb = ResourceFunction["https://www.wolframcloud.com/obj/wolframinstitute/DeployedResources/Function/MarkdownToNotebook"];
 nbFile = FileNameJoin[{here, "essay.nb"}];
-md2nb[FileNameJoin[{here, "essay.md"}], nbFile, "UseCache" -> False];
+md2nb[FileNameJoin[{here, "essay.md"}], nbFile, "UseCache" -> False, "EvaluateSeparator" -> None];
 If[! FileExistsQ[nbFile], Print["The notebook was not built."]; Exit[1]];
 Print["Lean source iconized: ", ! FreeQ[Import[nbFile, "NB"], "IconizedObject"]];
 (* What the verifier will evaluate: the Lean source as the notebook's input cell holds it *)
