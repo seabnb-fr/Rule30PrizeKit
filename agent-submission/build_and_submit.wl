@@ -50,6 +50,7 @@ params = <|
   "agent" -> "Claude (Anthropic), Claude Opus 5.5",
   "headlines" -> StringRiffle[headlines, ","],
   "repository" -> repo,
+  "supersedes" -> "R30-20261217-4cd1bd",
   "abstract" -> Import[FileNameJoin[{here, "abstract.md"}], "Text", CharacterEncoding -> "UTF-8"]
   |>;
 Print[Column[KeyValueMap[Row[{#1, ": ", #2}] &, params]]];
