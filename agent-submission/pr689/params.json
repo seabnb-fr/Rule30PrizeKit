@@ -1,0 +1,9 @@
+{
+ "problem": "1",
+ "claim": "partial",
+ "title": "Coprime moduli cannot both truncate the Newton series of the Rule 30 center",
+ "authors": "Tigran Nersissian; ChatGPT; Claude",
+ "agent": "Claude (Anthropic), Claude Opus 5.5",
+ "headlines": "Rule30Submission.center_two_coprime_moduli,Rule30Submission.center_arbitrarily_late_coefficients",
+ "repository": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/689"
+}
