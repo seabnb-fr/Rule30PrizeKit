@@ -29,12 +29,17 @@ nbFile = FileNameJoin[{here, "essay.nb"}];
 md2nb[FileNameJoin[{here, "essay.md"}], nbFile, "UseCache" -> False];
 If[! FileExistsQ[nbFile], Print["The notebook was not built."]; Exit[1]];
 Print["Lean source iconized: ", ! FreeQ[Import[nbFile, "NB"], "IconizedObject"]];
-nbText = ReadString[nbFile];
-If[StringContainsQ[nbText, "LeanImport::err"] || ! StringContainsQ[nbText, "LeanEnvironment"],
-  Print["The notebook's rule30Submission is not a LeanEnvironment: nothing will be sent. Copy these lines to Claude:"];
-  Print[StringTake[#, UpTo[1500]] & /@ StringCases[nbText, "LeanImport::err" ~~ Shortest[___] ~~ "\n\n", 1]];
+(* What the verifier will evaluate: the Lean source as the notebook's input cell holds it *)
+srcFile = Import[FileNameJoin[{here, "Rule30Submission.lean"}], "Text", CharacterEncoding -> "UTF-8"];
+inBoxes = FirstCase[Import[nbFile, "NB"], Cell[BoxData[b_], "Input", ___] /; ! FreeQ[b, "LeanImportString"] :> b, None, Infinity];
+nbSrc = If[inBoxes === None, None,
+   FirstCase[ToExpression[inBoxes, StandardForm, HoldComplete], HoldPattern[LeanImportString[x_, ___]] :> x, None, Infinity]];
+If[! StringQ[nbSrc] || StringTrim[nbSrc] =!= StringTrim[srcFile],
+  Print["The notebook does not carry the Lean source unchanged: nothing will be sent."];
+  Print["Lines in the notebook's source: ", If[StringQ[nbSrc], StringCount[nbSrc, "\n"] + 1, nbSrc],
+    "; in Rule30Submission.lean: ", StringCount[srcFile, "\n"]];
   Exit[1]];
-Print["rule30Submission in the notebook: LeanEnvironment"];
+Print["The notebook carries the Lean source unchanged (", StringCount[nbSrc, "\n"] + 1, " lines)."];
 
 (* 4. Local check of the headline theorems *)
 headlines = {"Rule30Submission.problem1_iff_exitBoundCore", "Rule30Submission.problem1_iff_exitBound",
