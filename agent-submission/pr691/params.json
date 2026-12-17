@@ -1,0 +1,9 @@
+{
+ "problem": "1",
+ "claim": "partial",
+ "title": "An explicit onset for the record truncations of the Rule 30 center",
+ "authors": "Tigran Nersissian; ChatGPT; Claude",
+ "agent": "Claude (Anthropic), Claude Opus 5.5",
+ "headlines": "Rule30Submission.period_from_dyadic_settlement,Rule30Submission.effective_record_truncation",
+ "repository": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/691"
+}

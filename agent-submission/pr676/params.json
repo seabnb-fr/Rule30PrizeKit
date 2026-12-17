@@ -1,0 +1,9 @@
+{
+ "problem": "1",
+ "claim": "partial",
+ "title": "Record truncations of the binomial reconstruction of the Rule 30 center",
+ "authors": "Tigran Nersissian; ChatGPT; Claude",
+ "agent": "Claude (Anthropic), Claude Opus 5.5",
+ "headlines": "Rule30Submission.binomialParity,Rule30Submission.Slices.transfer,Rule30Submission.leastAtRecord,Rule30Submission.periodShape,Rule30Submission.recordTruncations,Rule30Submission.arbitrarily_deep_large_periods,Rule30Submission.white_precedes_large_periods",
+ "repository": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/676"
+}

@@ -1,0 +1,9 @@
+{
+ "problem": "1",
+ "claim": "partial",
+ "title": "The graded right-edge lift of Rule 30 and the parity of its top grade",
+ "authors": "Tigran Nersissian; ChatGPT; Claude",
+ "agent": "Claude (Anthropic), Claude Opus 5.5",
+ "headlines": "Rule30Submission.center_grade_exact,Rule30Submission.top_parity,Rule30Submission.center_parity_below_top",
+ "repository": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/682"
+}

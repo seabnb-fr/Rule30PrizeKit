@@ -1,0 +1,9 @@
+{
+ "problem": "1",
+ "claim": "partial",
+ "title": "A Fibonacci budget bounds the Newton support of Rule 30 right rays",
+ "authors": "Tigran Nersissian; ChatGPT; Claude",
+ "agent": "Claude (Anthropic), Claude Opus 5.5",
+ "headlines": "Rule30Submission.supportBelowBudget,Rule30Submission.rightPeriodOfBudget",
+ "repository": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/684"
+}

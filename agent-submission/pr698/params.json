@@ -1,0 +1,9 @@
+{
+ "problem": "1",
+ "claim": "partial",
+ "title": "Exponential branching in the 18-column gate-trap relaxation of Rule 30",
+ "authors": "Tigran Nersissian; ChatGPT; Claude",
+ "agent": "Claude (Anthropic), Claude Opus 5.5",
+ "headlines": "Rule30Submission.reachable_branching,Rule30Submission.arbitrary_branching",
+ "repository": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/698"
+}

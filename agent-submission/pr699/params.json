@@ -1,0 +1,9 @@
+{
+ "problem": "1",
+ "claim": "partial",
+ "title": "Exact seed congruences for the GE2 gaps of Rule 30's zero-wall dynamics",
+ "authors": "Tigran Nersissian; ChatGPT; Claude",
+ "agent": "Claude (Anthropic), Claude Opus 5.5",
+ "headlines": "Rule30Submission.hasGap_iff,Rule30Submission.transition_iff",
+ "repository": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/699"
+}

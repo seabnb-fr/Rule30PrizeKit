@@ -1,0 +1,9 @@
+{
+ "problem": "1",
+ "claim": "partial",
+ "title": "Exact Newton orders of AND masks of Rule 30 right record diagonals",
+ "authors": "Tigran Nersissian; ChatGPT; Claude",
+ "agent": "Claude (Anthropic), Claude Opus 5.5",
+ "headlines": "Rule30Submission.exact_monomial_order,Rule30Submission.exact_anf_order,Rule30Submission.every_index_realized",
+ "repository": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/690"
+}

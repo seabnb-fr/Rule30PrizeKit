@@ -1,0 +1,9 @@
+{
+ "problem": "1",
+ "claim": "partial",
+ "title": "Pair-window collisions deep inside the Rule 30 light cone",
+ "authors": "Tigran Nersissian; ChatGPT; Claude",
+ "agent": "Claude (Anthropic), Claude Opus 5.5",
+ "headlines": "Rule30Submission.deep_pair_collision,Rule30Submission.no_tail_uniform_pair_update_deep,Rule30Submission.st_period",
+ "repository": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/692"
+}

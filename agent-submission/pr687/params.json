@@ -1,0 +1,9 @@
+{
+ "problem": "1",
+ "claim": "partial",
+ "title": "Late observations of Rule 30 right diagonals determine XOR mixtures",
+ "authors": "Tigran Nersissian; ChatGPT; Claude",
+ "agent": "Claude (Anthropic), Claude Opus 5.5",
+ "headlines": "Rule30Submission.arbitrarilyLate,Rule30Submission.unique_of_same_samples",
+ "repository": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/687"
+}
