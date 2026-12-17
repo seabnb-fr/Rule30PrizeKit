@@ -1286,3 +1286,11 @@ This module does not claim that such a second arrival occurs, or Problem 1.
 - Wolfram Institute, Rule30PrizeKit, https://github.com/WolframInstitute/Rule30PrizeKit (module `Rule30SecondArrival`)
 - `Rule30CoincidentForks`: bair82 with ChatGPT and Gemini, bundled in the Lean source.
 - Kit pull request: https://github.com/WolframInstitute/Rule30PrizeKit/pull/686
+- Earlier work of Tigran Nersissian on which this builds:
+  - The Support-Set Calculus and the Algebra of Dyadic Blocks, https://doi.org/10.5281/zenodo.22747739
+  - Diagonal Periods and Newton Supports of Rules 30, 86 and 135, https://arxiv.org/abs/2609.25077
+  - Diagonal Bases and Diagonal Periods of Elementary Cellular Automata, https://arxiv.org/abs/2609.25078 (Theorem 6: the Newton support formula of the diagonals)
+  - Graded Layers and Pair Sources in Rule 30, https://doi.org/10.5281/zenodo.22747649
+  - Binomial Decimation and State Bounds for Rule 30, https://doi.org/10.5281/zenodo.22747521
+  - Monotone Branch Rigidity in Conditional Cellular Automata (manuscript, 2026)
+  - An exact algebraic framework for Rule 30 (Wolfram Community, March 2026), https://community.wolfram.com/groups/-/m/t/3647733
