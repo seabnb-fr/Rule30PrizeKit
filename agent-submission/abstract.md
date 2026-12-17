@@ -4,4 +4,4 @@ What is new: the verifier's catalog has no exit target. `Rule30WhitePhaseComplex
 
 Method: Jen's uniqueness of the periodic column and Berlekamp–Massey complexity on a white phase give the reduction; the local rule over the two ticks after each return gives the row and the cases.
 
-Not claimed: either nontrivial case, or Problem 1.
+Not claimed: either nontrivial case, or Problem 1. On the phase that `strip` builds, the column-one and exit signals have difference streams of high linear complexity, so they are not eventually periodic there: each remaining case is a contradiction to derive, not a periodicity to find.

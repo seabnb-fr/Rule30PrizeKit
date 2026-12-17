@@ -8,7 +8,7 @@ What is new: the verifier's catalog has no exit target. `Rule30WhitePhaseComplex
 
 Method: Jen's uniqueness of the periodic column and Berlekamp–Massey complexity on a white phase give the reduction; the local rule over the two ticks after each return gives the row and the cases.
 
-Not claimed: either nontrivial case, or Problem 1.
+Not claimed: either nontrivial case, or Problem 1. On the phase that `strip` builds, the column-one and exit signals have difference streams of high linear complexity, so they are not eventually periodic there: each remaining case is a contradiction to derive, not a periodicity to find.
 
 ## The question
 
@@ -2041,7 +2041,7 @@ rule30Submission["Rule30Submission.problem1_iff_exitBoundCore"]["CallGraph"]
 
 ## What is not proved
 
-Neither nontrivial case is proved: when $c_1=1$, and when $c_1=0$ with $e\neq C(a+2)$, eventual periodicity of $k\mapsto A(a+kP,1)$ remains open, so Problem 1 remains open. A local model with alternating center and arbitrary exit signal satisfies the rule on sites $-2,\dots,2$ at every time, so these cases need information beyond the first two ticks after a return, from the single seed.
+Neither nontrivial case is proved, so Problem 1 remains open. Note what the target asks: on the phase that `strip` constructs, the column-one and exit signals have difference streams of high linear complexity, so they are not eventually periodic there. Proving `ExitBound` therefore means deriving a contradiction in each case, when $c_1=1$ and when $c_1=0$ with $e\neq C(a+2)$, not finding a periodicity. A local model with alternating center and arbitrary exit signal satisfies the rule on sites $-2,\dots,2$ at every time, so these cases need information beyond the first two ticks after a return, from the single seed.
 
 ## References
 
