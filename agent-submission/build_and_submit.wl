@@ -31,22 +31,22 @@ If[! FileExistsQ[nbFile], Print["The notebook was not built."]; Exit[1]];
 Print["Lean source iconized: ", ! FreeQ[Import[nbFile, "NB"], "IconizedObject"]];
 
 (* 4. Local check of the headline theorems *)
-headlines = {"Rule30Submission.exitBound_iff_core", "Rule30Submission.row_on_phase",
-   "Rule30Submission.exit_white_of_trivial", "Rule30Submission.or_black_of_case_two",
-   "Rule30Submission.not_one_and_two", "Rule30Submission.J_of_next_white",
-   "Rule30Submission.consistency_of_black_after"};
+headlines = {"Rule30Submission.problem1_iff_exitBoundCore", "Rule30Submission.problem1_iff_exitBound",
+   "Rule30Submission.phase_of_periodic", "Rule30Submission.exitBound_iff_core",
+   "Rule30Submission.row_on_phase", "Rule30Submission.exit_white_of_trivial",
+   "Rule30Submission.or_black_of_case_two", "Rule30Submission.not_one_and_two"};
 env = LeanImportString[Import[FileNameJoin[{here, "Rule30Submission.lean"}], "Text", CharacterEncoding -> "UTF-8"], "ProjectDir" -> kitDir];
 If[FailureQ[env], Print["LeanImportString failed: ", env]; Exit[1]];
 Do[Print[h, "  kernel: ", env[h]["KernelCheck"], "  axioms: ", env[h]["Axioms"]], {h, headlines}];
 
 (* 5. Submission, only after explicit consent *)
 utf8 = FromCharacterCode[ToCharacterCode[#, "UTF-8"]] &;
-repo = InputString["URL of your pull request to the kit (press Enter to use the fork branch): "];
-If[! StringStartsQ[repo, "http"], repo = "https://github.com/seabnb-fr/Rule30PrizeKit/tree/exit-phase"];
+repo = InputString["URL of your pull request to the kit (press Enter for #713): "];
+If[! StringStartsQ[repo, "http"], repo = "https://github.com/WolframInstitute/Rule30PrizeKit/pull/713"];
 params = <|
   "problem" -> "1", "claim" -> "partial",
-  "title" -> "The row on a refined white phase of a periodic Rule 30 center",
-  "authors" -> "Tigran Nersissian; Claude",
+  "title" -> "Problem 1 reduces to two cases of the exit bit on a refined white phase",
+  "authors" -> "Tigran Nersissian; Claude; ChatGPT",
   "agent" -> "Claude (Anthropic), Claude Opus 5.5",
   "headlines" -> StringRiffle[headlines, ","],
   "repository" -> repo,
