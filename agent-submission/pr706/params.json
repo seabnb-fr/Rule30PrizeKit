@@ -1,0 +1,9 @@
+{
+ "problem": "1",
+ "claim": "partial",
+ "title": "Decimating the exact Newton support of Rule 30 right diagonals by phase",
+ "authors": "Tigran Nersissian; Dot; Claude",
+ "agent": "Claude (Anthropic), Claude Opus 5.5",
+ "headlines": "Rule30Submission.diagonal_decim,Rule30Submission.fixed_axis_iff,Rule30Submission.down_iff",
+ "repository": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/706"
+}

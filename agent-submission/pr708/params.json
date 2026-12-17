@@ -1,0 +1,9 @@
+{
+ "problem": "1",
+ "claim": "partial",
+ "title": "Söderman's dyadic clock on the actual zero-wall orbit after a departure",
+ "authors": "Tigran Nersissian; Jimmy Söderman; Dot; Claude",
+ "agent": "Claude (Anthropic), Claude Opus 5.5",
+ "headlines": "Rule30Submission.actual_phase_persists,Rule30Submission.orbit_rounds,Rule30Submission.orbit_dyadic_clock,Rule30Submission.orbit_read_antiperiod_selects",
+ "repository": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/708"
+}

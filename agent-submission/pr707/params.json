@@ -1,0 +1,9 @@
+{
+ "problem": "1",
+ "claim": "partial",
+ "title": "Söderman's first departure from the alternating third, in the zero-wall dynamics",
+ "authors": "Tigran Nersissian; Jimmy Söderman; Dot; Claude",
+ "agent": "Claude (Anthropic), Claude Opus 5.5",
+ "headlines": "Rule30Submission.odd_departure,Rule30Submission.gray_fern_fails,Rule30Submission.odd_trace_requires_even_black",
+ "repository": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/707"
+}

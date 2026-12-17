@@ -1,0 +1,9 @@
+{
+ "problem": "1",
+ "claim": "partial",
+ "title": "One discrepancy decides the sparse order of a Rule 30 truncation",
+ "authors": "Tigran Nersissian; Dot; Claude",
+ "agent": "Claude (Anthropic), Claude Opus 5.5",
+ "headlines": "Rule30Submission.order_le_one_read,Rule30Submission.order_first_reset,Rule30Submission.older_agree_eventually",
+ "repository": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/705"
+}
