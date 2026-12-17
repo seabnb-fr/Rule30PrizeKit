@@ -29,6 +29,12 @@ nbFile = FileNameJoin[{here, "essay.nb"}];
 md2nb[FileNameJoin[{here, "essay.md"}], nbFile, "UseCache" -> False];
 If[! FileExistsQ[nbFile], Print["The notebook was not built."]; Exit[1]];
 Print["Lean source iconized: ", ! FreeQ[Import[nbFile, "NB"], "IconizedObject"]];
+nbText = ReadString[nbFile];
+If[StringContainsQ[nbText, "LeanImport::err"] || ! StringContainsQ[nbText, "LeanEnvironment"],
+  Print["The notebook's rule30Submission is not a LeanEnvironment: nothing will be sent. Copy these lines to Claude:"];
+  Print[StringTake[#, UpTo[1500]] & /@ StringCases[nbText, "LeanImport::err" ~~ Shortest[___] ~~ "\n\n", 1]];
+  Exit[1]];
+Print["rule30Submission in the notebook: LeanEnvironment"];
 
 (* 4. Local check of the headline theorems *)
 headlines = {"Rule30Submission.problem1_iff_exitBoundCore", "Rule30Submission.problem1_iff_exitBound",
