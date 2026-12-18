@@ -1,9 +1,28 @@
-import Std
+module
 
-/-! A five-periodic west tail cannot subsequently become white.
-The classification premise in the last theorem is supplied in the
-bi-infinite setting by Mateo Molina's Rule30RayEntropyAndDryCollapse (#728). -/
-namespace Rule30ResetTailObstruction
+public import Ruliology.CellularAutomata.Rule30Prize
+public import Ruliology.CellularAutomata.Rule30Realization
+
+/-! West tails of rule 30 rows: an all-black tail is white one step later, and a tail of the
+five-periodic stripe `00111` stays a shifted stripe at every later time, so it never turns white.
+
+A row is read westward: `r t j` is the cell `j` sites west of a fixed site at time `t`, and
+`IsWestRun r` is the rule 30 step for these cells. It holds for the orbit of every bi-infinite
+configuration (`evol_isWestRun`). Two rows have the same tail when they agree beyond some depth
+(`TailEq`). `stripe s` is `00111` repeated with phase `s`, and one step maps it to `stripe (s + 3)`
+(`stripe_step`). So a stripe tail persists (`stripe_future`, `evol_stripe_never_white`) and is
+never white (`stripe_not_white`); an all-black tail is white one step later (`black_next_white`).
+Hence a tail that is white at a later time `E`, and not white at times `t` and `t + 1`, is neither
+white, black nor a stripe at time `t` (`no_classified_tail_before_bleaching`).
+
+These three kinds are the possible tails in Mateo Molina's `Rule30RayEntropyAndDryCollapse`
+(`three_reset_free_tails_exact`: three consecutive rows without the reset words `0 1^(3k+1) 0` on a
+tail have a first row whose tail is `0^∞`, `1^∞` or `(00111)^∞`). The bridge to that module is not
+formalized here. -/
+
+@[expose] public section
+
+namespace Ruliology.CellularAutomata.Rule30ResetTailObstruction
 
 def TailEq (x y : Nat → Bool) : Prop := ∃ B, ∀ j ≥ B, x j = y j
 def white : Nat → Bool := fun _ => false
@@ -77,5 +96,22 @@ theorem no_classified_tail_before_bleaching {r : Nat → Nat → Bool} (hr : IsW
     rw [show t+(E-t)=E by omega] at h
     exact stripe_not_white h endWhite
 
-end Rule30ResetTailObstruction
-#print axioms Rule30ResetTailObstruction.no_classified_tail_before_bleaching
+/-- The orbit of every configuration, read westward from any site, is a west run. -/
+theorem evol_isWestRun (x : Int → Bool) (j0 : Int) :
+    IsWestRun (fun t j => Rule30Realization.evol x t (j0 - (j : Int))) := by
+  intro t j
+  show Rule30Jen.rule (Rule30Realization.evol x t (j0 - ((j + 1 : Nat) : Int) - 1))
+      (Rule30Realization.evol x t (j0 - ((j + 1 : Nat) : Int)))
+      (Rule30Realization.evol x t (j0 - ((j + 1 : Nat) : Int) + 1)) = _
+  have h1 : j0 - ((j + 1 : Nat) : Int) - 1 = j0 - ((j + 2 : Nat) : Int) := by omega
+  have h2 : j0 - ((j + 1 : Nat) : Int) + 1 = j0 - (j : Int) := by omega
+  rw [h1, h2]
+  rfl
+
+/-- In the orbit of any configuration, a stripe tail west of `j0` never turns white. -/
+theorem evol_stripe_never_white (x : Int → Bool) (j0 : Int) {t s : Nat}
+    (h : TailEq (fun j => Rule30Realization.evol x t (j0 - (j : Int))) (stripe s)) (n : Nat) :
+    ¬ TailEq (fun j => Rule30Realization.evol x (t + n) (j0 - (j : Int))) white :=
+  stripe_not_white (stripe_future (evol_isWestRun x j0) h n)
+
+end Ruliology.CellularAutomata.Rule30ResetTailObstruction

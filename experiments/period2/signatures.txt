@@ -1500,6 +1500,78 @@ Ruliology.CellularAutomata.Rule30ResetBeforeWhite.resets_before_white {r : Nat �
 'Ruliology.CellularAutomata.Rule30ResetBeforeWhite.resets_before_white' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
+Ruliology.CellularAutomata.Rule30ResetTailObstruction.stripe_step (s j : Nat) :
+  (Ruliology.CellularAutomata.Rule30ResetTailObstruction.stripe s (j + 2) ^^
+      (Ruliology.CellularAutomata.Rule30ResetTailObstruction.stripe s (j + 1) ||
+        Ruliology.CellularAutomata.Rule30ResetTailObstruction.stripe s j)) =
+    Ruliology.CellularAutomata.Rule30ResetTailObstruction.stripe (s + 3) (j + 1)
+'Ruliology.CellularAutomata.Rule30ResetTailObstruction.stripe_step' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30ResetTailObstruction.stripe_next {r : Nat → Nat → Bool}
+  (hr : Ruliology.CellularAutomata.Rule30ResetTailObstruction.IsWestRun r) {t s : Nat}
+  (h :
+    Ruliology.CellularAutomata.Rule30ResetTailObstruction.TailEq (r t)
+      (Ruliology.CellularAutomata.Rule30ResetTailObstruction.stripe s)) :
+  Ruliology.CellularAutomata.Rule30ResetTailObstruction.TailEq (r (t + 1))
+    (Ruliology.CellularAutomata.Rule30ResetTailObstruction.stripe (s + 3))
+'Ruliology.CellularAutomata.Rule30ResetTailObstruction.stripe_next' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30ResetTailObstruction.stripe_future {r : Nat → Nat → Bool}
+  (hr : Ruliology.CellularAutomata.Rule30ResetTailObstruction.IsWestRun r) {t s : Nat}
+  (h :
+    Ruliology.CellularAutomata.Rule30ResetTailObstruction.TailEq (r t)
+      (Ruliology.CellularAutomata.Rule30ResetTailObstruction.stripe s))
+  (n : Nat) :
+  Ruliology.CellularAutomata.Rule30ResetTailObstruction.TailEq (r (t + n))
+    (Ruliology.CellularAutomata.Rule30ResetTailObstruction.stripe (s + 3 * n))
+'Ruliology.CellularAutomata.Rule30ResetTailObstruction.stripe_future' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30ResetTailObstruction.stripe_not_white {u : Nat → Bool} {s : Nat}
+  (h :
+    Ruliology.CellularAutomata.Rule30ResetTailObstruction.TailEq u
+      (Ruliology.CellularAutomata.Rule30ResetTailObstruction.stripe s)) :
+  ¬Ruliology.CellularAutomata.Rule30ResetTailObstruction.TailEq u
+      Ruliology.CellularAutomata.Rule30ResetTailObstruction.white
+'Ruliology.CellularAutomata.Rule30ResetTailObstruction.stripe_not_white' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30ResetTailObstruction.black_next_white {r : Nat → Nat → Bool}
+  (hr : Ruliology.CellularAutomata.Rule30ResetTailObstruction.IsWestRun r) {t : Nat}
+  (h :
+    Ruliology.CellularAutomata.Rule30ResetTailObstruction.TailEq (r t)
+      Ruliology.CellularAutomata.Rule30ResetTailObstruction.black) :
+  Ruliology.CellularAutomata.Rule30ResetTailObstruction.TailEq (r (t + 1))
+    Ruliology.CellularAutomata.Rule30ResetTailObstruction.white
+'Ruliology.CellularAutomata.Rule30ResetTailObstruction.black_next_white' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30ResetTailObstruction.no_classified_tail_before_bleaching {r : Nat → Nat → Bool}
+  (hr : Ruliology.CellularAutomata.Rule30ResetTailObstruction.IsWestRun r) {t E : Nat} (hte : t ≤ E)
+  (endWhite :
+    Ruliology.CellularAutomata.Rule30ResetTailObstruction.TailEq (r E)
+      Ruliology.CellularAutomata.Rule30ResetTailObstruction.white)
+  (nowNonwhite :
+    ¬Ruliology.CellularAutomata.Rule30ResetTailObstruction.TailEq (r t)
+        Ruliology.CellularAutomata.Rule30ResetTailObstruction.white)
+  (nextNonwhite :
+    ¬Ruliology.CellularAutomata.Rule30ResetTailObstruction.TailEq (r (t + 1))
+        Ruliology.CellularAutomata.Rule30ResetTailObstruction.white) :
+  ¬(Ruliology.CellularAutomata.Rule30ResetTailObstruction.TailEq (r t)
+        Ruliology.CellularAutomata.Rule30ResetTailObstruction.white ∨
+      Ruliology.CellularAutomata.Rule30ResetTailObstruction.TailEq (r t)
+          Ruliology.CellularAutomata.Rule30ResetTailObstruction.black ∨
+        ∃ s,
+          Ruliology.CellularAutomata.Rule30ResetTailObstruction.TailEq (r t)
+            (Ruliology.CellularAutomata.Rule30ResetTailObstruction.stripe s))
+'Ruliology.CellularAutomata.Rule30ResetTailObstruction.no_classified_tail_before_bleaching' depends on axioms: [propext,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30ResetTailObstruction.evol_isWestRun (x : Int → Bool) (j0 : Int) :
+  Ruliology.CellularAutomata.Rule30ResetTailObstruction.IsWestRun fun t j =>
+    Ruliology.CellularAutomata.Rule30Realization.evol x t (j0 - ↑j)
+'Ruliology.CellularAutomata.Rule30ResetTailObstruction.evol_isWestRun' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30ResetTailObstruction.evol_stripe_never_white (x : Int → Bool) (j0 : Int) {t s : Nat}
+  (h :
+    Ruliology.CellularAutomata.Rule30ResetTailObstruction.TailEq
+      (fun j => Ruliology.CellularAutomata.Rule30Realization.evol x t (j0 - ↑j))
+      (Ruliology.CellularAutomata.Rule30ResetTailObstruction.stripe s))
+  (n : Nat) :
+  ¬Ruliology.CellularAutomata.Rule30ResetTailObstruction.TailEq
+      (fun j => Ruliology.CellularAutomata.Rule30Realization.evol x (t + n) (j0 - ↑j))
+      Ruliology.CellularAutomata.Rule30ResetTailObstruction.white
+'Ruliology.CellularAutomata.Rule30ResetTailObstruction.evol_stripe_never_white' depends on axioms: [propext, Quot.sound]
 Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.restart {T : Nat}
   (black : Ruliology.CellularAutomata.Rule30Jen.cell T 0 = true) (t : Nat) (i : Int) :
   Ruliology.CellularAutomata.Rule30Realization.evol
@@ -2058,35 +2130,3 @@ Ruliology.CellularAutomata.Rule30ThreeSwapTapes.singleton_bound {T : Nat}
 'Ruliology.CellularAutomata.Rule30ThreeSwapTapes.singleton_bound' depends on axioms: [propext,
  Classical.choice,
  Quot.sound]
-
-'Rule30ResetTailObstruction.no_classified_tail_before_bleaching' depends on axioms: [propext, Quot.sound]
-Rule30ResetTailObstruction.stripe_step (s j : Nat) :
-  (Rule30ResetTailObstruction.stripe s (j + 2) ^^
-      (Rule30ResetTailObstruction.stripe s (j + 1) || Rule30ResetTailObstruction.stripe s j)) =
-    Rule30ResetTailObstruction.stripe (s + 3) (j + 1)
-'Rule30ResetTailObstruction.stripe_step' depends on axioms: [propext, Quot.sound]
-Rule30ResetTailObstruction.stripe_next {r : Nat → Nat → Bool} (hr : Rule30ResetTailObstruction.IsWestRun r) {t s : Nat}
-  (h : Rule30ResetTailObstruction.TailEq (r t) (Rule30ResetTailObstruction.stripe s)) :
-  Rule30ResetTailObstruction.TailEq (r (t + 1)) (Rule30ResetTailObstruction.stripe (s + 3))
-'Rule30ResetTailObstruction.stripe_next' depends on axioms: [propext, Quot.sound]
-Rule30ResetTailObstruction.stripe_future {r : Nat → Nat → Bool} (hr : Rule30ResetTailObstruction.IsWestRun r)
-  {t s : Nat} (h : Rule30ResetTailObstruction.TailEq (r t) (Rule30ResetTailObstruction.stripe s)) (n : Nat) :
-  Rule30ResetTailObstruction.TailEq (r (t + n)) (Rule30ResetTailObstruction.stripe (s + 3 * n))
-'Rule30ResetTailObstruction.stripe_future' depends on axioms: [propext, Quot.sound]
-Rule30ResetTailObstruction.stripe_not_white {u : Nat → Bool} {s : Nat}
-  (h : Rule30ResetTailObstruction.TailEq u (Rule30ResetTailObstruction.stripe s)) :
-  ¬Rule30ResetTailObstruction.TailEq u Rule30ResetTailObstruction.white
-'Rule30ResetTailObstruction.stripe_not_white' depends on axioms: [propext, Quot.sound]
-Rule30ResetTailObstruction.black_next_white {r : Nat → Nat → Bool} (hr : Rule30ResetTailObstruction.IsWestRun r)
-  {t : Nat} (h : Rule30ResetTailObstruction.TailEq (r t) Rule30ResetTailObstruction.black) :
-  Rule30ResetTailObstruction.TailEq (r (t + 1)) Rule30ResetTailObstruction.white
-'Rule30ResetTailObstruction.black_next_white' depends on axioms: [propext, Quot.sound]
-Rule30ResetTailObstruction.no_classified_tail_before_bleaching {r : Nat → Nat → Bool}
-  (hr : Rule30ResetTailObstruction.IsWestRun r) {t E : Nat} (hte : t ≤ E)
-  (endWhite : Rule30ResetTailObstruction.TailEq (r E) Rule30ResetTailObstruction.white)
-  (nowNonwhite : ¬Rule30ResetTailObstruction.TailEq (r t) Rule30ResetTailObstruction.white)
-  (nextNonwhite : ¬Rule30ResetTailObstruction.TailEq (r (t + 1)) Rule30ResetTailObstruction.white) :
-  ¬(Rule30ResetTailObstruction.TailEq (r t) Rule30ResetTailObstruction.white ∨
-      Rule30ResetTailObstruction.TailEq (r t) Rule30ResetTailObstruction.black ∨
-        ∃ s, Rule30ResetTailObstruction.TailEq (r t) (Rule30ResetTailObstruction.stripe s))
-'Rule30ResetTailObstruction.no_classified_tail_before_bleaching' depends on axioms: [propext, Quot.sound]

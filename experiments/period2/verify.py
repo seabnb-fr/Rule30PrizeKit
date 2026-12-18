@@ -11,7 +11,6 @@ LEAN = HERE.parents[1] / 'lean'
 NAMES = (HERE / 'modules.txt').read_text().split()
 MODULES = ['Ruliology.CellularAutomata.' + name for name in NAMES]
 SOURCES = [LEAN / (m.replace('.', '/') + '.lean') for m in MODULES]
-EXTRA = HERE.parent / 'Rule30ResetTailObstruction.lean'
 ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
 
 
@@ -58,12 +57,10 @@ def main():
             subprocess.run(['lake', 'env', 'lean', str(path)], cwd=LEAN, check=True)
     report = []
     with tempfile.TemporaryDirectory() as tmp:
-        for filename, sources, header in [
-            ('Branch.lean', SOURCES, ''.join('import ' + m + '\n' for m in MODULES)),
-            ('Tail.lean', [EXTRA], EXTRA.read_text() + '\n')]:
-            names = [name for path in sources for name in public_names(path)]
-            src = header + ''.join(f'#check {n}\n#print axioms {n}\n' for n in names)
-            audit(src, Path(tmp) / filename, names, report)
+        names = [name for path in SOURCES for name in public_names(path)]
+        src = ''.join('import ' + m + '\n' for m in MODULES)
+        src += ''.join(f'#check {n}\n#print axioms {n}\n' for n in names)
+        audit(src, Path(tmp) / 'Branch.lean', names, report)
     if args.report:
         args.report.write_text('\n'.join(report))
 

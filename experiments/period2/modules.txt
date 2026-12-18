@@ -13,6 +13,7 @@ Rule30NewtonObstruction
 Rule30PeriodTwoSynthesis
 Rule30PeriodTwoWesternErrors
 Rule30ResetBeforeWhite
+Rule30ResetTailObstruction
 Rule30SingletonPeriodTwoTarget
 Rule30SingletonScales
 Rule30SingletonSwapExclusion
