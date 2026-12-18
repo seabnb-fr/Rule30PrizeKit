@@ -111,7 +111,8 @@ theorem noSeed_of_conjS4GE2 (h : ConjS4GE2) : NoSeed :=
 
 /-! ### The kernel-checked part -/
 
-/-- For each weight `k`, a depth `n` with `dead n 1 0 10 k = true`; it is the first one. -/
+/-- For each weight `k`, a depth `n` with `dead n 1 0 10 k = true`. It is the smallest one found by
+evaluation; the kernel checks only that the search closes there (`table_dead`). -/
 def table : List (Nat × Nat) :=
   [(0,1),(1,2),(2,5),(3,9),(4,14),(5,17),(6,18),(7,22),(8,23),(9,34),(10,36),(11,40),
    (12,43),(13,44),(14,45),(15,47),(16,55),(17,58),(18,63),(19,64),(20,66),(21,72),(22,76),

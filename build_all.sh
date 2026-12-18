@@ -90,7 +90,9 @@ for m in Rule30Predecessors Rule30PredecessorCounts BusyBeaverLifetimes Rule30Bl
     Rule30PeriodTwoLadder \
     Rule30Certificates.PeriodTwoWidth13 \
     Rule30PeriodTwoWidth13 \
-    Rule30ZeroCoastBridge; do
+    Rule30ZeroCoastBridge \
+    Rule30SwapStrip \
+    Rule30StrongEscape; do
   build "$m" "Ruliology.CellularAutomata.$m"
 done
 build Ruliology Ruliology
