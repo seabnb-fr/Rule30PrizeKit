@@ -10,6 +10,8 @@ Calculs exacts, graine unique sur fond 0. « Droite » = cellules (t, t−n) ; �
 | `intlift.py` | Axes I, II, IV, E : relèvement Z[X], degrés max-plus, relèvement entier en t, valuations 2-adiques |
 | `lambda_lift.py` | Section 10 : relèvement F30 + λ(1+C) sur F2[λ] |
 | `census.sh`, `classify.py` | Recensement des 256 règles, deux côtés, profondeurs 0–64 |
+| `dumpp.c` | Diagonales mod p du relèvement ANF canonique (vérification du post WSRI26) |
+| `wsri_census.py` | Protocole de recensement du post WSRI26 (W = 700, profondeurs 0–64), deux détecteurs de période |
 | `out/` | Résultats bruts |
 
 Reproduire :
@@ -21,4 +23,7 @@ gcc -O3 -march=native -o diag diag.c && gcc -O2 -o dump dump.c
 ./census.sh 14 && python3 classify.py 14  # recensement, fenêtre 16 384
 ./dump 30 R 40 4096 > out/d30R.txt && ./dump 45 R 38 4096 > out/d45R.txt
 python3 intlift.py
+gcc -O2 -o dumpp dumpp.c && mkdir -p out/wsri
+for r in $(seq 0 255); do for p in 2 3; do ./dumpp $r $p R 64 700 > out/wsri/r${r}_p${p}.txt; done; done
+python3 wsri_census.py
 ```
