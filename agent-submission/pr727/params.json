@@ -1,0 +1,9 @@
+{
+ "problem": "1",
+ "claim": "partial",
+ "title": "One certificate for infinitely many period-2 gap words, and the swap traces it still allows",
+ "authors": "Tigran Nersissian; Claude",
+ "agent": "Claude (Anthropic), Claude Opus 5.5",
+ "headlines": "Rule30Submission.PeriodTwoGapFamilies.not_reads_of_invariant,Rule30Submission.PeriodTwoGapFamilies.not_reads_gate5_family,Rule30Submission.PeriodTwoGapFamilies.not_reads_535_35555pow,Rule30Submission.PeriodTwoGapFamilies.not_eventually_period_two_of_noSeed_GE2FamilyWords,Rule30Submission.PeriodTwoGapFamilies.strict_refinement_GE2FamilyWords_lt_GE2ThirtyWords,Rule30Submission.PeriodTwoSwapBlocks.tape_GE2FamilyWords,Rule30Submission.PeriodTwoSwapBlocks.family_trace_without_seed,Rule30Submission.PeriodTwoSwapBlocks.triangular,Rule30Submission.PeriodTwoSwapBlocks.finite_invariant_first_swap,Rule30Submission.PeriodTwoSwapBlocks.finite_swap_merges_forever",
+ "repository": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/727"
+}
