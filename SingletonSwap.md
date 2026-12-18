@@ -1,6 +1,7 @@
 # Excluding every 98-tick swap schedule on the singleton
 
-This branch builds on Rule30PrizeKit f9b2a0f44d362e223e740d7e3b520830834d919a.
+This branch was rebased onto Rule30PrizeKit 0cc30b8795dc192b6c1596c8522b2276a0f2b1e1.
+See Periode2.md for the stronger three-block result and the exact remaining target.
 The target family is exactly Rule30PeriodTwoSwapBlocks.tape. The choices
 may be arbitrary, including aperiodic choices with no bound on swap frequency.
 
@@ -89,6 +90,5 @@ again. Induction on samples gives inclusion of every true projected row.
 | 27 | independent inputs | 24208,24208 | 5447,0 | 0,0 |
 
 At width 27 the empty projection rules out even three consecutive blocks
-in the driven right half. The width-26 survivors are inconclusive. This
-stronger finite cutoff was checked separately in Python and is not used
-by the Lean proofs.
+in the driven right half. The width-26 survivors are inconclusive. The Lean proof of this cutoff uses verified prefix covers, independently
+of this Python projection. See Rule30ThreeBlock.no_three.
