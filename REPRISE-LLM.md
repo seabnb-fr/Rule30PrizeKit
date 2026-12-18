@@ -10,7 +10,7 @@
 2. Exécuter les contrôles ci-dessous. La branche ne modifie pas le catalogue officiel. Un simple build des cibles par défaut ne suffit pas pour vérifier ces ajouts.
 3. Choisir une seule des deux équivalences exactes ci-dessous. Énoncer le lemme intermédiaire en Lean avant de chercher à le prouver. Une piste suffisante plus forte peut être fausse même si le but est vrai.
 4. Travailler dans un module séparé de `lean/Ruliology/CellularAutomata/`. Ajouter son nom sans extension dans [modules.txt](experiments/period2/modules.txt), puis régénérer les signatures et actualiser cette note. Conserver les quantificateurs, la phase et les conventions d’indices. Ne pas remplacer un problème ouvert par un axiome, un `sorry`, un calcul non certifié ou une prémisse passée sous silence.
-5. Committer sur cette branche du fork. La branche `period-two-synthesis-v2` du fork regroupe les 29 fichiers Lean (28 modules et `Rule30Certificates/SwapCoverData`) en un seul commit sur main (0cc30b8), intégrés au catalogue : imports de `lean/Ruliology.lean`, lignes de `lean/README.md`, compte 875 dans `Rule30PrizeKit.lean`. Chaque module y passe `Check.lean --claim partial`. Elle ne contient ni ce document ni `experiments/`. Après chaque nouveau module, l’y reporter de la même façon. L’ancienne branche `period-two-synthesis` (base 2f87d37, avant la fusion de #725 et #727) est périmée. L’utilisatrice réserve la publication à un résultat final : ne pas ouvrir de PR amont ni faire de soumission sans instruction explicite.
+5. Committer sur cette branche du fork. La branche `period-two-synthesis-v2` du fork regroupe les 29 fichiers Lean (28 modules et `Rule30Certificates/SwapCoverData`) en deux commits sur main 0cc30b8 (7164641, puis f84455d qui ajoute Rule30SwapStrip, environ 6,7 Go, et Rule30StrongEscape, environ 4,6 Go, à la liste séquentielle de `build_all.sh`), intégrés au catalogue : imports de `lean/Ruliology.lean`, lignes de `lean/README.md`, compte 875 dans `Rule30PrizeKit.lean`. Chaque module y passe `Check.lean --claim partial`. Elle ne contient ni ce document ni `experiments/`. Après chaque nouveau module, l’y reporter de la même façon. L’ancienne branche `period-two-synthesis` (base 2f87d37, avant la fusion de #725 et #727) est périmée. L’utilisatrice a levé la règle « rien avant une résolution complète » pour les résultats partiels : la branche est finalisée pour publication. Ne pas ouvrir de PR amont ni faire de soumission sans son instruction explicite.
 
 ### But exact et point d’entrée Lean
 
@@ -203,6 +203,7 @@ Ajouter `--fresh` à verify.py pour réélaborer chaque source après le build. 
 | 13e286f | Module de synthèse Rule30PeriodTwoSynthesis. |
 | 0149e47 | Docstring autonome de SwapCoverData et branche `period-two-synthesis-v2`. |
 | 530301b | Rule30StrongEscape : réductions de `NoSeed` et `ConjS4GE2` certifiée jusqu’au poids 24. Rule30SwapCover fusionné dans Rule30SwapCoverSound. Branche `period-two-synthesis-v2` refaite (7164641). |
-| suivant | Voie de la graine réelle : bord gelé et pilote cohérent, notes sans résultat Lean. |
+| 9c5913d | Voie de la graine réelle : bord gelé et pilote cohérent, notes sans résultat Lean. |
+| suivant | Docstring de `Rule30StrongEscape.table` précisée ; branche de synthèse finalisée (f84455d). |
 
 Les anciens patchs cumulatifs se recouvrent. Ne pas les appliquer sur cette branche. Pour reprendre, utiliser directement le dépôt fourni ou appliquer le dernier patch cumulatif une seule fois à la base indiquée. La documentation et les scripts de reprise sont dans le commit suivant 72e0eb8.
