@@ -57,6 +57,3 @@ theorem singleton_bound {T : Nat} (h : Rule30PeriodTwoWidth13.AltFrom T)
     exact (h _).2
 
 end Ruliology.CellularAutomata.Rule30ThreeSwapTapes
-#print axioms Ruliology.CellularAutomata.Rule30ThreeSwapTapes.no_three_blocks
-#print axioms Ruliology.CellularAutomata.Rule30ThreeSwapTapes.finite_tape_error
-#print axioms Ruliology.CellularAutomata.Rule30ThreeSwapTapes.singleton_bound

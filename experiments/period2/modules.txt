@@ -17,7 +17,7 @@ Rule30SingletonSwapExclusion
 Rule30SingletonTraceRigidity
 Rule30SwapCollapse
 Rule30SwapCover
-Rule30SwapCoverData
+Rule30Certificates.SwapCoverData
 Rule30SwapCoverRun
 Rule30SwapCoverSound
 Rule30SwapLanguage

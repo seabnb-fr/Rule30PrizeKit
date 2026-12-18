@@ -44,4 +44,3 @@ theorem finite_mismatch {T : Nat} (h : Alternates T) :
   rwa [east]
 
 end Ruliology.CellularAutomata.Rule30ThreeBlockFinite
-#print axioms Ruliology.CellularAutomata.Rule30ThreeBlockFinite.finite_mismatch

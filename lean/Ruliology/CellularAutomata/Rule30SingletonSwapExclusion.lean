@@ -45,5 +45,3 @@ theorem no_singleton_swap_tail {T : Nat} (alt : AltFrom T) (s : Nat) (c : Nat â†
   exact ne (h _)
 
 end Ruliology.CellularAutomata.Rule30SingletonSwapExclusion
-#print axioms Ruliology.CellularAutomata.Rule30SingletonSwapExclusion.first_error
-#print axioms Ruliology.CellularAutomata.Rule30SingletonSwapExclusion.no_singleton_swap_tail

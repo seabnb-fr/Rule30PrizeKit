@@ -159,5 +159,3 @@ theorem failed_test_equations {A H : Nat} (pass : Passed A)
     rwa [odd_candidate,shift] at b
 
 end Ruliology.CellularAutomata.Rule30NeighbourAges
-#print axioms Ruliology.CellularAutomata.Rule30NeighbourAges.failed_test_equations
-#print axioms Ruliology.CellularAutomata.Rule30NeighbourAges.failed_test_propagates

@@ -3,7 +3,8 @@ public import Ruliology.CellularAutomata.Rule30GE2Variety
 /-! An all-width upper bound via a positive weight on each of the 120
 automaton states. The kernel checks the local inequality over both phases. -/
 @[expose] public section
-namespace Ruliology.CellularAutomata.Rule30GE2Budget
+namespace Ruliology.CellularAutomata.Rule30GE2Growth
+open Rule30GE2Budget Rule30GE2Window Rule30GE2Cover Rule30GE2Variety
 open Rule30PeriodTwoWidth13 Rule30Prize
 
 private def weights : List Nat :=
@@ -82,5 +83,4 @@ theorem west_growth_limit (per : ∃ T₀, ∀ t ≥ T₀, center (t+2) = center
     Nat.le_of_not_lt (fun large => bound (fun t ht => h t ht N) ⟨words,nd,large,seen⟩)
   exact Nat.le_trans (Nat.mul_le_mul_left _ le) (all_widths N)
 
-end Ruliology.CellularAutomata.Rule30GE2Budget
-#print axioms Ruliology.CellularAutomata.Rule30GE2Budget.west_growth_limit
+end Ruliology.CellularAutomata.Rule30GE2Growth

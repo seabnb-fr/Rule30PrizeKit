@@ -1,7 +1,16 @@
 module
 public import Ruliology.CellularAutomata.Rule30GE2Returns
+/-! Inversion of the trace map of the zero-wall dynamics `F` of `Rule30GE2Returns`.
+`Top X w` says that bit `w` is the highest black bit of `X`; it moves one site per step
+(`topStep`, `topIter`), so a trace of a finite seed cannot repeat with lag `p` over more than
+`w + T + 2p` steps (`homogeneousRunBound`). Every prefix of length `N` of any Boolean stream is the
+trace of exactly one residue below `2^N` (`existsWord`, `uniqueWord`); `canonical w N` is that
+residue, and the residues are compatible (`canonical_compatible`). A stream is the trace of a
+finite seed exactly when the residues stabilize (`finiteSeed_iff_stabilizes`). -/
+
 @[expose] public section
-namespace Ruliology.CellularAutomata.Rule30GE2Returns
+namespace Ruliology.CellularAutomata.Rule30GE2TraceInverse
+open Rule30GE2Returns
 open Rule30ZeroBoundary.IntegerForm (F iter)
 /-- The highest black bit is exactly at index w. -/
 def Top (X w : Nat) : Prop :=
@@ -133,4 +142,4 @@ theorem finiteSeed_iff_stabilizes (w : Nat → Bool) :
     rw [hs (N+t+1) (by omega)] at e
     exact e
 
-end Ruliology.CellularAutomata.Rule30GE2Returns
+end Ruliology.CellularAutomata.Rule30GE2TraceInverse

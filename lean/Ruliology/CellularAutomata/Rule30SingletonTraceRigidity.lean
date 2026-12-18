@@ -1,9 +1,28 @@
-import Ruliology.CellularAutomata.Rule30GE2TraceInverse
-import Ruliology.CellularAutomata.Rule30PeriodTwoMass
+module
 
-namespace Rule30FiniteEditSyndetic
-open Ruliology.CellularAutomata.Rule30GE2Returns
-open Ruliology.CellularAutomata.Rule30ZeroBoundary.IntegerForm (F iter)
+public import Ruliology.CellularAutomata.Rule30GE2TraceInverse
+public import Ruliology.CellularAutomata.Rule30PeriodTwoMass
+
+/-!
+Edited west traces of the singleton under eventual alternation.
+
+`edited_tail_syndetic` concerns any finite row `X` with top bit `W`. Let a trace `v` agree
+with the trace of `X` before time `d > W`, differ at `d` and agree again from time `E`. Then
+`initial v j`, bit `j` of the canonical row for the first `j + 1` readings, is black for some
+`j` in every window `[K, K + 2E)`. So no finite row has the trace `v` (`canonical` and
+`uniqueWord` from `Rule30GE2TraceInverse`).
+
+For the singleton orbit, assuming the center alternates from time `T`, any edit to the
+west-neighbour trace that first disagrees at or past the age of the row and then rejoins it
+cannot be lifted to a finite west row (`edited_singleton_west_no_finite_seed`). The edit need
+not be a GE2 swap. This concerns edited traces, not exclusion of the actual alternation.
+-/
+
+@[expose] public section
+
+namespace Ruliology.CellularAutomata.Rule30SingletonTraceRigidity
+open Rule30GE2Returns Rule30GE2TraceInverse
+open Rule30ZeroBoundary.IntegerForm (F iter)
 
 noncomputable def initial (v : Nat → Bool) (j : Nat) : Bool :=
   (canonical v (j+1)).testBit j
@@ -83,19 +102,7 @@ theorem edited_tail_syndetic {X W d E : Nat} {v : Nat → Bool}
       contradiction
   exact ⟨w,Kw,wN,(initial_of_canonical v wN).trans TopY.1⟩
 
-end Rule30FiniteEditSyndetic
-
-/-!
-For the singleton orbit, assuming the center alternates from time T, any edit to
-the west-neighbor trace that first disagrees at or past the age of the row and
-then rejoins it cannot be lifted to a finite west row. The edit need not be a
-GE2 swap. This concerns edited traces, not exclusion of the actual alternation.
--/
-
-namespace Rule30SingletonTraceRigidity
-open Ruliology.CellularAutomata
-open Rule30Jen Rule30PeriodTwoMass Rule30GE2Returns
-open Rule30FiniteEditSyndetic
+open Rule30Jen Rule30PeriodTwoMass
 
 theorem singleton_west_top {A : Nat} (hA : 0 < A) : Top (rowNat A) (A-1) := by
   constructor
@@ -146,7 +153,4 @@ theorem edited_singleton_west_no_finite_seed {T k d E : Nat} {v : Nat → Bool}
     · exact Nat.lt_trans (by omega : X < j+1) Nat.lt_two_pow_self
   simp [initial, eq, Nat.testBit_lt_two_pow hlt] at hjBlack
 
-end Rule30SingletonTraceRigidity
-
-#print axioms Rule30SingletonTraceRigidity.edited_singleton_west_syndetic
-#print axioms Rule30SingletonTraceRigidity.edited_singleton_west_no_finite_seed
+end Ruliology.CellularAutomata.Rule30SingletonTraceRigidity

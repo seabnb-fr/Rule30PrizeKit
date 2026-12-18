@@ -4,7 +4,8 @@ public import Ruliology.CellularAutomata.Rule30WhitePhaseComplexity
 
 /-! Complexity cost of persistent cancellation in the sideways Newton formula. -/
 @[expose] public section
-namespace Ruliology.CellularAutomata.Rule30NewtonEscape
+namespace Ruliology.CellularAutomata.Rule30NewtonObstruction
+open Rule30NewtonEscape
 open Rule30Jen Rule30ZeroBoundary Rule30PeriodTwoSideways Rule30SingletonPeriodTwoTarget
 open Rule30WhitePhaseComplexity Rule30BerlekampMassey
 
@@ -81,6 +82,4 @@ theorem escape_of_low (h : ∀ T, 0 < T → Passed T → Low (evenSource (east T
   · rfl
   · exact False.elim (no ⟨i,hi,e⟩)
 
-end Ruliology.CellularAutomata.Rule30NewtonEscape
-#print axioms Ruliology.CellularAutomata.Rule30NewtonEscape.cost
-#print axioms Ruliology.CellularAutomata.Rule30NewtonEscape.escape_of_low
+end Ruliology.CellularAutomata.Rule30NewtonObstruction

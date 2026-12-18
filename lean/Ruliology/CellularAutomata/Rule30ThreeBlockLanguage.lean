@@ -85,5 +85,3 @@ theorem exclude_of_noSeed (h : NoSeed) :
   exact hK k hk hw
 
 end Ruliology.CellularAutomata.Rule30ThreeBlockLanguage
-#print axioms Ruliology.CellularAutomata.Rule30ThreeBlockLanguage.strict
-#print axioms Ruliology.CellularAutomata.Rule30ThreeBlockLanguage.exclude_of_noSeed

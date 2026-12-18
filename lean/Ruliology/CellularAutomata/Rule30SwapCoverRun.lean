@@ -1,9 +1,10 @@
 module
 public import Ruliology.CellularAutomata.Rule30SwapCoverSound
-public import Ruliology.CellularAutomata.Rule30SwapCoverData
+public import Ruliology.CellularAutomata.Rule30Certificates.SwapCoverData
 /-! Generated chain of checked inclusions, with four unconstrained readings. -/
 @[expose] public section
-namespace Ruliology.CellularAutomata.Rule30SwapCover
+namespace Ruliology.CellularAutomata.Rule30SwapCoverRun
+open Rule30SwapCover Rule30SwapCoverSound Rule30SwapCoverData
 open Rule30PeriodTwoSideways (u)
 set_option maxRecDepth 10000
 set_option maxHeartbeats 4000000
@@ -142,5 +143,4 @@ theorem impossible (R : Nat → Bool) (s : Nat)
   have h133 : InCover R (s+133) c133 := move edge132 (obs 132 (by decide) (by decide)) h132
   obtain ⟨p,hp,_⟩ := h133
   simp [c133] at hp
-end Ruliology.CellularAutomata.Rule30SwapCover
-#print axioms Ruliology.CellularAutomata.Rule30SwapCover.impossible
+end Ruliology.CellularAutomata.Rule30SwapCoverRun

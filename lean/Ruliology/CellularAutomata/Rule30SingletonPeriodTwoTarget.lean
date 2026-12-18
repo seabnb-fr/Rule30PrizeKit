@@ -115,4 +115,3 @@ theorem escape_iff :
     rw [Nat.add_assoc,alt,alt,Rule30PeriodTwoCoupled.altCol_add_two]
 
 end Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget
-#print axioms Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.escape_iff

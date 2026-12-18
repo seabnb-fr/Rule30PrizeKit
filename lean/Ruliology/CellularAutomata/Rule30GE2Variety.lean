@@ -4,7 +4,8 @@ public import Ruliology.CellularAutomata.Rule30GE2Cover
 /-! A sufficient condition expressed solely in terms of spatial words of
 the original orbit. The sampled times need not be consecutive. -/
 @[expose] public section
-namespace Ruliology.CellularAutomata.Rule30GE2Budget
+namespace Ruliology.CellularAutomata.Rule30GE2Variety
+open Rule30GE2Budget Rule30GE2Window Rule30GE2Cover
 open Rule30PeriodTwoWidth13 Rule30Prize
 open Rule30ZeroBoundary.IntegerForm (F iter)
 
@@ -46,6 +47,4 @@ theorem ge2_of_variety
   obtain ⟨N,e⟩ := h y (floor67 (surv 34)) (surv 34)
   exact bound (fun t _ => cover_orbit surv t N) e
 
-end Ruliology.CellularAutomata.Rule30GE2Budget
-#print axioms Ruliology.CellularAutomata.Rule30GE2Budget.exclude_by_76
-#print axioms Ruliology.CellularAutomata.Rule30GE2Budget.ge2_of_variety
+end Ruliology.CellularAutomata.Rule30GE2Variety

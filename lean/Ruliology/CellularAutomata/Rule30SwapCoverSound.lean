@@ -4,7 +4,8 @@ public import Ruliology.CellularAutomata.Rule30DrivenPrefix
 
 /-! Soundness for arbitrary, possibly infinite, driven right halves. -/
 @[expose] public section
-namespace Ruliology.CellularAutomata.Rule30SwapCover
+namespace Ruliology.CellularAutomata.Rule30SwapCoverSound
+open Rule30SwapCover
 open Rule30DrivenPrefix (step step_bit)
 open Rule30Ether (drv drv_col0)
 open Rule30PeriodTwoSideways (u altCol_even altCol_odd)
@@ -101,4 +102,4 @@ theorem move {R : Nat → Bool} {s t : Nat} {C D : Cover}
     rw [← ex,Nat.mul_comm, Nat.mod_add_div]
   rw [eq] at b
   exact hit_sound (two fy) b
-end Ruliology.CellularAutomata.Rule30SwapCover
+end Ruliology.CellularAutomata.Rule30SwapCoverSound

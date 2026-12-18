@@ -20,13 +20,13 @@ Dans le fichier suivant, les commandes sont des vérifications de types. Elles n
 import Ruliology.CellularAutomata.Rule30DyadicStarts
 import Ruliology.CellularAutomata.Rule30GE2Growth
 open Ruliology.CellularAutomata
-open Rule30SingletonPeriodTwoTarget Rule30NewtonEscape
+open Rule30SingletonPeriodTwoTarget Rule30NewtonEscape Rule30DyadicStarts
 #check escape_iff
 #check dyadic_iff
 #check predictor_iff
 #check collision
-#check Rule30GE2Budget.west_growth_limit
-#check Rule30GE2Budget.exclude_by_76
+#check Rule30GE2Growth.west_growth_limit
+#check Rule30GE2Variety.exclude_by_76
 #check Rule30PeriodTwoWidth13.not_eventually_period_two_of_noSeed_GE2
 ```
 
@@ -81,10 +81,10 @@ Les cinq fichiers ci-dessous exposent leurs théorèmes dans `Ruliology.Cellular
 
 Les modules de cette section sont dans [lean/Ruliology/CellularAutomata](lean/Ruliology/CellularAutomata). Voir [SingletonTraceRigidity.md](SingletonTraceRigidity.md), [SingletonSwap.md](SingletonSwap.md) et [Periode2.md](Periode2.md) pour les détails historiques. Le présent document fait foi pour l’état courant.
 
-- **Inversion et rigidité.** Rule30GE2TraceInverse complète le namespace Rule30GE2Returns. `modEq_iff_traceEq` du kit relie un préfixe de trace à un résidu. `canonical_spec`, `canonical_compatible`, `finiteSeed_iff_stabilizes`, `lagWitness` et `homogeneousRunBound` donnent reconstruction, compatibilité, critère de stabilisation et bornes de répétition. Dans Rule30SingletonTraceRigidity, les namespaces Rule30FiniteEditSyndetic et Rule30SingletonTraceRigidity sont à la racine. Sous alternance depuis T, à l’âge blanc A = T+2k+1, une première modification au tick relatif d ≥ A suivie d’un accord à partir de E impose un 1 reconstruit dans chaque intervalle [K,K+2E[. Aucune graine finie ne réalise cette modification. La trace d’origine ne satisfait pas l’hypothèse de différence.
+- **Inversion et rigidité.** Rule30GE2TraceInverse prolonge Rule30GE2Returns dans son propre namespace. `modEq_iff_traceEq` du kit relie un préfixe de trace à un résidu. `canonical_spec`, `canonical_compatible`, `finiteSeed_iff_stabilizes`, `lagWitness` et `homogeneousRunBound` donnent reconstruction, compatibilité, critère de stabilisation et bornes de répétition. Dans Rule30SingletonTraceRigidity, les namespaces Rule30FiniteEditSyndetic et Rule30SingletonTraceRigidity sont à la racine. Sous alternance depuis T, à l’âge blanc A = T+2k+1, une première modification au tick relatif d ≥ A suivie d’un accord à partir de E impose un 1 reconstruit dans chaque intervalle [K,K+2E[. Aucune graine finie ne réalise cette modification. La trace d’origine ne satisfait pas l’hypothèse de différence.
 - **Échelles ternaires.** Rule30SingletonScales donne `every_scale`, `fixed_phase`, `alternating`, `prediction_error`, `error_deadline`, `exceptional_blocks` et `no_tripling`. Pour une alternance et une borne m fixée, chaque intervalle [3^k,3^(k+1)[ assez tardif contient sur la phase blanche une rupture simultanée des deux voisins pour chaque retard 2d, 1 ≤ d ≤ m. L’instant témoin peut dépendre de d. Pour une période générale, `fixed_phase` a des quantificateurs plus faibles, à relire avant emploi.
 - **Blocs de 98 ticks.** Rule30SwapStrip exclut deux mots d’écarts. Rule30SwapCollapse force le troisième choix à A dans la première réduction. Rule30SingletonSwapExclusion interdit toute queue faite des bandes A/B sous alternance. Rule30SwapLanguage donne une condition nécessaire `Refined`, strictement plus forte que GE2FamilyWords. Son `NoSeed` reste une hypothèse.
-- **Trois blocs.** Rule30SwapCover, Rule30SwapCoverData, Rule30SwapCoverSound et Rule30SwapCoverRun certifient 127 transitions, 3 149 couples de préfixes et une largeur conservée maximale de 27, avec jusqu’à trois bits supplémentaires lus. Rule30ThreeBlock et Rule30ThreeSwapTapes excluent les huit triplets A/B pour toute moitié droite pilotée. Seuls 123 bits sont imposés aux indices 6 à 132 inclus, les indices 52, 54, 101 et 103 restant libres. Rule30ThreeBlockFinite suppose l’alternance du tick relatif 0 noir au tick 266 inclus et impose une erreur au plus tard au tick 265. Rule30ThreeBlockLanguage démontre la nécessité de `Strong` et sa séparation stricte de `Refined`. `exclude_of_noSeed` suppose encore le `NoSeed` de ce module. Rien ne force tous les candidats à être des bandes A/B.
+- **Trois blocs.** Rule30SwapCover, Rule30Certificates/SwapCoverData, Rule30SwapCoverSound et Rule30SwapCoverRun certifient 127 transitions, 3 149 couples de préfixes et une largeur conservée maximale de 27, avec jusqu’à trois bits supplémentaires lus. Rule30ThreeBlock et Rule30ThreeSwapTapes excluent les huit triplets A/B pour toute moitié droite pilotée. Seuls 123 bits sont imposés aux indices 6 à 132 inclus, les indices 52, 54, 101 et 103 restant libres. Rule30ThreeBlockFinite suppose l’alternance du tick relatif 0 noir au tick 266 inclus et impose une erreur au plus tard au tick 265. Rule30ThreeBlockLanguage démontre la nécessité de `Strong` et sa séparation stricte de `Refined`. `exclude_of_noSeed` suppose encore le `NoSeed` de ce module. Rien ne force tous les candidats à être des bandes A/B.
 - **[PR #728 de Mateo Molina](https://github.com/WolframInstitute/Rule30PrizeKit/pull/728).** La base contient déjà Rule30RayEntropyAndDryCollapse. Rule30ResetBeforeWhite utilise `three_reset_free_tails_exact` sur trois rangées spatiales successives et traite les 32 cycles possibles de longueur 5. Rule30EditedTraceResets donne `singleton_edited_resets` en partant cette fois d’un âge **noir** A et sous A+2(t+1) ≤ d. Au moins une des rangées t, t+1, t+2 de l’inverse modifié contient arbitrairement loin les motifs de réinitialisation 0 suivi de 3k+1 uns puis de 0. Pour la vraie graine la queue est déjà blanche à tout âge fini. Le lemme indépendant [Rule30ResetTailObstruction.lean](experiments/Rule30ResetTailObstruction.lean) vérifie le cas des constantes et du motif 00111 décalé. Il reste séparé du pont général.
 
 ## Reprise du 18 décembre
@@ -93,7 +93,7 @@ Deux modules ajoutés, listés dans [modules.txt](experiments/period2/modules.tx
 
 | Module | Résultat et portée |
 |---|---|
-| Rule30PeriodTwoWesternErrors | Repris de la branche `period-two-western-errors` (déjà vérifié, absent de main). Sous un centre de période 2 à partir de T, toute fenêtre de 10 ticks tardive contient une erreur de retard 2 dans la colonne −1 (`west_error_within_ten`). Donc `LongReturns 2` échoue (`not_longReturns_two`) et aucune limite tardive n’a de dernière erreur (`no_lastError_two`), cas p = 2 de `returns_iff_last_error` (Rule30ClockEntry, Trevor Cappallo). `kick_within_ten` est le même fait que `Rule30GE2Budget.nearby`, lu sur la vraie colonne au lieu d’une graine. |
+| Rule30PeriodTwoWesternErrors | Repris de la branche `period-two-western-errors` (déjà vérifié, absent de main). Sous un centre de période 2 à partir de T, toute fenêtre de 10 ticks tardive contient une erreur de retard 2 dans la colonne −1 (`west_error_within_ten`). Donc `LongReturns 2` échoue (`not_longReturns_two`) et aucune limite tardive n’a de dernière erreur (`no_lastError_two`), cas p = 2 de `returns_iff_last_error` (Rule30ClockEntry, Trevor Cappallo). `kick_within_ten` est le même fait que `Rule30GE2Window.nearby`, lu sur la vraie colonne au lieu d’une graine. |
 | Rule30NeighbourAges | Relie les comparaisons à des âges noirs voisins, comme le suggérait « Travail à tenter ». `agree_of_alternates` et `alternates_of_agree` : l’alternance jusqu’au tick relatif D équivaut à l’accord de `candidate` avec la vraie rangée jusqu’à la profondeur D. `east_step`, `east_shift` : deux ticks alternés décalent `east` d’un cran. `failed_test_propagates` : si A passe et `candidate A` est blanc sur ]A, A+4H], les âges A+2j, j ≤ H, passent et lisent les décalés de w = east A. `failed_test_equations` : à chacun de ces âges, `D w n j = evenSource (w décalé de j) n` et `oddSource … n = false` pour A+2j < 2n+2 et 2n+2+2j ≤ A+4H. |
 
 **Lecture.** Sous échec du test à l’échelle H, on obtient un système d’équations en (n, j) sur une seule suite w. Ce sont des égalités de prédiction : `D w n j` contient w(j+n) avec le coefficient 1, et `evenSource` ne dépend que de w(j), …, w(j+n−1) (`causal`). Pour la vraie orbite ces équations sont cohérentes par construction. Une contradiction doit donc venir d’une propriété de w liée à la graine, par exemple au bord gauche, et pas de la seule compatibilité entre âges.
@@ -103,6 +103,21 @@ Deux modules ajoutés, listés dans [modules.txt](experiments/period2/modules.tx
 - *Moitié droite pilotée.* La vraie moitié droite à T = 50, 100, 200, 400, pilotée par un centre alterné pendant 20 000 ticks, garde une colonne 1 non périodique (densité ≈ 0,41). Le théorème de Jen ne s’applique donc pas par ce côté.
 - *Contrainte poussée vers la gauche.* Sous la demi-ligne à mur nul, la contrainte « trace noire aux ticks impairs » se transporte exactement : colonnes 0 et 1 jamais blanches ensemble, colonne 2 constante par paires, colonne 3 avec c3(2i) = c3(2i−3) ∧ c3(2i−1). La fenêtre de la contrainte grossit ensuite (environ 9 cellules à la colonne 7, au moins 24 à la colonne 12). Aucun certificat de largeur bornée n’apparaît.
 - *Survie des graines.* Recherche exhaustive en C (GE2 et les 30 mots) : aucune graine de largeur W ≤ 160 ne survit, et toutes meurent avant le tick ≈ 1,15·W (W = 160 : 4 961 675 candidates au tick W, dernière mort au tick 184). Calcul non certifié.
+
+### Mise aux conventions du kit
+
+Le guide du kit (« Contributing a partial result ») demande un namespace `Ruliology.CellularAutomata.Rule30<Nom>` par module, la forme `module` et les données de certificat dans `Rule30Certificates/`. Les énoncés et les preuves sont inchangés. Seuls les noms complets ont changé :
+
+| Module | Ancien namespace | Nouveau namespace |
+|---|---|---|
+| Rule30DyadicStarts, Rule30NewtonObstruction | Rule30NewtonEscape | le nom du module |
+| Rule30GE2Window, Rule30GE2Cover, Rule30GE2Variety, Rule30GE2Growth | Rule30GE2Budget | le nom du module |
+| Rule30GE2TraceInverse | Rule30GE2Returns | Rule30GE2TraceInverse |
+| Rule30SwapCoverSound, Rule30SwapCoverRun | Rule30SwapCover | le nom du module |
+| Rule30SwapCoverData | Rule30SwapCover | fichier déplacé en `Rule30Certificates/SwapCoverData.lean`, namespace Rule30SwapCoverData |
+| Rule30SingletonTraceRigidity | `Rule30FiniteEditSyndetic` et `Rule30SingletonTraceRigidity`, hors du kit, fichier non `module` | un seul namespace Ruliology.CellularAutomata.Rule30SingletonTraceRigidity, forme `module` |
+
+Les lignes `#print axioms` en fin de fichier sont retirées : `verify.py` fait l’audit. Docstrings ajoutées à Rule30GE2Budget, Rule30GE2Cover et Rule30GE2TraceInverse. `experiments/swap_cover.py` écrit les nouveaux chemins ; il reproduit à l’identique les deux fichiers générés. Après régénération, les 553 blocs de `signatures.txt` (énoncés et axiomes) sont identiques aux précédents, aux noms de namespace et aux retours à la ligne près.
 
 ## Reproduire et vérifier
 
@@ -118,7 +133,7 @@ python3 GE2Variety.py --start 10000
 python3 GE2Variety.py --start 200000
 ```
 
-Ajouter `--fresh` à verify.py pour réélaborer chaque source après le build. Le script s’appuie sur les déclarations publiques écrites en début de ligne dans les modules listés. En cas de changement de style ou de namespace imbriqué, adapter son extraction. Pour régénérer la table des trois blocs, utiliser `python3 experiments/swap_cover.py` dans une copie propre, puis vérifier le diff des deux fichiers générés. Cette commande les réécrit.
+Ajouter `--fresh` à verify.py pour réélaborer chaque source après le build. Le script s’appuie sur les déclarations publiques écrites en début de ligne dans les modules listés, et lit les namespaces imbriqués. En cas de changement de style, adapter son extraction. Pour régénérer la table des trois blocs, utiliser `python3 experiments/swap_cover.py` dans une copie propre, puis vérifier le diff des deux fichiers générés. Cette commande les réécrit.
 
 **Revue effectuée.** Après la reprise du 18 décembre : 28 cibles, audit de 270 théorèmes publics dans les modules et de 6 dans le fichier autonome, signatures régénérées. `verify.py` lit désormais les namespaces imbriqués (cas de Rule30PeriodTwoWesternErrors). Revue précédente : 67 tâches Lake pour les 26 cibles ajoutées et leurs dépendances. Réélaboration séparée des 26 sources et du fichier autonome. L’audit de 249 théorèmes publics dans les modules et de 6 dans le fichier autonome ne rencontre que propext, Classical.choice et Quot.sound, ou aucun axiome. Les 249 incluent les vérifications répétitives du certificat. Il ne s’agit pas de 249 découvertes indépendantes ni d’une validation officielle du prix. Les tables régénérées des trois blocs sont identiques. Les projections à 26 et 27 colonnes reproduisent [le tableau historique](SingletonSwap.md). Les 76 lignes de comptage GE2 et les 120 poids ont été recalculés séparément.
 
@@ -135,6 +150,7 @@ Ajouter `--fresh` à verify.py pour réélaborer chaque source après le build. 
 | 44ab4eb | Newton, complexité et critère dyadique. |
 | 72e0eb8 | Budget GE2, fenêtres, listes et croissance. |
 | 15446da | Documentation et audit. Mêmes contenus que 8273e37, auteur réécrit. |
-| suivant | WesternErrors et NeighbourAges, voir la reprise du 18 décembre. |
+| 1d11366 | WesternErrors et NeighbourAges, voir la reprise du 18 décembre. |
+| suivant | Conventions du catalogue, voir « Mise aux conventions du kit ». |
 
 Les anciens patchs cumulatifs se recouvrent. Ne pas les appliquer sur cette branche. Pour reprendre, utiliser directement le dépôt fourni ou appliquer le dernier patch cumulatif une seule fois à la base indiquée. La documentation et les scripts de reprise sont dans le commit suivant 72e0eb8.

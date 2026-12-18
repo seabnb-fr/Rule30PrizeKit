@@ -1,8 +1,18 @@
 module
 public import Ruliology.CellularAutomata.Rule30GE2Window
 public import Ruliology.CellularAutomata.Rule30GE2TraceInverse
+/-! One cover list per width for every late western word of an eventual period 2.
+`tails n p q` lists the readings that the GE2 automaton allows for `n` steps from state `q` in
+phase `p`. Starting from the first white reading, which comes within ten ticks, and rebuilding
+the start bits from the trace (`Rule30GE2TraceInverse`), `cover N` contains `y % 2^N` for every
+late row `y` (`cover_orbit`). Hence an eventual period 2 gives one age `B` after which every
+western word of every width is in the cover (`late_cover`). The kernel checks the counting
+table: `cover 76` has 158 280 entries (`cover76`). A late word outside the cover excludes
+period 2 (`exclude_of_escape`). -/
+
 @[expose] public section
-namespace Ruliology.CellularAutomata.Rule30GE2Budget
+namespace Ruliology.CellularAutomata.Rule30GE2Cover
+open Rule30GE2Budget Rule30GE2Window Rule30GE2TraceInverse
 open Rule30PeriodTwoWidth13 Rule30GE2Returns Rule30Prize
 open Rule30ZeroBoundary.IntegerForm (F iter)
 
@@ -273,7 +283,4 @@ theorem exclude_of_escape
   obtain ⟨t,ht,N,ne⟩ := esc B
   exact ne (h t ht N)
 
-end Ruliology.CellularAutomata.Rule30GE2Budget
-#print axioms Ruliology.CellularAutomata.Rule30GE2Budget.late_cover
-#print axioms Ruliology.CellularAutomata.Rule30GE2Budget.cover76
-#print axioms Ruliology.CellularAutomata.Rule30GE2Budget.exclude_of_escape
+end Ruliology.CellularAutomata.Rule30GE2Cover

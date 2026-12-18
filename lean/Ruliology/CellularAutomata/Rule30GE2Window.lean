@@ -4,7 +4,8 @@ public import Ruliology.CellularAutomata.Rule30GE2Returns
 
 /-! A necessary condition on one spatial window of every sufficiently late row. -/
 @[expose] public section
-namespace Ruliology.CellularAutomata.Rule30GE2Budget
+namespace Ruliology.CellularAutomata.Rule30GE2Window
+open Rule30GE2Budget
 open Rule30PeriodTwoWidth13 Rule30Jen Rule30PeriodTwo Rule30Prize
 open Rule30ZeroBoundary.IntegerForm (F iter)
 
@@ -117,5 +118,4 @@ theorem exclude_of_misses (miss : ∀ B, ∃ t ≥ B, ¬ Window (rowNat t)) :
   obtain ⟨t,ht,ne⟩ := miss B
   exact ne (h t ht)
 
-end Ruliology.CellularAutomata.Rule30GE2Budget
-#print axioms Ruliology.CellularAutomata.Rule30GE2Budget.late_windows
+end Ruliology.CellularAutomata.Rule30GE2Window

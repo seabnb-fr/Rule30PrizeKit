@@ -87,5 +87,3 @@ theorem no_period_two_of_noSeed (h : NoSeed) :
   exact hK k hk hw
 
 end Ruliology.CellularAutomata.Rule30SwapLanguage
-#print axioms Ruliology.CellularAutomata.Rule30SwapLanguage.no_swap_seed
-#print axioms Ruliology.CellularAutomata.Rule30SwapLanguage.no_period_two_of_noSeed

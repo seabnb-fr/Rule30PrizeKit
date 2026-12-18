@@ -98,4 +98,3 @@ theorem resets_before_white (hr : West r) {t E : Nat} (lt : t+1 ≤ E)
   · rw [show t+1+(E-(t+1))=E by omega]; exact endWhite
 
 end Ruliology.CellularAutomata.Rule30ResetBeforeWhite
-#print axioms Ruliology.CellularAutomata.Rule30ResetBeforeWhite.resets_before_white

@@ -274,6 +274,3 @@ theorem no_tripling {T A : Nat}
   omega
 
 end Ruliology.CellularAutomata.Rule30SingletonScales
-#print axioms Ruliology.CellularAutomata.Rule30SingletonScales.fixed_phase
-#print axioms Ruliology.CellularAutomata.Rule30SingletonScales.prediction_error
-#print axioms Ruliology.CellularAutomata.Rule30SingletonScales.no_tripling

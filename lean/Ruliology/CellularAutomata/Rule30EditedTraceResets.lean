@@ -85,5 +85,3 @@ theorem singleton_edited_resets {A d E t : Nat}
   · intro i hi; rw [col]; exact suffix i hi
 
 end Ruliology.CellularAutomata.Rule30EditedTraceResets
-#print axioms Ruliology.CellularAutomata.Rule30EditedTraceResets.edited_resets
-#print axioms Ruliology.CellularAutomata.Rule30EditedTraceResets.singleton_edited_resets

@@ -66,4 +66,4 @@ LEAN_NUM_THREADS=1 lake build \
   Ruliology.CellularAutomata.Rule30SingletonTraceRigidity
 ```
 
-Les cinq nouveaux modules sont Rule30GE2Budget, Rule30GE2Window, Rule30GE2Cover, Rule30GE2Variety et Rule30GE2Growth. Le dernier importe les quatre autres. Espace de noms commun Ruliology.CellularAutomata.Rule30GE2Budget. Les contrôles #print axioms ne rapportent que les axiomes standard de Lean.
+Les cinq nouveaux modules sont Rule30GE2Budget, Rule30GE2Window, Rule30GE2Cover, Rule30GE2Variety et Rule30GE2Growth. Le dernier importe les quatre autres. Chaque module a son propre espace de noms, Ruliology.CellularAutomata.<nom du module>. Les contrôles #print axioms ne rapportent que les axiomes standard de Lean.

@@ -151,5 +151,3 @@ theorem no_schedule {T : Nat} (alt : AltFrom T) (s : Nat) (c : Nat → Bool) :
   omega
 
 end Ruliology.CellularAutomata.Rule30SwapCollapse
-#print axioms Ruliology.CellularAutomata.Rule30SwapCollapse.run_bound
-#print axioms Ruliology.CellularAutomata.Rule30SwapCollapse.no_finite_partner

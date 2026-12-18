@@ -3,7 +3,8 @@ public import Ruliology.CellularAutomata.Rule30NewtonObstruction
 
 /-! A cofinal two-start test. At scale H only ages H and H+1 are tested. -/
 @[expose] public section
-namespace Ruliology.CellularAutomata.Rule30NewtonEscape
+namespace Ruliology.CellularAutomata.Rule30DyadicStarts
+open Rule30NewtonEscape Rule30NewtonObstruction
 open Rule30Jen Rule30ZeroBoundary Rule30PeriodTwoSideways Rule30SingletonPeriodTwoTarget
 open Rule30PeriodTwoCoupled (altCol)
 open Rule30Prize (center)
@@ -97,6 +98,4 @@ theorem dyadic_no_collision (h : ∀ M : Nat, ∃ k : Nat, M ≤ 2^k ∧
   rw [hk A lo hi pass n a b e] at c
   contradiction
 
-end Ruliology.CellularAutomata.Rule30NewtonEscape
-#print axioms Ruliology.CellularAutomata.Rule30NewtonEscape.dyadic_iff
-#print axioms Ruliology.CellularAutomata.Rule30NewtonEscape.dyadic_no_collision
+end Ruliology.CellularAutomata.Rule30DyadicStarts

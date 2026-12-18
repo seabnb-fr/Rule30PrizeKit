@@ -1,5 +1,14 @@
 module
 public import Ruliology.CellularAutomata.Rule30PeriodTwoWidth13
+/-! A weight floor for finite left seeds under GE2. `dead n t y q k` searches the readings of
+the zero-wall automaton of `Rule30PeriodTwoWidth13` bit by bit, and drops a prefix when the
+automaton rejects it or when it already holds more than `k` black bits. `sound` says that the
+true seed never makes the search answer `true`. The kernel evaluates `check20`, so GE2 on 34
+pairs needs at least 21 black bits among the first 67 (`floor67`), and no seed of weight at
+most 20 satisfies it (`exclude20`). The seed `21058199426242086` of weight 20 satisfies GE2 on
+33 pairs (`sharp`). `schedule` reduces `NoSeedGE2` to a successful search at every budget
+`k ≥ 21`. -/
+
 @[expose] public section
 namespace Ruliology.CellularAutomata.Rule30GE2Budget
 open Rule30PeriodTwoWidth13
@@ -107,5 +116,3 @@ theorem schedule (h : ∀ k, 21 ≤ k → ∃ n, dead n 1 0 10 k = true) :
   omega
 
 end Ruliology.CellularAutomata.Rule30GE2Budget
-#print axioms Ruliology.CellularAutomata.Rule30GE2Budget.floor67
-#print axioms Ruliology.CellularAutomata.Rule30GE2Budget.sharp

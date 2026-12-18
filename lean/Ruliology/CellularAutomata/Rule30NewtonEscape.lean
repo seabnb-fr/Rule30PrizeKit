@@ -243,5 +243,3 @@ theorem collision {T : Nat} (pos : 0 < T) (pass : Passed T) (k : Nat)
   simpa using a
 
 end Ruliology.CellularAutomata.Rule30NewtonEscape
-#print axioms Ruliology.CellularAutomata.Rule30NewtonEscape.collision
-#print axioms Ruliology.CellularAutomata.Rule30NewtonEscape.predictor_iff

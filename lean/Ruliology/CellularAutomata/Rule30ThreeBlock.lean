@@ -7,7 +7,8 @@ are free. All 123 fixed samples belong to the common part of A and B. -/
 @[expose] public section
 namespace Ruliology.CellularAutomata.Rule30ThreeBlock
 open Rule30PeriodTwoSideways (u)
-open Rule30SwapCover (want impossible)
+open Rule30SwapCover (want)
+open Rule30SwapCoverRun (impossible)
 
 def Common (v : Nat → Bool) (start : Nat) : Prop :=
   ∀ i < 49, want i = 2 ∨ (v (start+i)).toNat = want i
@@ -40,4 +41,3 @@ theorem mismatch (R : Nat → Bool) (s : Nat) :
   exact Or.inr (Classical.byContradiction fun ne => hn ⟨t,ht,hi,h,ne⟩)
 
 end Ruliology.CellularAutomata.Rule30ThreeBlock
-#print axioms Ruliology.CellularAutomata.Rule30ThreeBlock.no_three
