@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vérification des axes Rule 30</title>
+<meta name="claude:search" content="Rapport de vérification scientifique d'un programme de recherche sur les automates cellulaires élémentaires (règles 30, 45, 75, 135 et les 256 règles). Chaque axe reçoit un verdict appuyé par des calculs exacts et la littérature. Graphique de croissance des exposants de période comparé à Fibonacci, tableaux de seuils de doublement et de transfert entre règles. Style article de revue, texte en français.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--mut:light-dark(#55545f,#a6a5b6);
+--acc:light-dark(#1d2bd8,#9aa3ff);--line:light-dark(#e2e2ea,#272a3c);--soft:light-dark(#f3f4fb,#151829);
+--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--ref:light-dark(#8b8a97,#7d7c8e);
+--ok:light-dark(#14110f,#ecebf2);--bad:light-dark(#c62828,#ef6b6b);--warn:light-dark(#a35f00,#e0a040);--open:light-dark(#8b8a97,#8e8da0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.08;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}
+h2{font-size:clamp(26px,3.2vw,36px);margin-top:.2em}
+h3{font-size:21px;margin-top:1.4em}
+p{margin:0 0 1em;max-width:72ch}
+.lede{font-size:18px;max-width:68ch}
+a{color:var(--acc)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--line);margin-top:20px}
+.figs div{padding:14px 12px 14px 0;border-bottom:1px solid var(--line)}
+.figs b{display:block;font-family:Spectral,Georgia,serif;font-size:30px;font-weight:600;color:var(--acc);line-height:1.1}
+.figs span{font-size:14px;color:var(--mut)}
+.chartbox{position:relative}
+#chart{width:100%;height:clamp(300px,36vw,460px);display:block}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin:0 0 6px}
+.key i{display:inline-block;width:18px;height:0;border-top:2px solid;vertical-align:middle;margin-right:6px}
+.tip{position:absolute;pointer-events:none;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:8px 10px;font-size:13px;line-height:1.45;box-shadow:0 4px 14px rgba(0,0,0,.12);display:none;white-space:nowrap}
+.cap{font-size:14px;color:var(--mut);margin-top:6px}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);border-block:1px solid var(--line);white-space:nowrap;background:var(--bg)}
+nav.scroll a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;padding:10px 12px;border-radius:6px}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--soft);outline:2px solid var(--acc)}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;z-index:5}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mut)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.v{white-space:nowrap;font-weight:600}
+.v::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:currentColor;vertical-align:1px}
+.ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}.open{color:var(--open)}
+.alt{background:var(--soft)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+@media(max-width:800px){.two{grid-template-columns:minmax(0,1fr)}}
+.steps{margin:14px 0 4px}
+.step{display:grid;grid-template-columns:7.5em minmax(0,1fr) 8.5em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.bar{height:22px;border-radius:0 4px 4px 0;background:var(--acc)}
+.bar.u{background:repeating-linear-gradient(135deg,var(--warn) 0 6px,transparent 6px 11px);border:1px solid var(--warn)}
+.step .d{text-align:right;font-variant-numeric:tabular-nums}
+.eq{font-family:Spectral,Georgia,serif;font-size:19px;background:var(--soft);padding:12px 16px;border-radius:6px;display:inline-block;margin:0 0 1em}
+code{font-size:14px;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--soft);padding:14px;border-radius:6px;font-size:13.5px;line-height:1.5}
+.copy{font:inherit;font-size:14px;min-height:44px;padding:8px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;cursor:pointer}
+.copy:focus-visible{outline:2px solid var(--acc)}
+details summary{cursor:pointer;color:var(--acc);min-height:44px;display:flex;align-items:center}
+ul{padding-left:1.2em;max-width:72ch}li{margin:.3em 0}
+.next{counter-reset:k;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media(max-width:900px){.next{grid-template-columns:minmax(0,1fr)}}
+.next div{border-top:3px solid var(--acc);padding-top:12px}
+.next h3{margin-top:0}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-weight:400}.stack td:empty{display:none}.step{grid-template-columns:6em minmax(0,1fr) 6.5em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap hero">
+<div>
+<h1>La loi de Fibonacci est exacte pour le relèvement entier, pas modulo 2</h1>
+<p class="lede">Sur seize affirmations du programme, onze sont confirmées, mais plusieurs étaient déjà publiées ou prouvées en Lean. Une est réfutée : l'égalité f(n) = F(n+2). Le transfert 30 → 45 est nouveau et vrai seulement jusqu'à n = 8. Le seuil de 2,1 milliards n'est pas vérifié et la colonne centrale reste ouverte.</p>
+<p>Méthode : calcul exact des diagonales (graine unique), recensement des 256 règles, comparaison avec le catalogue Lean du Rule 30 Prize Kit et avec la littérature.</p>
+<div class="figs">
+<div><b>n ≤ 1</b><span>seules profondeurs où f(n) = F(n+2) modulo 2</span></div>
+<div><b>87&#8239;867</b><span>première profondeur à période 32, côté lent</span></div>
+<div><b>146</b><span>règles constantes : recensement reproduit</span></div>
+<div><b>n ≤ 8</b><span>f₄₅(n) = f₃₀(n+2), puis rupture à n = 9</span></div>
+</div>
+</div>
+<div class="chartbox">
+<div class="key"><span><i style="border-color:var(--ref);border-top-style:dashed"></i>F(n+2), relèvement entier (exact)</span><span><i style="border-color:var(--s1)"></i>Règle 30, exposant binaire f(n)</span><span><i style="border-color:var(--s2)"></i>Règle 45, exposant binaire f(n)</span></div>
+<svg id="chart" role="img" aria-label="Exposant f(n) en échelle log 2 selon la profondeur n, pour Fibonacci, la règle 30 et la règle 45"></svg>
+<div class="tip" id="tip"></div>
+<p class="cap">Côté rapide (diagonales (t, t−n)), calcul exact jusqu'à n = 46. Axe vertical : log₂ f(n). À n = 46, la période de la règle 30 vaut 2¹⁸ ; Fibonacci prédit 2³³.</p>
+</div>
+</div>
+</header>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#synthese">Synthèse</a><a href="#axe12">Axes I–II</a><a href="#axe3">III</a><a href="#axe4">IV</a><a href="#axe5">V</a><a href="#axe6">VI</a><a href="#axe7">VII</a><a href="#axe8">VIII</a><a href="#lambda">λ et 2-adique</a><a href="#suite">Prochaines étapes</a><a href="#methode">Méthode</a>
+</nav>
+
+<section class="band" id="synthese">
+<div class="wrap">
+<h2>Synthèse globale : seize affirmations, seize verdicts</h2>
+<div class="scroll">
+<table class="stack" id="verdicts">
+<thead><tr><th>Affirmation du programme</th><th>Verdict</th><th>Preuve ou source</th></tr></thead>
+<tbody></tbody>
+</table>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="axe12">
+<div class="wrap two">
+<div>
+<h2>Axes I–II : le relèvement et les degrés max-plus sont exacts</h2>
+<p>Le relèvement P<sub>t,i</sub>(X) ∈ ℤ[X], avec la graine X, redonne l'automate par P(1) mod 2. C'est automatique : la réduction modulo 2 et l'évaluation sont des morphismes d'anneaux. Contrôlé pour les règles 30, 45, 90, 110 et 150, t ≤ 10.</p>
+<p>Comme tous les coefficients de l'ANF valent 0 ou 1, il n'y a aucune annulation dans ℤ. Le degré suit donc exactement la formule max-plus. Contrôlé sur chaque cellule, mêmes règles.</p>
+<p class="eq">d<sub>t+1,i</sub> = max<sub>S : a<sub>S</sub>=1</sub> Σ<sub>j∈S</sub> d<sub>t,i+j</sub></p>
+<p>Fait observé : au centre, le degré en X de la règle 30 vaut 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, donc F(t+1). Celui de la règle 45 vaut F(t+1) − 1.</p>
+</div>
+<div>
+<h3>Point faible : deux relèvements différents sont mélangés</h3>
+<p>Le texte des axes I–II utilise la variable de graine X. L'axe IV utilise le temps t, via la base de Newton C(t, j). Ce sont deux objets différents. Fibonacci apparaît dans les deux, mais pour des raisons distinctes.</p>
+<p>Le degré max-plus ne dit rien sur l'automate binaire : la réduction modulo 2 détruit précisément les termes dominants (voir l'axe IV).</p>
+<h3>Pour 256 règles d'un coup</h3>
+<p>Le relèvement universel avec les huit coefficients A<sub>S</sub> comme variables est valide. C'est une spécialisation d'un seul système polynomial. Il n'apporte rien tant qu'on n'en tire pas un énoncé sur la réduction modulo 2.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="axe3">
+<div class="wrap two">
+<div>
+<h2>Axe III : période et exposant sont liés exactement</h2>
+<p>Si l'annulateur minimal d'une suite périodique sur 𝔽₂ est (X−1)<sup>f</sup>, sa période est 2<sup>⌈log₂ f⌉</sup>. C'est le résultat classique sur l'ordre de (x+1)<sup>f</sup> (Lidl–Niederreiter, <em>Finite Fields</em>, chapitre 3 ; numéro du théorème à vérifier dans le livre).</p>
+<p>Vérifié sur toutes les diagonales calculées : 188 diagonales droites des règles 30, 45, 75, 135 et 98&#8239;296 diagonales gauches de la règle 30. Aucune exception.</p>
+</div>
+<div>
+<h3>Ce qui manquait : le cadre</h3>
+<p>La forme (X−1)<sup>f</sup> suppose une période qui est une puissance de 2. Pour les diagonales de pente ±1 des 256 règles, c'est vrai (axe VII). Pour une diagonale à transitoire, l'annulateur est X<sup>a</sup>(X−1)<sup>f</sup> : le facteur X<sup>a</sup> porte le transitoire.</p>
+<p>Le curseur f = 95 → période 128 → 7 doublements du texte d'origine est correct.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="axe4">
+<div class="wrap">
+<h2>Axe IV : Fibonacci est un plafond, l'exposant réel est bien plus bas</h2>
+<div class="two">
+<div>
+<p>Relèvement entier de la récurrence droite D<sub>n</sub>(t+1) = D<sub>n</sub>(t) + u + v + uv. Le degré en t vaut <b>exactement</b> F(n+2) − 1 (vérifié n ≤ 11, preuve par récurrence sur les degrés). L'exposant binaire f(n) est le plus grand indice de coefficient de Newton <b>impair</b>, plus 1.</p>
+<p>Le coefficient dominant entier est pair dès n = 2. Par le théorème de Kummer, sa valuation v₂ ajoute les retenues de F(n+1)−1 + F(n)−1. Elle croît elle-même comme Fibonacci : 1 404 881 154 à n = 45. L'exposant binaire dépend donc de coefficients profonds, jamais du dominant.</p>
+<p>Ordre de grandeur réel : log₂ de la période ≈ 0,39 n à n = 46, contre ≈ 0,69 n pour Fibonacci. Le kit prouve déjà en Lean une borne n/2 + O(log* n) (<code>Rule30RecordCharge</code>) et 5·e(n) ≤ 3n + 6 (<code>Rule30OddEdgePeriods</code>). Mes données les respectent.</p>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th class="num">n</th><th class="num">F(n+2)</th><th class="num">f(n) mod 2</th><th class="num">v₂ du coeff. dominant</th></tr></thead>
+<tbody id="fibtab"></tbody>
+</table>
+</div>
+</div>
+<p><b>Correction à faire :</b> « degré temporel exact de Fibonacci, déjà publié » n'est vrai que pour le relèvement entier. Les résumés arXiv trouvés parlent de « bornes » et de « plafond » de Fibonacci, pas d'égalité.</p>
+</div>
+</section>
+
+<section class="band" id="axe5">
+<div class="wrap">
+<h2>Axe V : le critère de doublement est exact et déjà connu ; la prédiction reste ouverte</h2>
+<div class="two">
+<div>
+<h3>Côté rapide</h3>
+<p>Doublement ⇔ parité impaire de la source sur une période. Vérifié à chaque profondeur : 29/29 pour la règle 30 et 24/24 pour la règle 45. Le « coefficient critique » d'indice P−1 est exactement cette parité (transformée de Möbius), vérifié aux mêmes profondeurs. C'est donc un seul critère, pas deux.</p>
+<p>Déjà publié : Brunnbauer (2019) pour la règle 30, et prouvé en Lean dans <code>Rule30RightEdgeDoublingParity</code> (6 décembre 2026), avec l'interdiction d'un troisième doublement consécutif.</p>
+<p>Profondeurs des doublements, règle 30 : 1, 3, 4, 6, 7, 9, 15, 16, 24, 25, 27, 29, 34, 36, 37, 39, 41, 43 (périodes 2 à 2¹⁸).</p>
+</div>
+<div>
+<h3>Côté lent (diagonales (t, −t+n))</h3>
+<p>Première profondeur où la période atteint chaque palier, calcul exact jusqu'à n = 98 294 :</p>
+<div class="steps" id="slow"></div>
+<p class="cap">Barres en échelle logarithmique. Hachuré : valeur annoncée, non vérifiée.</p>
+<p>Diagonales blanches : 2, 7, 28, 399, 53 207, 58 286, 87 866. C'est exactement la liste prouvée en Lean dans <code>Rule30SeedLeftSide</code>. Chaque doublement suit une diagonale blanche avec parité impaire (Rowland 2006). La blanche 53 207 a une parité paire, donc pas de doublement.</p>
+</div>
+</div>
+<h3>Le seuil de 2,1 milliards n'est pas vérifiable par simulation directe</h3>
+<p>Le régime périodique de la diagonale n commence vers t ≈ 1,35 n (mesuré). Simuler jusqu'à n = 2,1·10⁹ coûte donc de l'ordre de 10¹⁸ mises à jour. Une récurrence sur les seules parties périodiques ne suffit pas : à chaque diagonale blanche de parité paire, un bit dépend du transitoire. Ce sont les bifurcations 53 208, 58 287 et 72 576 décrites dans <code>Rule30FourLeftSides</code>. La méthode qui a produit 2,1 milliards doit dire comment elle fixe ces bits. Sinon, il ne faut pas citer ce chiffre.</p>
+</div>
+</section>
+
+<section class="band alt" id="axe6">
+<div class="wrap">
+<h2>Axe VI : le transfert 30 → 45 est exact jusqu'à n = 8, puis casse</h2>
+<div class="two">
+<div>
+<p>Résultat nouveau de cette vérification. Les exposants coïncident avec un décalage de 2 : f₄₅(n) = f₃₀(n+2) pour 0 ≤ n ≤ 8. Les suites elles-mêmes diffèrent dès n = 3 (aucun décalage ni complément ne les relie). Seul l'indice de Newton dominant est commun ; la différence des supports reste strictement en dessous.</p>
+<p>À n = 9, cette différence atteint l'indice critique 63 → 64. La règle 45 double (période 128) ; la règle 30 reste à 64. Même phénomène pour la règle 75 : f₇₅(n) = f₃₀(n+2) jusqu'à n = 6.</p>
+<p>L'identité σ₃₀ + σ₄₅ = A est juste, mais triviale. Elle compare les deux portes sur les <b>mêmes</b> entrées ; les vraies diagonales des deux règles ont des entrées différentes.</p>
+<p>La règle 135 a exactement les périodes de la règle 30 jusqu'à n = 46, comme annoncé dans la prépublication (« complément translaté »).</p>
+</div>
+<div class="scroll">
+<table class="stack">
+<thead><tr><th class="num">n</th><th class="num">f₄₅(n)</th><th class="num">f₃₀(n+2)</th><th>Égal ?</th></tr></thead>
+<tbody id="trtab"></tbody>
+</table>
+</div>
+</div>
+<h3>Pas de décalage constant des seuils</h3>
+<p>Écart m₃₀(k) − m₄₅(k) entre les profondeurs du k-ième doublement, pour k = 1 à 18 : <span id="gaps"></span>. Il vaut 2 pour k = 2 à 6, puis varie entre 3 et 10. Un opérateur de transfert ne peut donc pas être un simple décalage.</p>
+<p>Antériorité à citer : « [WSC19] Pattern Periodicity in Diagonals of the Rule 45 Cellular Automaton », Wolfram Community, 2019, qui observe déjà les doublements de la règle 45.</p>
+</div>
+</section>
+
+<section class="band" id="axe7">
+<div class="wrap two">
+<div>
+<h2>Axe VII : recensement reproduit, théorème 8.2 correct mais connu</h2>
+<p>Recensement refait : 256 règles, profondeurs 0–64, graine unique, deux côtés. Côté droit, fenêtre 16 384 : <b>146</b> constantes, 83 bornées, 23 croissantes, et <b>exactement {30, 45, 75, 135}</b> hors fenêtre. La prépublication donne 146 / 81 / 25 / 4. L'écart de 2 règles vient du critère « borné ou croissant », qui n'est pas donné.</p>
+<p>Le recensement est d'un seul côté. Le côté gauche donne l'image miroir {86, 89, 101, 149}.</p>
+<p>Explication structurelle (vérifiée) : les quatre règles hors fenêtre sont exactement les règles L ⊕ g(C, R) dont la porte g est de type OU : C∨R (30), C∨¬R (45), ¬C∨R (75), ¬C∨¬R (135). Parmi les 16 règles L + g(C, R), seules celles-ci dépassent la fenêtre.</p>
+</div>
+<div>
+<h3>Théorème 8.2 (périodes dyadiques pour les 256 règles)</h3>
+<p>La démonstration est correcte. Une diagonale est un état d'un bit forcé par deux diagonales périodiques ; sur un bloc, la composition est une remise à 0, une remise à 1, l'identité ou l'inversion. La période au plus double.</p>
+<p>Elle n'est pas nouvelle. Elle découle du théorème 4 de Jen (1986), cité ainsi par Rowland (2006). Pour la règle 30, elle est déjà en Lean (<code>Rule30Diagonals</code>). D'après les extraits, la prépublication ne la prouve que pour les 16 règles « left-linear » (corollaire 10).</p>
+<p>Contrôle numérique : 32 964 périodes détectées sur les 256 règles et les deux côtés, toutes des puissances de 2.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="axe8">
+<div class="wrap two">
+<div>
+<h2>Axe VIII : la colonne centrale reste ouverte</h2>
+<p>Les trois problèmes du prix (non-périodicité, fréquence 1/2, coût de calcul) restent ouverts. Le kit les formalise en Lean (<code>Problem1</code>, <code>Problem2</code>, <code>Problem3</code>), avec 163 formes équivalentes du problème 1.</p>
+<p>La reformulation c(t) = D<sub>t</sub>(t) est correcte et déjà dans le kit (<code>center_eq_R</code>, <code>center_eq_D</code>). Le kit dit lui-même que la borne de période 2<sup>j</sup> dépasse j : ces théorèmes ne disent rien de la colonne centrale.</p>
+</div>
+<div>
+<h3>Ce qui manque pour un « transfert de complexité »</h3>
+<p>Il faut une borne inférieure de complexité qui passe des diagonales à leur trace. Pour la règle 30, des bornes inférieures sur les périodes existent (<code>Rule30RightPeriods</code>, et ⌊m/2⌋ + 1 d'après les extraits de la prépublication). Aucun résultat connu ne les transmet à la colonne centrale. C'est le vrai verrou.</p>
+</div>
+</div>
+</section>
+
+<section class="band" id="lambda">
+<div class="wrap two">
+<div>
+<h2>Relèvement λ : valide, mais pas perturbatif</h2>
+<p>F<sub>λ</sub> = F₃₀ + λ(1 + C) sur 𝔽₂[λ] : λ = 0 redonne la règle 30, λ = 1 la règle 45, sur tout le cône jusqu'à t = 20. La construction est donc correcte.</p>
+<p>Mais le degré en λ double presque à chaque pas : 1, 2, 3, 5, 9, 17, 32, 63, 115, 227… jusqu'à 176 320 à t = 20. Tronquer à l'ordre 1 donne une mauvaise règle 45 dès t = 2. À t = 20, 25 cellules sur 41 sont fausses. On ne peut pas traiter 45 comme une petite perturbation de 30.</p>
+</div>
+<div>
+<h2>Valuations 2-adiques : la bonne formulation</h2>
+<p>f(n) = 1 + max{j : v₂(c<sub>n,j</sub>) = 0} est exact. Vérifié pour n ≤ 11 contre le calcul binaire direct.</p>
+<p>C'est la formulation qui explique l'écart à Fibonacci : il faut suivre les retenues de Kummer sur <b>tous</b> les coefficients, pas seulement le dominant. C'est la piste la plus propre pour un énoncé nouveau.</p>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="suite">
+<div class="wrap">
+<h2>Prochaines étapes : trois énoncés à démontrer, un chiffre à documenter</h2>
+<div class="next">
+<div><h3>Lemme de transfert dominant</h3><p>Prouver que f₄₅(n) = f₃₀(n+2) tant que le support de la différence reste sous l'indice critique. Caractériser la première rupture (n = 9) et tester si chaque rupture tombe sur un doublement d'une seule des deux règles.</p></div>
+<div><h3>Famille OU</h3><p>Montrer que les règles L ⊕ (C* ∨ R*) ont des périodes droites non bornées, avec une borne inférieure de croissance. La borne supérieure existe dans <code>Rule30GateClocks</code> pour toute porte sur fond blanc ; il faut l'étendre au fond alterné des règles 45 et 75.</p></div>
+<div><h3>Retenues de Kummer</h3><p>Décrire l'écart log₂ F(n+2) − log₂ f(n) par les retenues des additions de degrés. C'est le cœur d'un manuscrit sur le titre proposé, qui devra citer le kit, Rowland, Brunnbauer et Jen.</p></div>
+</div>
+<p style="margin-top:24px"><b>À documenter :</b> la méthode et le certificat du seuil de 2,1 milliards (période 64, côté lent).</p>
+</div>
+</section>
+
+<section class="band" id="methode">
+<div class="wrap">
+<h2>Méthode, limites et sources</h2>
+<div class="two">
+<div>
+<ul>
+<li>Graine unique sur fond 0, partout. « Droite » = (t, t−n), « gauche » = (t, −t+n). Les sources ne nomment pas toutes les côtés de la même façon.</li>
+<li>Côté rapide : 2²⁷ pas de temps, n ≤ 46. Côté lent : 2¹⁸ pas de temps, résultats valables jusqu'à n = 98 294.</li>
+<li>Recensement : fenêtres de 700 et 16 384 pas. Avec 700 pas, le résultat dépend du critère de détection : la règle 225, et avec un critère plus strict les règles linéaires 60, 105, 150 et 195, dépassent aussi la fenêtre.</li>
+<li>Un sous-agent a cherché la littérature. arxiv.org et community.wolfram.com sont bloqués dans cet environnement. Les prépublications arXiv:2609.25078 et 2609.25077 ont donc été lues par extraits de moteur de recherche seulement. Les numéros de théorèmes cités à partir d'elles ne sont pas confirmés.</li>
+<li>Aucune nouvelle démonstration n'a été formalisée en Lean.</li>
+</ul>
+</div>
+<div>
+<p><button class="copy" id="cp" type="button">Copier les commandes</button></p>
+<pre id="cmds">gcc -O3 -march=native -o diag diag.c
+./diag 30 R 46 27 &gt; out/r30R.txt
+./diag 30 L 100000 18 &gt; out/r30L_100k.txt
+./census.sh 14 &amp;&amp; python3 classify.py 14
+python3 intlift.py
+python3 lambda_lift.py</pre>
+<p class="cap">Code et résultats bruts : dossier <code>verification-axes/</code> de la copie locale de Rule30PrizeKit (non publié sur GitHub).</p>
+</div>
+</div>
+<details>
+<summary>Données du graphique (n, F(n+2), f₃₀, f₄₅)</summary>
+<div class="scroll"><table><thead><tr><th class="num">n</th><th class="num">F(n+2)</th><th class="num">f₃₀(n)</th><th class="num">f₄₅(n)</th></tr></thead><tbody id="datatab"></tbody></table></div>
+</details>
+</div>
+</section>
+
+<script>
+{
+const f30=[1,2,2,3,5,8,9,17,26,33,59,64,64,64,64,65,129,194,255,255,256,255,254,256,257,513,770,1025,1795,2049,3844,4096,4092,4095,4097,8192,8193,16385,24578,32769,57347,65537,122884,131073,253957,262143,262141];
+const f45=[2,3,5,8,9,17,26,33,59,65,124,127,128,129,257,386,512,512,511,511,513,1024,1024,1025,2049,3074,4097,7171,8190,8193,16383,16385,32768,32769,65537,98306,131068,131073,262141,262145,524286,524289,1048575,1048575,1048576,1048574,1048577];
+const Fib=[0,1];while(Fib.length<60)Fib.push(Fib[Fib.length-1]+Fib[Fib.length-2]);
+const FN=n=>Fib[n+2];
+const fmt=x=>x.toLocaleString('fr-FR');
+const V={ok:'ok',bad:'bad',warn:'warn',open:'open'};
+const rows=[
+['Relèvement entier canonique (axe I)','ok','Confirmé','Morphisme d\'anneaux ; contrôlé pour 5 règles, t ≤ 10.'],
+['Degrés max-plus exacts (axe II)','ok','Confirmé','Exact pour 5 règles, t ≤ 10 : aucune annulation dans ℤ.'],
+['(X−1)^f ⇔ période 2^⌈log₂ f⌉ (axe III)','ok','Confirmé, classique','Ordre de (x+1)^f (Lidl–Niederreiter). Aucune exception sur 98 484 diagonales.'],
+['f(n) = F(n+2) exactement (axe IV)','bad','Réfuté modulo 2','Vrai seulement pour n = 0 et 1. Exact pour le degré du relèvement entier.'],
+['Borne de Fibonacci (axe IV)','ok','Confirmée, très lâche','Période réelle ≈ 2^(0,39 n) ; borne n/2 + O(log* n) déjà en Lean (Rule30RecordCharge).'],
+['Doublement ⇔ parité impaire (axes V–VI)','ok','Confirmé, déjà connu','29/29 (règle 30), 24/24 (règle 45). Brunnbauer 2019 ; Rule30RightEdgeDoublingParity.'],
+['Coefficient critique décide le doublement (axe V)','ok','Confirmé','Même critère : le coefficient d\'indice P−1 est la parité sur une période.'],
+['Seuils côté lent des périodes 2 à 32','ok','Confirmé','Profondeurs 3, 8, 29, 400, 87 867 ; diagonales blanches identiques à Rule30SeedLeftSide.'],
+['Période 64 vers 2,1 milliards','warn','Non vérifié','De l\'ordre de 10¹⁸ mises à jour par simulation directe ; méthode à documenter.'],
+['σ₃₀ + σ₄₅ = A (axe VI)','ok','Confirmé, trivial','Vrai sur des entrées communes ; ne relie pas les vraies diagonales.'],
+['Transfert exact 30 → 45 (axe VI)','warn','Partiel, nouveau','f₄₅(n) = f₃₀(n+2) pour n ≤ 8, rupture à n = 9.'],
+['Périodes dyadiques pour les 256 règles (8.2)','ok','Confirmé, déjà connu','Preuve correcte ; Jen 1986 via Rowland 2006. 32 964 périodes, toutes des puissances de 2.'],
+['Recensement 146 / 81 / 25 / 4 (axe VII)','ok','Reproduit','146 et {30, 45, 75, 135} identiques ; 83 / 23 selon le critère.'],
+['Relèvement λ des perturbations (section 10)','warn','Valide, non perturbatif','Degré en λ ≈ ×2 par pas ; ordre 1 faux dès t = 2.'],
+['Valuations 2-adiques (chantier E)','ok','Confirmé','Formulation exacte (n ≤ 11) ; v₂ du coefficient dominant croît comme Fibonacci.'],
+['Irréductibilité de la colonne centrale (axe VIII)','open','Ouvert','Problèmes 1–3 du prix ; aucune borne inférieure connue.']];
+document.querySelector('#verdicts tbody').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td><span class="v ${V[r[1]]}">${r[2]}</span></td><td>${r[3]}</td></tr>`).join('');
+const v2=[0,0,1,1,2,4,8,15,23,39,65,106];
+document.getElementById('fibtab').innerHTML=v2.map((v,n)=>`<tr><td class="num">${n}</td><td class="num">${fmt(FN(n))}</td><td class="num">${fmt(f30[n])}</td><td class="num">${v}</td></tr>`).join('');
+document.getElementById('trtab').innerHTML=[...Array(13).keys()].map(n=>{const a=f45[n],b=f30[n+2];return `<tr><td class="num">${n}</td><td class="num">${fmt(a)}</td><td class="num">${fmt(b)}</td><td>${a===b?'oui':'<b>non</b>'}</td></tr>`}).join('');
+const m30=[1,3,4,6,7,9,15,16,24,25,27,29,34,36,37,39,41,43],m45=[0,1,2,4,5,7,9,13,14,20,23,24,26,29,31,33,34,37];
+document.getElementById('gaps').textContent=m30.map((x,i)=>x-m45[i]).join(', ');
+const slow=[[2,3],[4,8],[8,29],[16,400],[32,87867],[64,2.1e9,1]];
+const L=Math.log10(2.1e9);
+document.getElementById('slow').innerHTML=slow.map(([p,d,u])=>`<div class="step"><span>période ${p}</span><div class="bar${u?' u':''}" style="width:${Math.max(3,100*Math.log10(d)/L)}%"></div><span class="d">${u?'≈ 2,1·10⁹':fmt(d)}</span></div>`).join('');
+document.getElementById('datatab').innerHTML=f30.map((x,n)=>`<tr><td class="num">${n}</td><td class="num">${fmt(FN(n))}</td><td class="num">${fmt(x)}</td><td class="num">${fmt(f45[n])}</td></tr>`).join('');
+
+const svg=document.getElementById('chart'),tip=document.getElementById('tip'),NS='http://www.w3.org/2000/svg';
+const series=[{k:'fib',c:'var(--ref)',d:f30.map((_,n)=>FN(n)),dash:'5 4',name:'F(n+2)'},{k:'r30',c:'var(--s1)',d:f30,name:'Règle 30'},{k:'r45',c:'var(--s2)',d:f45,name:'Règle 45'}];
+let geo=null;
+function draw(){
+ const W=svg.clientWidth,H=svg.clientHeight,m={l:44,r:12,t:10,b:34};
+ const x=n=>m.l+(W-m.l-m.r)*n/46,y=v=>H-m.b-(H-m.t-m.b)*Math.log2(v)/34;
+ let s='';
+ for(const k of [0,8,16,24,32]){const yy=y(2**k);s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${yy}" y2="${yy}" stroke="var(--line)"/><text x="${m.l-6}" y="${yy+4}" text-anchor="end" font-size="12" fill="var(--mut)">2^${k}</text>`}
+ for(const n of [0,10,20,30,40,46]){s+=`<text x="${x(n)}" y="${H-m.b+18}" text-anchor="middle" font-size="12" fill="var(--mut)">${n}</text>`}
+ s+=`<text x="${(W+m.l)/2}" y="${H-4}" text-anchor="middle" font-size="12" fill="var(--mut)">profondeur n</text>`;
+ for(const se of series){s+=`<polyline fill="none" stroke="${se.c}" stroke-width="2" stroke-linejoin="round" ${se.dash?`stroke-dasharray="${se.dash}"`:''} points="${se.d.map((v,n)=>x(n)+','+y(v)).join(' ')}"/>`}
+ s+=`<line id="xh" y1="${m.t}" y2="${H-m.b}" stroke="var(--mut)" stroke-width="1" visibility="hidden"/>`;
+ svg.innerHTML=s;geo={x,y,m,W,H};
+}
+const ro=new ResizeObserver(draw);ro.observe(svg);
+svg.addEventListener('pointermove',e=>{
+ if(!geo)return;const r=svg.getBoundingClientRect(),px=e.clientX-r.left;
+ const n=Math.max(0,Math.min(46,Math.round((px-geo.m.l)/(geo.W-geo.m.l-geo.m.r)*46)));
+ const xh=svg.querySelector('#xh');xh.setAttribute('x1',geo.x(n));xh.setAttribute('x2',geo.x(n));xh.setAttribute('visibility','visible');
+ tip.innerHTML=`<b>n = ${n}</b><br>F(n+2) = ${fmt(FN(n))}<br>Règle 30 : f = ${fmt(f30[n])}<br>Règle 45 : f = ${fmt(f45[n])}`;
+ tip.style.display='block';const left=Math.min(geo.x(n)+12,geo.W-tip.offsetWidth-4);tip.style.left=Math.max(0,left)+'px';tip.style.top='40px';
+});
+svg.addEventListener('pointerleave',()=>{tip.style.display='none';const xh=svg.querySelector('#xh');if(xh)xh.setAttribute('visibility','hidden')});
+document.getElementById('cp').addEventListener('click',async()=>{const b=document.getElementById('cp');try{await navigator.clipboard.writeText(document.getElementById('cmds').textContent);b.textContent='Copié'}catch(err){b.textContent='Copie refusée'}});
+}
+</script>
+</body>
+</html>
