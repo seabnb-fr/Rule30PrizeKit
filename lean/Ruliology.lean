@@ -624,6 +624,34 @@ public import Ruliology.CellularAutomata.Rule30WesternLegalBudget
 public import Ruliology.CellularAutomata.Rule30RayEntropyAndDryCollapse
 public import Ruliology.CellularAutomata.Rule30NegabinarySignDomination
 public import Ruliology.CellularAutomata.Rule30EastChannelCapacity
+public import Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget
+public import Ruliology.CellularAutomata.Rule30NewtonEscape
+public import Ruliology.CellularAutomata.Rule30NewtonObstruction
+public import Ruliology.CellularAutomata.Rule30DyadicStarts
+public import Ruliology.CellularAutomata.Rule30NeighbourAges
+public import Ruliology.CellularAutomata.Rule30GE2Budget
+public import Ruliology.CellularAutomata.Rule30GE2Window
+public import Ruliology.CellularAutomata.Rule30GE2TraceInverse
+public import Ruliology.CellularAutomata.Rule30GE2Cover
+public import Ruliology.CellularAutomata.Rule30GE2Variety
+public import Ruliology.CellularAutomata.Rule30GE2Growth
+public import Ruliology.CellularAutomata.Rule30SingletonTraceRigidity
+public import Ruliology.CellularAutomata.Rule30ResetBeforeWhite
+public import Ruliology.CellularAutomata.Rule30EditedTraceResets
+public import Ruliology.CellularAutomata.Rule30SingletonScales
+public import Ruliology.CellularAutomata.Rule30SwapStrip
+public import Ruliology.CellularAutomata.Rule30SwapCollapse
+public import Ruliology.CellularAutomata.Rule30SingletonSwapExclusion
+public import Ruliology.CellularAutomata.Rule30SwapLanguage
+public import Ruliology.CellularAutomata.Rule30SwapCoverSound
+public import Ruliology.CellularAutomata.Rule30SwapCoverRun
+public import Ruliology.CellularAutomata.Rule30ThreeBlock
+public import Ruliology.CellularAutomata.Rule30ThreeBlockFinite
+public import Ruliology.CellularAutomata.Rule30ThreeSwapTapes
+public import Ruliology.CellularAutomata.Rule30ThreeBlockLanguage
+public import Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors
+public import Ruliology.CellularAutomata.Rule30PeriodTwoSynthesis
+public import Ruliology.CellularAutomata.Rule30StrongEscape
 
 /-!
 # Rule 30 Prize: Lean snapshot
