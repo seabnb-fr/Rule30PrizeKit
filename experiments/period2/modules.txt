@@ -17,8 +17,8 @@ Rule30SingletonPeriodTwoTarget
 Rule30SingletonScales
 Rule30SingletonSwapExclusion
 Rule30SingletonTraceRigidity
+Rule30StrongEscape
 Rule30SwapCollapse
-Rule30SwapCover
 Rule30SwapCoverRun
 Rule30SwapCoverSound
 Rule30SwapLanguage

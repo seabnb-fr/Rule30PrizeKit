@@ -6,7 +6,7 @@ tick 266 suffices. No hypothesis is made about subsequent ticks. -/
 @[expose] public section
 namespace Ruliology.CellularAutomata.Rule30ThreeBlockFinite
 open Rule30Jen Rule30Ether Rule30PeriodTwoSideways Rule30PeriodTwoCoupled
-open Rule30SwapCover (want)
+open Rule30SwapCoverSound (want)
 
 def Alternates (T : Nat) := ∀ j ≤ 266, cell (T+j) 0 = altCol j
 

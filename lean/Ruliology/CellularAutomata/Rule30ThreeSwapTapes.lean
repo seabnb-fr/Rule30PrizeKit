@@ -6,7 +6,7 @@ public import Ruliology.CellularAutomata.Rule30SingletonSwapExclusion
 A disagreement is forced by white sample 132, counting from zero. -/
 @[expose] public section
 namespace Ruliology.CellularAutomata.Rule30ThreeSwapTapes
-open Rule30SwapCover (want)
+open Rule30SwapCoverSound (want)
 open Rule30ThreeBlock (Common no_three)
 open Rule30ThreeBlockFinite (Alternates finite_mismatch)
 open Rule30PeriodTwoSideways (u)

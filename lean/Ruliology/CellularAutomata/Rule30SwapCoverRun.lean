@@ -4,7 +4,7 @@ public import Ruliology.CellularAutomata.Rule30Certificates.SwapCoverData
 /-! Generated chain of checked inclusions, with four unconstrained readings. -/
 @[expose] public section
 namespace Ruliology.CellularAutomata.Rule30SwapCoverRun
-open Rule30SwapCover Rule30SwapCoverSound Rule30SwapCoverData
+open Rule30SwapCoverSound Rule30SwapCoverData
 open Rule30PeriodTwoSideways (u)
 set_option maxRecDepth 10000
 set_option maxHeartbeats 4000000

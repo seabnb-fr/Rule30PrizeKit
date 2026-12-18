@@ -6,7 +6,7 @@ public import Ruliology.CellularAutomata.Rule30SwapLanguage
 The previous constraints accepted the constant-A tape at every horizon. -/
 @[expose] public section
 namespace Ruliology.CellularAutomata.Rule30ThreeBlockLanguage
-open Rule30SwapCover (want)
+open Rule30SwapCoverSound (want)
 open Rule30SwapStrip (wa wb)
 open Rule30SwapLanguage (Refined)
 open Rule30SwapCollapse (mark)

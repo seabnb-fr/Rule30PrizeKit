@@ -7,7 +7,7 @@ are free. All 123 fixed samples belong to the common part of A and B. -/
 @[expose] public section
 namespace Ruliology.CellularAutomata.Rule30ThreeBlock
 open Rule30PeriodTwoSideways (u)
-open Rule30SwapCover (want)
+open Rule30SwapCoverSound (want)
 open Rule30SwapCoverRun (impossible)
 
 def Common (v : Nat → Bool) (start : Nat) : Prop :=

@@ -1,6 +1,6 @@
 # Reprise de la preuve Lean de la règle 30, période 2
 
-**Dernière revue le 18 décembre 2026.** Branche `rule30-singleton-trace-rigidity` du fork `seabnb-fr/Rule30PrizeKit`, base du kit `0cc30b8795dc192b6c1596c8522b2276a0f2b1e1` (main amont, qui contient déjà les PR #725 et #727). La section [Reprise du 18 décembre](#reprise-du-18-décembre) décrit les deux modules ajoutés après `15446da`, la mise aux conventions du kit et le module de synthèse `Rule30PeriodTwoSynthesis`. Ce document synthétise la discussion et les résultats techniques. Les noms et les hypothèses du code Lean font foi.
+**Dernière revue le 18 décembre 2026.** Branche `rule30-singleton-trace-rigidity` du fork `seabnb-fr/Rule30PrizeKit`, base du kit `0cc30b8795dc192b6c1596c8522b2276a0f2b1e1` (main amont, qui contient déjà les PR #725 et #727). La section [Reprise du 18 décembre](#reprise-du-18-décembre) décrit les deux modules ajoutés après `15446da`, la mise aux conventions du kit, le module de synthèse `Rule30PeriodTwoSynthesis` et le module `Rule30StrongEscape` sur l’hypothèse `Rule30ThreeBlockLanguage.NoSeed`. Ce document synthétise la discussion et les résultats techniques. Les noms et les hypothèses du code Lean font foi.
 
 **La période 2 reste ouverte.** Aucun résultat de cette branche ne résout le problème 1 général. Les réductions, les exclusions de familles et les certificats finis sont démontrés. Le passage à des témoins arbitrairement tardifs pour la vraie graine manque encore.
 
@@ -10,14 +10,14 @@
 2. Exécuter les contrôles ci-dessous. La branche ne modifie pas le catalogue officiel. Un simple build des cibles par défaut ne suffit pas pour vérifier ces ajouts.
 3. Choisir une seule des deux équivalences exactes ci-dessous. Énoncer le lemme intermédiaire en Lean avant de chercher à le prouver. Une piste suffisante plus forte peut être fausse même si le but est vrai.
 4. Travailler dans un module séparé de `lean/Ruliology/CellularAutomata/`. Ajouter son nom sans extension dans [modules.txt](experiments/period2/modules.txt), puis régénérer les signatures et actualiser cette note. Conserver les quantificateurs, la phase et les conventions d’indices. Ne pas remplacer un problème ouvert par un axiome, un `sorry`, un calcul non certifié ou une prémisse passée sous silence.
-5. Committer sur cette branche du fork. La branche `period-two-synthesis-v2` du fork regroupe les 29 fichiers Lean en un seul commit sur main (0cc30b8), intégrés au catalogue : imports de `lean/Ruliology.lean`, lignes de `lean/README.md`, compte 875 dans `Rule30PrizeKit.lean`. Elle ne contient ni ce document ni `experiments/`. Après chaque nouveau module, l’y reporter de la même façon. L’ancienne branche `period-two-synthesis` (base 2f87d37, avant la fusion de #725 et #727) est périmée. L’utilisatrice réserve la publication à un résultat final : ne pas ouvrir de PR amont ni faire de soumission sans instruction explicite.
+5. Committer sur cette branche du fork. La branche `period-two-synthesis-v2` du fork regroupe les 29 fichiers Lean (28 modules et `Rule30Certificates/SwapCoverData`) en un seul commit sur main (0cc30b8), intégrés au catalogue : imports de `lean/Ruliology.lean`, lignes de `lean/README.md`, compte 875 dans `Rule30PrizeKit.lean`. Chaque module y passe `Check.lean --claim partial`. Elle ne contient ni ce document ni `experiments/`. Après chaque nouveau module, l’y reporter de la même façon. L’ancienne branche `period-two-synthesis` (base 2f87d37, avant la fusion de #725 et #727) est périmée. L’utilisatrice réserve la publication à un résultat final : ne pas ouvrir de PR amont ni faire de soumission sans instruction explicite.
 
 ### But exact et point d’entrée Lean
 
 Dans le fichier suivant, les commandes sont des vérifications de types. Elles ne constituent pas une preuve du but.
 
 ```lean
-import Ruliology.CellularAutomata.Rule30PeriodTwoSynthesis
+import Ruliology.CellularAutomata.Rule30StrongEscape
 open Ruliology.CellularAutomata
 open Rule30SingletonPeriodTwoTarget Rule30NewtonEscape Rule30DyadicStarts
 #check escape_iff
@@ -30,6 +30,8 @@ open Rule30SingletonPeriodTwoTarget Rule30NewtonEscape Rule30DyadicStarts
 #check Rule30PeriodTwoSynthesis.noSeed_chain
 #check Rule30PeriodTwoSynthesis.sufficient
 #check Rule30PeriodTwoSynthesis.consequences
+#check Rule30StrongEscape.noSeed_iff_lifetime
+#check Rule30StrongEscape.noSeed_of_dead
 ```
 
 La cible est `¬ ∃ T₀, ∀ t ≥ T₀, Rule30Prize.center (t+2) = Rule30Prize.center t`. Elle exclut tout décalage 2 éventuel, constants compris. Le kit fournit `Rule30PeriodTwo.normalize` pour passer de l’hypothèse à une alternance commençant par une cellule noire. N’en déduire aucune exclusion des périodes supérieures.
@@ -86,7 +88,7 @@ Les modules de cette section sont dans [lean/Ruliology/CellularAutomata](lean/Ru
 - **Inversion et rigidité.** Rule30GE2TraceInverse prolonge Rule30GE2Returns dans son propre namespace. `modEq_iff_traceEq` du kit relie un préfixe de trace à un résidu. `canonical_spec`, `canonical_compatible`, `finiteSeed_iff_stabilizes`, `lagWitness` et `homogeneousRunBound` donnent reconstruction, compatibilité, critère de stabilisation et bornes de répétition. Rule30SingletonTraceRigidity regroupe ses résultats dans un seul namespace. Sous alternance depuis T, à l’âge blanc A = T+2k+1, une première modification au tick relatif d ≥ A suivie d’un accord à partir de E impose un 1 reconstruit dans chaque intervalle [K,K+2E[. Aucune graine finie ne réalise cette modification. La trace d’origine ne satisfait pas l’hypothèse de différence.
 - **Échelles ternaires.** Rule30SingletonScales donne `every_scale`, `fixed_phase`, `alternating`, `prediction_error`, `error_deadline`, `exceptional_blocks` et `no_tripling`. Pour une alternance et une borne m fixée, chaque intervalle [3^k,3^(k+1)[ assez tardif contient sur la phase blanche une rupture simultanée des deux voisins pour chaque retard 2d, 1 ≤ d ≤ m. L’instant témoin peut dépendre de d. Pour une période générale, `fixed_phase` a des quantificateurs plus faibles, à relire avant emploi.
 - **Blocs de 98 ticks.** Rule30SwapStrip exclut deux mots d’écarts. Rule30SwapCollapse force le troisième choix à A dans la première réduction. Rule30SingletonSwapExclusion interdit toute queue faite des bandes A/B sous alternance. Rule30SwapLanguage donne une condition nécessaire `Refined`, strictement plus forte que GE2FamilyWords. Son `NoSeed` reste une hypothèse.
-- **Trois blocs.** Rule30SwapCover, Rule30Certificates/SwapCoverData, Rule30SwapCoverSound et Rule30SwapCoverRun certifient 127 transitions, 3 149 couples de préfixes et une largeur conservée maximale de 27, avec jusqu’à trois bits supplémentaires lus. Rule30ThreeBlock et Rule30ThreeSwapTapes excluent les huit triplets A/B pour toute moitié droite pilotée. Seuls 123 bits sont imposés aux indices 6 à 132 inclus, les indices 52, 54, 101 et 103 restant libres. Rule30ThreeBlockFinite suppose l’alternance du tick relatif 0 noir au tick 266 inclus et impose une erreur au plus tard au tick 265. Rule30ThreeBlockLanguage démontre la nécessité de `Strong` et sa séparation stricte de `Refined`. `exclude_of_noSeed` suppose encore le `NoSeed` de ce module. Rien ne force tous les candidats à être des bandes A/B.
+- **Trois blocs.** Rule30SwapCoverSound (définitions des couvertures et correction), Rule30Certificates/SwapCoverData et Rule30SwapCoverRun certifient 127 transitions, 3 149 couples de préfixes et une largeur conservée maximale de 27, avec jusqu’à trois bits supplémentaires lus. Rule30ThreeBlock et Rule30ThreeSwapTapes excluent les huit triplets A/B pour toute moitié droite pilotée. Seuls 123 bits sont imposés aux indices 6 à 132 inclus, les indices 52, 54, 101 et 103 restant libres. Rule30ThreeBlockFinite suppose l’alternance du tick relatif 0 noir au tick 266 inclus et impose une erreur au plus tard au tick 265. Rule30ThreeBlockLanguage démontre la nécessité de `Strong` et sa séparation stricte de `Refined`. `exclude_of_noSeed` suppose encore le `NoSeed` de ce module. Rien ne force tous les candidats à être des bandes A/B.
 - **[PR #728 de Mateo Molina](https://github.com/WolframInstitute/Rule30PrizeKit/pull/728).** La base contient déjà Rule30RayEntropyAndDryCollapse. Rule30ResetBeforeWhite utilise `three_reset_free_tails_exact` sur trois rangées spatiales successives et traite les 32 cycles possibles de longueur 5. Rule30EditedTraceResets donne `singleton_edited_resets` en partant cette fois d’un âge **noir** A et sous A+2(t+1) ≤ d. Au moins une des rangées t, t+1, t+2 de l’inverse modifié contient arbitrairement loin les motifs de réinitialisation 0 suivi de 3k+1 uns puis de 0. Pour la vraie graine la queue est déjà blanche à tout âge fini. Le lemme indépendant [Rule30ResetTailObstruction.lean](experiments/Rule30ResetTailObstruction.lean) vérifie le cas des constantes et du motif 00111 décalé. Il reste séparé du pont général.
 
 ## Reprise du 18 décembre
@@ -117,6 +119,7 @@ Le guide du kit (« Contributing a partial result ») demande un namespace `Ruli
 | Rule30GE2TraceInverse | Rule30GE2Returns | Rule30GE2TraceInverse |
 | Rule30SwapCoverSound, Rule30SwapCoverRun | Rule30SwapCover | le nom du module |
 | Rule30SwapCoverData | Rule30SwapCover | fichier déplacé en `Rule30Certificates/SwapCoverData.lean`, namespace Rule30SwapCoverData |
+| Rule30SwapCover | Rule30SwapCover | module supprimé, fusionné dans Rule30SwapCoverSound : `Cover`, `want`, `hit`, `tick`, `advance` et `valid` deviennent `Rule30SwapCoverSound.*`. `Check.lean` refusait ce module de définitions seules, qui n’importe pas `Rule30Prize` |
 | Rule30SingletonTraceRigidity | `Rule30FiniteEditSyndetic` et `Rule30SingletonTraceRigidity`, hors du kit, fichier non `module` | un seul namespace Ruliology.CellularAutomata.Rule30SingletonTraceRigidity, forme `module` |
 
 Les lignes `#print axioms` en fin de fichier sont retirées : `verify.py` fait l’audit. Docstrings ajoutées à Rule30GE2Budget, Rule30GE2Cover et Rule30GE2TraceInverse. `experiments/swap_cover.py` écrit les nouveaux chemins ; il reproduit à l’identique les deux fichiers générés. Après régénération, les 553 blocs de `signatures.txt` (énoncés et axiomes) sont identiques aux précédents, aux noms de namespace et aux retours à la ligne près.
@@ -135,6 +138,33 @@ Les lignes `#print axioms` en fin de fichier sont retirées : `verify.py` fait l
 
 Pour attaquer la période 2, viser une des sept conditions de `sufficient`. La plus faible côté langages est `Rule30ThreeBlockLanguage.NoSeed`.
 
+### Vers `NoSeed` à trois blocs
+
+[Rule30StrongEscape](lean/Ruliology/CellularAutomata/Rule30StrongEscape.lean) attaque l’hypothèse la plus faible de `noSeed_chain`, `Rule30ThreeBlockLanguage.NoSeed`, c’est-à-dire `∀ X, ¬ ∀ m, Strong (tr X) m`. Elle n’est pas démontrée. Sa force est celle du cœur ouvert de la période 2.
+
+| Théorème | Contenu |
+|---|---|
+| `strong_local`, `strong_down` | `Strong` à l’horizon m ne lit que les 2m premiers bits de la trace et passe aux horizons plus courts. |
+| `noSeed_iff_uniform`, `noSeed_iff_lifetime`, `noSeed_iff_mass` | Par `Rule30SparseEscape` : `NoSeed` ⇔ fuite uniforme à chaque poids borné ⇔ durée de vie bornée par une fonction du poids ⇔ fonction de masse. |
+| `noSeed_of_ge2`, `noSeed_of_massFloorGE2`, `noSeed_of_conjS4GE2` | `NoSeedGE2` donne `NoSeed`, donc aussi tout plancher de masse linéaire de pente positive sur GE2, en particulier `ConjS4GE2` (ouvert) : 2m + 2 ≤ 4 · poids. |
+| `table_dead`, `table_slope`, `conjS4GE2_upto` | Le noyau exécute `Rule30GE2Budget.dead n 1 0 10 k` pour chaque poids k ≤ K = 24 à la première profondeur n qui ferme. D’où `ConjS4GE2` pour toute graine d’au plus 24 cellules noires parmi ses 2m premiers bits. `Rule30GE2Budget.floor67` s’arrêtait au poids 20. |
+| `escape_upto` | Les 25 premiers cas de la fuite uniforme pour `Strong`. |
+| `noSeed_of_dead` | Il reste exactement à montrer que la même recherche ferme à une profondeur finie pour chaque poids k > 24. |
+
+**Loi de survie mesurée.** Première profondeur n_k telle que `dead n_k 1 0 10 k = true`. Une graine de poids k au plus survit à GE2 sur au plus n_k lectures.
+
+| k | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| n_k | 1 | 2 | 5 | 9 | 14 | 17 | 18 | 22 | 23 | 34 | 36 | 40 | 43 | 44 | 45 | 47 | 55 | 58 |
+
+| k | 18 | 19 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 32 | 33 | 34 | 35 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| n_k | 63 | 64 | 66 | 72 | 76 | 79 | 80 | 85 | 89 | 93 | 97 | 100 | 101 | 105 | 111 | 113 | 118 | 121 |
+
+Les valeurs k ≤ 24 sont certifiées par le noyau (`table_dead`). Les valeurs 25 à 35 viennent de l’interpréteur Lean (`#eval`) et ne sont pas certifiées. `ConjS4GE2` tient sur toute la plage. Elle est atteinte aux poids 1, 4 et 9. Entre k = 20 et k = 35, la pente vaut (121 − 66)/15 ≈ 3,67 lectures par cellule noire, sous la pente 4 demandée.
+
+**Coût.** Le temps de l’interpréteur croît d’environ 1,4 fois par poids (40 s pour k = 35). La mémoire du noyau croît d’environ 1 Go par poids : 2,6 Go pour k = 22, 3,4 Go pour 23, 4,4 Go pour 24. Le build du module culmine à 4,6 Go et `Check.lean` à 5,4 Go. Ne rien lancer de lourd en parallèle : deux builds du catalogue ont perdu des modules par manque de mémoire. Cette méthode, poids par poids, ne peut pas atteindre tous les poids. Il faut un argument uniforme en k : soit une pente linéaire (`noSeed_of_massFloorGE2`), soit une terminaison de `dead` à chaque budget.
+
 ## Reproduire et vérifier
 
 Depuis la racine, avec Python ≥ 3.10, Lean et Lake 4.35.0 dans le PATH. La liste explicite de modules permet de travailler même depuis une archive sans historique Git.
@@ -151,9 +181,9 @@ python3 GE2Variety.py --start 200000
 
 Ajouter `--fresh` à verify.py pour réélaborer chaque source après le build. Le script s’appuie sur les déclarations publiques écrites en début de ligne dans les modules listés, et lit les namespaces imbriqués. En cas de changement de style, adapter son extraction. Pour régénérer la table des trois blocs, utiliser `python3 experiments/swap_cover.py` dans une copie propre, puis vérifier le diff des deux fichiers générés. Cette commande les réécrit.
 
-**Revue effectuée.** Après le module de synthèse : 29 cibles, audit de 275 théorèmes publics dans les modules et de 6 dans le fichier autonome ; les 553 blocs précédents de `signatures.txt` sont inchangés, 10 blocs nouveaux. `Check.lean --claim partial` sur Rule30PeriodTwoSynthesis : verdict pass, 5 titres. Après la reprise du 18 décembre : 28 cibles, audit de 270 théorèmes publics dans les modules et de 6 dans le fichier autonome, signatures régénérées. `verify.py` lit désormais les namespaces imbriqués (cas de Rule30PeriodTwoWesternErrors). Revue précédente : 67 tâches Lake pour les 26 cibles ajoutées et leurs dépendances. Réélaboration séparée des 26 sources et du fichier autonome. L’audit de 249 théorèmes publics dans les modules et de 6 dans le fichier autonome ne rencontre que propext, Classical.choice et Quot.sound, ou aucun axiome. Les 249 incluent les vérifications répétitives du certificat. Il ne s’agit pas de 249 découvertes indépendantes ni d’une validation officielle du prix. Les tables régénérées des trois blocs sont identiques. Les projections à 26 et 27 colonnes reproduisent [le tableau historique](SingletonSwap.md). Les 76 lignes de comptage GE2 et les 120 poids ont été recalculés séparément.
+**Revue effectuée.** Après Rule30StrongEscape et la fusion de Rule30SwapCover : 29 cibles, audit de 293 théorèmes publics dans les modules et de 6 dans le fichier autonome, axiomes standards seulement. Les blocs précédents de `signatures.txt` sont inchangés au renommage `Rule30SwapCover.` → `Rule30SwapCoverSound.` près, et 18 blocs sont nouveaux. `experiments/swap_cover.py` reproduit toujours à l’identique les deux fichiers générés. `Check.lean --claim partial` passe sur chacun des 28 modules de `period-two-synthesis-v2`, avec les titres de leur ligne du README. Après le module de synthèse : 29 cibles, audit de 275 théorèmes publics dans les modules et de 6 dans le fichier autonome ; les 553 blocs précédents de `signatures.txt` sont inchangés, 10 blocs nouveaux. `Check.lean --claim partial` sur Rule30PeriodTwoSynthesis : verdict pass, 5 titres. Après la reprise du 18 décembre : 28 cibles, audit de 270 théorèmes publics dans les modules et de 6 dans le fichier autonome, signatures régénérées. `verify.py` lit désormais les namespaces imbriqués (cas de Rule30PeriodTwoWesternErrors). Revue précédente : 67 tâches Lake pour les 26 cibles ajoutées et leurs dépendances. Réélaboration séparée des 26 sources et du fichier autonome. L’audit de 249 théorèmes publics dans les modules et de 6 dans le fichier autonome ne rencontre que propext, Classical.choice et Quot.sound, ou aucun axiome. Les 249 incluent les vérifications répétitives du certificat. Il ne s’agit pas de 249 découvertes indépendantes ni d’une validation officielle du prix. Les tables régénérées des trois blocs sont identiques. Les projections à 26 et 27 colonnes reproduisent [le tableau historique](SingletonSwap.md). Les 76 lignes de comptage GE2 et les 120 poids ont été recalculés séparément.
 
-**Expériences Python uniquement.** Les intervalles inclusifs [10 000,168 280] et [200 000,358 280] donnent chacun 158 281 motifs distincts de largeur 76. Pour le budget 20, les deux derniers préfixes à 66 lectures valent 21058199426242086 et 27994564405653553430. Pour 21, un préfixe survit à 72 lectures, 11538894074052755734, et aucun à 73. Pour 20, la borne d’exclusion et un témoin ont aussi une preuve Lean. Le cas 21 et le dénombrement exact des survivants à 66 ne sont pas certifiés ici.
+**Expériences Python uniquement.** Les intervalles inclusifs [10 000,168 280] et [200 000,358 280] donnent chacun 158 281 motifs distincts de largeur 76. Pour le budget 20, les deux derniers préfixes à 66 lectures valent 21058199426242086 et 27994564405653553430. Pour 21, un préfixe survit à 72 lectures, 11538894074052755734, et aucun à 73. Pour 20, la borne d’exclusion et un témoin ont aussi une preuve Lean. Les bornes d’exclusion jusqu’au poids 24 sont désormais certifiées (`Rule30StrongEscape.table_dead`). Le témoin à 72 lectures et le dénombrement exact des survivants à 66 ne sont pas certifiés ici.
 
 ### Historique à conserver
 
@@ -169,6 +199,7 @@ Ajouter `--fresh` à verify.py pour réélaborer chaque source après le build. 
 | 1d11366 | WesternErrors et NeighbourAges, voir la reprise du 18 décembre. |
 | 3da8040 | Conventions du catalogue, voir « Mise aux conventions du kit ». |
 | 13e286f | Module de synthèse Rule30PeriodTwoSynthesis. |
-| suivant | Docstring autonome de SwapCoverData et branche `period-two-synthesis-v2`. |
+| 0149e47 | Docstring autonome de SwapCoverData et branche `period-two-synthesis-v2`. |
+| suivant | Rule30StrongEscape : réductions de `NoSeed` et `ConjS4GE2` certifiée jusqu’au poids 24. Rule30SwapCover fusionné dans Rule30SwapCoverSound. Branche `period-two-synthesis-v2` refaite (7164641). |
 
 Les anciens patchs cumulatifs se recouvrent. Ne pas les appliquer sur cette branche. Pour reprendre, utiliser directement le dépôt fourni ou appliquer le dernier patch cumulatif une seule fois à la base indiquée. La documentation et les scripts de reprise sont dans le commit suivant 72e0eb8.
