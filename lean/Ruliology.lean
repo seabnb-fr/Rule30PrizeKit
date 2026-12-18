@@ -591,6 +591,8 @@ public import Ruliology.CellularAutomata.Rule30SparseOrderQueries
 public import Ruliology.CellularAutomata.Rule30InteriorPairProjection
 public import Ruliology.CellularAutomata.Rule30RightDiagonalPairRank
 public import Ruliology.CellularAutomata.Rule30TwoSidedDiagonalPeriods
+public import Ruliology.CellularAutomata.Rule30Nersissian
+public import Ruliology.CellularAutomata.Rule30Prefix65542
 public import Ruliology.CellularAutomata.Rule30TruncationPeriods
 public import Ruliology.CellularAutomata.Rule30ZeroMaskVacuumAncestry
 public import Ruliology.CellularAutomata.Rule30RunBoundarySources
