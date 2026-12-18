@@ -17,7 +17,7 @@ def Passed (T : Nat) : Prop :=
 /-- This is the outstanding mathematical assertion, not an axiom. -/
 def Escape : Prop := ∀ T, Passed T → ∃ d > T, candidate T d = true
 
-private theorem restart {T : Nat} (black : cell T 0 = true) (t : Nat) (i : Int) :
+theorem restart {T : Nat} (black : cell T 0 = true) (t : Nat) (i : Int) :
     evol (glue (leftRow T) (right T)) t i = cell (T+t) i := by
   induction t generalizing i with
   | zero =>
