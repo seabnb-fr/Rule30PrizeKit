@@ -1,6 +1,6 @@
 # Reprise de la preuve Lean de la règle 30, période 2
 
-**Dernière revue le 18 décembre 2026.** Branche locale `rule30-singleton-trace-rigidity`, base du kit `0cc30b8795dc192b6c1596c8522b2276a0f2b1e1`. Dernier commit de recherche avant cette documentation, `72e0eb8`. Ce document synthétise la discussion et les résultats techniques. Les noms et les hypothèses du code Lean font foi.
+**Dernière revue le 18 décembre 2026.** Branche `rule30-singleton-trace-rigidity` du fork `seabnb-fr/Rule30PrizeKit`, base du kit `0cc30b8795dc192b6c1596c8522b2276a0f2b1e1` (main amont, qui contient déjà les PR #725 et #727). La section [Reprise du 18 décembre](#reprise-du-18-décembre) décrit les deux modules ajoutés après `15446da`. Ce document synthétise la discussion et les résultats techniques. Les noms et les hypothèses du code Lean font foi.
 
 **La période 2 reste ouverte.** Aucun résultat de cette branche ne résout le problème 1 général. Les réductions, les exclusions de familles et les certificats finis sont démontrés. Le passage à des témoins arbitrairement tardifs pour la vraie graine manque encore.
 
@@ -10,7 +10,7 @@
 2. Exécuter les contrôles ci-dessous. La branche ne modifie pas le catalogue officiel. Un simple build des cibles par défaut ne suffit pas pour vérifier ces ajouts.
 3. Choisir une seule des deux équivalences exactes ci-dessous. Énoncer le lemme intermédiaire en Lean avant de chercher à le prouver. Une piste suffisante plus forte peut être fausse même si le but est vrai.
 4. Travailler dans un module séparé de `lean/Ruliology/CellularAutomata/`. Ajouter son nom sans extension dans [modules.txt](experiments/period2/modules.txt), puis régénérer les signatures et actualiser cette note. Conserver les quantificateurs, la phase et les conventions d’indices. Ne pas remplacer un problème ouvert par un axiome, un `sorry`, un calcul non certifié ou une prémisse passée sous silence.
-5. Conserver les commits sur la branche locale. L’utilisateur réserve la publication à un résultat final. Ne pas pousser vers l’amont, ouvrir une PR ou effectuer de soumission sans instruction explicite.
+5. Committer sur cette branche du fork. La branche `period-two-synthesis` du fork regroupe le même travail en un seul commit sur main, prêt pour une PR. L’utilisatrice réserve la publication à un résultat final : ne pas ouvrir de PR amont ni faire de soumission sans instruction explicite.
 
 ### But exact et point d’entrée Lean
 
@@ -87,6 +87,23 @@ Les modules de cette section sont dans [lean/Ruliology/CellularAutomata](lean/Ru
 - **Trois blocs.** Rule30SwapCover, Rule30SwapCoverData, Rule30SwapCoverSound et Rule30SwapCoverRun certifient 127 transitions, 3 149 couples de préfixes et une largeur conservée maximale de 27, avec jusqu’à trois bits supplémentaires lus. Rule30ThreeBlock et Rule30ThreeSwapTapes excluent les huit triplets A/B pour toute moitié droite pilotée. Seuls 123 bits sont imposés aux indices 6 à 132 inclus, les indices 52, 54, 101 et 103 restant libres. Rule30ThreeBlockFinite suppose l’alternance du tick relatif 0 noir au tick 266 inclus et impose une erreur au plus tard au tick 265. Rule30ThreeBlockLanguage démontre la nécessité de `Strong` et sa séparation stricte de `Refined`. `exclude_of_noSeed` suppose encore le `NoSeed` de ce module. Rien ne force tous les candidats à être des bandes A/B.
 - **[PR #728 de Mateo Molina](https://github.com/WolframInstitute/Rule30PrizeKit/pull/728).** La base contient déjà Rule30RayEntropyAndDryCollapse. Rule30ResetBeforeWhite utilise `three_reset_free_tails_exact` sur trois rangées spatiales successives et traite les 32 cycles possibles de longueur 5. Rule30EditedTraceResets donne `singleton_edited_resets` en partant cette fois d’un âge **noir** A et sous A+2(t+1) ≤ d. Au moins une des rangées t, t+1, t+2 de l’inverse modifié contient arbitrairement loin les motifs de réinitialisation 0 suivi de 3k+1 uns puis de 0. Pour la vraie graine la queue est déjà blanche à tout âge fini. Le lemme indépendant [Rule30ResetTailObstruction.lean](experiments/Rule30ResetTailObstruction.lean) vérifie le cas des constantes et du motif 00111 décalé. Il reste séparé du pont général.
 
+## Reprise du 18 décembre
+
+Deux modules ajoutés, listés dans [modules.txt](experiments/period2/modules.txt). Aucun ne décide la période 2.
+
+| Module | Résultat et portée |
+|---|---|
+| Rule30PeriodTwoWesternErrors | Repris de la branche `period-two-western-errors` (déjà vérifié, absent de main). Sous un centre de période 2 à partir de T, toute fenêtre de 10 ticks tardive contient une erreur de retard 2 dans la colonne −1 (`west_error_within_ten`). Donc `LongReturns 2` échoue (`not_longReturns_two`) et aucune limite tardive n’a de dernière erreur (`no_lastError_two`), cas p = 2 de `returns_iff_last_error` (Rule30ClockEntry, Trevor Cappallo). `kick_within_ten` est le même fait que `Rule30GE2Budget.nearby`, lu sur la vraie colonne au lieu d’une graine. |
+| Rule30NeighbourAges | Relie les comparaisons à des âges noirs voisins, comme le suggérait « Travail à tenter ». `agree_of_alternates` et `alternates_of_agree` : l’alternance jusqu’au tick relatif D équivaut à l’accord de `candidate` avec la vraie rangée jusqu’à la profondeur D. `east_step`, `east_shift` : deux ticks alternés décalent `east` d’un cran. `failed_test_propagates` : si A passe et `candidate A` est blanc sur ]A, A+4H], les âges A+2j, j ≤ H, passent et lisent les décalés de w = east A. `failed_test_equations` : à chacun de ces âges, `D w n j = evenSource (w décalé de j) n` et `oddSource … n = false` pour A+2j < 2n+2 et 2n+2+2j ≤ A+4H. |
+
+**Lecture.** Sous échec du test à l’échelle H, on obtient un système d’équations en (n, j) sur une seule suite w. Ce sont des égalités de prédiction : `D w n j` contient w(j+n) avec le coefficient 1, et `evenSource` ne dépend que de w(j), …, w(j+n−1) (`causal`). Pour la vraie orbite ces équations sont cohérentes par construction. Une contradiction doit donc venir d’une propriété de w liée à la graine, par exemple au bord gauche, et pas de la seule compatibilité entre âges.
+
+**Pistes testées sans succès, hors Lean.** À ne pas refaire sans idée nouvelle.
+
+- *Moitié droite pilotée.* La vraie moitié droite à T = 50, 100, 200, 400, pilotée par un centre alterné pendant 20 000 ticks, garde une colonne 1 non périodique (densité ≈ 0,41). Le théorème de Jen ne s’applique donc pas par ce côté.
+- *Contrainte poussée vers la gauche.* Sous la demi-ligne à mur nul, la contrainte « trace noire aux ticks impairs » se transporte exactement : colonnes 0 et 1 jamais blanches ensemble, colonne 2 constante par paires, colonne 3 avec c3(2i) = c3(2i−3) ∧ c3(2i−1). La fenêtre de la contrainte grossit ensuite (environ 9 cellules à la colonne 7, au moins 24 à la colonne 12). Aucun certificat de largeur bornée n’apparaît.
+- *Survie des graines.* Recherche exhaustive en C (GE2 et les 30 mots) : aucune graine de largeur W ≤ 160 ne survit, et toutes meurent avant le tick ≈ 1,15·W (W = 160 : 4 961 675 candidates au tick W, dernière mort au tick 184). Calcul non certifié.
+
 ## Reproduire et vérifier
 
 Depuis la racine, avec Python ≥ 3.10, Lean et Lake 4.35.0 dans le PATH. La liste explicite de modules permet de travailler même depuis une archive sans historique Git.
@@ -103,7 +120,7 @@ python3 GE2Variety.py --start 200000
 
 Ajouter `--fresh` à verify.py pour réélaborer chaque source après le build. Le script s’appuie sur les déclarations publiques écrites en début de ligne dans les modules listés. En cas de changement de style ou de namespace imbriqué, adapter son extraction. Pour régénérer la table des trois blocs, utiliser `python3 experiments/swap_cover.py` dans une copie propre, puis vérifier le diff des deux fichiers générés. Cette commande les réécrit.
 
-**Revue effectuée.** 67 tâches Lake pour les 26 cibles ajoutées et leurs dépendances. Réélaboration séparée des 26 sources et du fichier autonome. L’audit de 249 théorèmes publics dans les modules et de 6 dans le fichier autonome ne rencontre que propext, Classical.choice et Quot.sound, ou aucun axiome. Les 249 incluent les vérifications répétitives du certificat. Il ne s’agit pas de 249 découvertes indépendantes ni d’une validation officielle du prix. Les tables régénérées des trois blocs sont identiques. Les projections à 26 et 27 colonnes reproduisent [le tableau historique](SingletonSwap.md). Les 76 lignes de comptage GE2 et les 120 poids ont été recalculés séparément.
+**Revue effectuée.** Après la reprise du 18 décembre : 28 cibles, audit de 270 théorèmes publics dans les modules et de 6 dans le fichier autonome, signatures régénérées. `verify.py` lit désormais les namespaces imbriqués (cas de Rule30PeriodTwoWesternErrors). Revue précédente : 67 tâches Lake pour les 26 cibles ajoutées et leurs dépendances. Réélaboration séparée des 26 sources et du fichier autonome. L’audit de 249 théorèmes publics dans les modules et de 6 dans le fichier autonome ne rencontre que propext, Classical.choice et Quot.sound, ou aucun axiome. Les 249 incluent les vérifications répétitives du certificat. Il ne s’agit pas de 249 découvertes indépendantes ni d’une validation officielle du prix. Les tables régénérées des trois blocs sont identiques. Les projections à 26 et 27 colonnes reproduisent [le tableau historique](SingletonSwap.md). Les 76 lignes de comptage GE2 et les 120 poids ont été recalculés séparément.
 
 **Expériences Python uniquement.** Les intervalles inclusifs [10 000,168 280] et [200 000,358 280] donnent chacun 158 281 motifs distincts de largeur 76. Pour le budget 20, les deux derniers préfixes à 66 lectures valent 21058199426242086 et 27994564405653553430. Pour 21, un préfixe survit à 72 lectures, 11538894074052755734, et aucun à 73. Pour 20, la borne d’exclusion et un témoin ont aussi une preuve Lean. Le cas 21 et le dénombrement exact des survivants à 66 ne sont pas certifiés ici.
 
@@ -117,5 +134,7 @@ Ajouter `--fresh` à verify.py pour réélaborer chaque source après le build. 
 | 89448c7 | Trois blocs, lien #728 et cible exacte. |
 | 44ab4eb | Newton, complexité et critère dyadique. |
 | 72e0eb8 | Budget GE2, fenêtres, listes et croissance. |
+| 15446da | Documentation et audit. Mêmes contenus que 8273e37, auteur réécrit. |
+| suivant | WesternErrors et NeighbourAges, voir la reprise du 18 décembre. |
 
 Les anciens patchs cumulatifs se recouvrent. Ne pas les appliquer sur cette branche. Pour reprendre, utiliser directement le dépôt fourni ou appliquer le dernier patch cumulatif une seule fois à la base indiquée. La documentation et les scripts de reprise sont dans le commit suivant 72e0eb8.

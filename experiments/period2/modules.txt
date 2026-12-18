@@ -6,8 +6,10 @@ Rule30GE2Growth
 Rule30GE2TraceInverse
 Rule30GE2Variety
 Rule30GE2Window
+Rule30NeighbourAges
 Rule30NewtonEscape
 Rule30NewtonObstruction
+Rule30PeriodTwoWesternErrors
 Rule30ResetBeforeWhite
 Rule30SingletonPeriodTwoTarget
 Rule30SingletonScales

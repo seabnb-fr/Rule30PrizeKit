@@ -17,12 +17,15 @@ ALLOWED = {'propext', 'Classical.choice', 'Quot.sound'}
 
 def public_names(path):
     # All listed modules declare public theorems on lines starting with theorem.
-    namespace = ''
+    # Nested namespace lines are accumulated and closed by a matching end.
+    stack = []
     for line in path.read_text().splitlines():
         if line.startswith('namespace '):
-            namespace = line.split()[1]
+            stack.append(line.split()[1])
+        elif line.startswith('end ') and stack and line.split()[1] == stack[-1]:
+            stack.pop()
         if line.startswith(('theorem ', 'lemma ')):
-            yield namespace + '.' + line.split()[1]
+            yield '.'.join(stack + [line.split()[1]])
 
 
 def audit(src, path, expected, report):
