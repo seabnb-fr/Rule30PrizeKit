@@ -17,8 +17,7 @@
 Dans le fichier suivant, les commandes sont des vérifications de types. Elles ne constituent pas une preuve du but.
 
 ```lean
-import Ruliology.CellularAutomata.Rule30DyadicStarts
-import Ruliology.CellularAutomata.Rule30GE2Growth
+import Ruliology.CellularAutomata.Rule30PeriodTwoSynthesis
 open Ruliology.CellularAutomata
 open Rule30SingletonPeriodTwoTarget Rule30NewtonEscape Rule30DyadicStarts
 #check escape_iff
@@ -28,6 +27,9 @@ open Rule30SingletonPeriodTwoTarget Rule30NewtonEscape Rule30DyadicStarts
 #check Rule30GE2Growth.west_growth_limit
 #check Rule30GE2Variety.exclude_by_76
 #check Rule30PeriodTwoWidth13.not_eventually_period_two_of_noSeed_GE2
+#check Rule30PeriodTwoSynthesis.noSeed_chain
+#check Rule30PeriodTwoSynthesis.sufficient
+#check Rule30PeriodTwoSynthesis.consequences
 ```
 
 La cible est `¬ ∃ T₀, ∀ t ≥ T₀, Rule30Prize.center (t+2) = Rule30Prize.center t`. Elle exclut tout décalage 2 éventuel, constants compris. Le kit fournit `Rule30PeriodTwo.normalize` pour passer de l’hypothèse à une alternance commençant par une cellule noire. N’en déduire aucune exclusion des périodes supérieures.
@@ -119,6 +121,20 @@ Le guide du kit (« Contributing a partial result ») demande un namespace `Ruli
 
 Les lignes `#print axioms` en fin de fichier sont retirées : `verify.py` fait l’audit. Docstrings ajoutées à Rule30GE2Budget, Rule30GE2Cover et Rule30GE2TraceInverse. `experiments/swap_cover.py` écrit les nouveaux chemins ; il reproduit à l’identique les deux fichiers générés. Après régénération, les 553 blocs de `signatures.txt` (énoncés et axiomes) sont identiques aux précédents, aux noms de namespace et aux retours à la ligne près.
 
+### Synthèse en un module
+
+[Rule30PeriodTwoSynthesis](lean/Ruliology/CellularAutomata/Rule30PeriodTwoSynthesis.lean) combine les résultats sans rien redémontrer. `PeriodTwo` désigne `∃ T₀, ∀ t ≥ T₀, center (t+2) = center t`.
+
+| Théorème | Contenu |
+|---|---|
+| `equivalent_forms` | `¬ PeriodTwo` ⇔ `Escape` ⇔ test dyadique ⇔ condition du prédicteur de Newton. |
+| `language_chain` | `Strong ⊂ Refined ⊂ GE2FamilyWords ⊂ GE2ThirtyWords`, chaque inclusion stricte. |
+| `noSeed_chain` | `NoSeedGE2 → NoSeedGE2ThirtyWords → NoSeedGE2FamilyWords → SwapLanguage.NoSeed → ThreeBlockLanguage.NoSeed → ¬ PeriodTwo`. L’hypothèse la plus faible du catalogue est donc `Rule30ThreeBlockLanguage.NoSeed`. |
+| `sufficient` | Sept conditions suffisantes : NoSeed à trois blocs, recherche GE2 à chaque budget, un mot tardif hors de `cover`, un échec de `Window`, 158 281 mots de largeur 76, faible complexité des sources paires, absence de collision dyadique. |
+| `consequences` | Sous `PeriodTwo`, simultanément : `late_cover`, `late_windows`, `west_growth_limit`, `¬ LongReturns 2`, et pour un âge d’alternance T : erreur de retard 2 dans toute fenêtre tardive de 10 ticks, pas de queue en blocs de 98 ticks, langage `Strong` aux départs blancs tardifs, échecs aux échelles ternaires, pas de triplement 98-périodique, rigidité des traces éditées, reset parmi trois rangées pour une édition depuis un âge noir. |
+
+Pour attaquer la période 2, viser une des sept conditions de `sufficient`. La plus faible côté langages est `Rule30ThreeBlockLanguage.NoSeed`.
+
 ## Reproduire et vérifier
 
 Depuis la racine, avec Python ≥ 3.10, Lean et Lake 4.35.0 dans le PATH. La liste explicite de modules permet de travailler même depuis une archive sans historique Git.
@@ -135,7 +151,7 @@ python3 GE2Variety.py --start 200000
 
 Ajouter `--fresh` à verify.py pour réélaborer chaque source après le build. Le script s’appuie sur les déclarations publiques écrites en début de ligne dans les modules listés, et lit les namespaces imbriqués. En cas de changement de style, adapter son extraction. Pour régénérer la table des trois blocs, utiliser `python3 experiments/swap_cover.py` dans une copie propre, puis vérifier le diff des deux fichiers générés. Cette commande les réécrit.
 
-**Revue effectuée.** Après la reprise du 18 décembre : 28 cibles, audit de 270 théorèmes publics dans les modules et de 6 dans le fichier autonome, signatures régénérées. `verify.py` lit désormais les namespaces imbriqués (cas de Rule30PeriodTwoWesternErrors). Revue précédente : 67 tâches Lake pour les 26 cibles ajoutées et leurs dépendances. Réélaboration séparée des 26 sources et du fichier autonome. L’audit de 249 théorèmes publics dans les modules et de 6 dans le fichier autonome ne rencontre que propext, Classical.choice et Quot.sound, ou aucun axiome. Les 249 incluent les vérifications répétitives du certificat. Il ne s’agit pas de 249 découvertes indépendantes ni d’une validation officielle du prix. Les tables régénérées des trois blocs sont identiques. Les projections à 26 et 27 colonnes reproduisent [le tableau historique](SingletonSwap.md). Les 76 lignes de comptage GE2 et les 120 poids ont été recalculés séparément.
+**Revue effectuée.** Après le module de synthèse : 29 cibles, audit de 275 théorèmes publics dans les modules et de 6 dans le fichier autonome ; les 553 blocs précédents de `signatures.txt` sont inchangés, 10 blocs nouveaux. `Check.lean --claim partial` sur Rule30PeriodTwoSynthesis : verdict pass, 5 titres. Après la reprise du 18 décembre : 28 cibles, audit de 270 théorèmes publics dans les modules et de 6 dans le fichier autonome, signatures régénérées. `verify.py` lit désormais les namespaces imbriqués (cas de Rule30PeriodTwoWesternErrors). Revue précédente : 67 tâches Lake pour les 26 cibles ajoutées et leurs dépendances. Réélaboration séparée des 26 sources et du fichier autonome. L’audit de 249 théorèmes publics dans les modules et de 6 dans le fichier autonome ne rencontre que propext, Classical.choice et Quot.sound, ou aucun axiome. Les 249 incluent les vérifications répétitives du certificat. Il ne s’agit pas de 249 découvertes indépendantes ni d’une validation officielle du prix. Les tables régénérées des trois blocs sont identiques. Les projections à 26 et 27 colonnes reproduisent [le tableau historique](SingletonSwap.md). Les 76 lignes de comptage GE2 et les 120 poids ont été recalculés séparément.
 
 **Expériences Python uniquement.** Les intervalles inclusifs [10 000,168 280] et [200 000,358 280] donnent chacun 158 281 motifs distincts de largeur 76. Pour le budget 20, les deux derniers préfixes à 66 lectures valent 21058199426242086 et 27994564405653553430. Pour 21, un préfixe survit à 72 lectures, 11538894074052755734, et aucun à 73. Pour 20, la borne d’exclusion et un témoin ont aussi une preuve Lean. Le cas 21 et le dénombrement exact des survivants à 66 ne sont pas certifiés ici.
 
@@ -151,6 +167,7 @@ Ajouter `--fresh` à verify.py pour réélaborer chaque source après le build. 
 | 72e0eb8 | Budget GE2, fenêtres, listes et croissance. |
 | 15446da | Documentation et audit. Mêmes contenus que 8273e37, auteur réécrit. |
 | 1d11366 | WesternErrors et NeighbourAges, voir la reprise du 18 décembre. |
-| suivant | Conventions du catalogue, voir « Mise aux conventions du kit ». |
+| 3da8040 | Conventions du catalogue, voir « Mise aux conventions du kit ». |
+| suivant | Module de synthèse Rule30PeriodTwoSynthesis. |
 
 Les anciens patchs cumulatifs se recouvrent. Ne pas les appliquer sur cette branche. Pour reprendre, utiliser directement le dépôt fourni ou appliquer le dernier patch cumulatif une seule fois à la base indiquée. La documentation et les scripts de reprise sont dans le commit suivant 72e0eb8.

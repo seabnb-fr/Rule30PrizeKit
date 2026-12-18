@@ -1,956 +1,3 @@
-Ruliology.CellularAutomata.Rule30DyadicStarts.dyadic_iff :
-  (¬∃ T₀,
-        ∀ (t : Nat),
-          t ≥ T₀ →
-            Ruliology.CellularAutomata.Rule30Prize.center (t + 2) = Ruliology.CellularAutomata.Rule30Prize.center t) ↔
-    ∀ (M : Nat), ∃ k, M ≤ 2 ^ k ∧ Ruliology.CellularAutomata.Rule30DyadicStarts.Test (2 ^ k)
-'Ruliology.CellularAutomata.Rule30DyadicStarts.dyadic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
-Ruliology.CellularAutomata.Rule30DyadicStarts.dyadic_no_collision
-  (h :
-    ∀ (M : Nat),
-      ∃ k,
-        M ≤ 2 ^ k ∧
-          ∀ (A : Nat),
-            2 ^ k ≤ A →
-              A ≤ 2 ^ k + 1 →
-                Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.Passed A →
-                  ∀ (n : Nat),
-                    2 ^ k ≤ n →
-                      n < 2 * 2 ^ k + A / 2 →
-                        Ruliology.CellularAutomata.Rule30NewtonEscape.newton
-                              (Ruliology.CellularAutomata.Rule30NewtonEscape.east A) n =
-                            true →
-                          Ruliology.CellularAutomata.Rule30NewtonEscape.evenSource
-                              (Ruliology.CellularAutomata.Rule30NewtonEscape.east A) n =
-                            false) :
-  ¬∃ T₀,
-      ∀ (t : Nat),
-        t ≥ T₀ → Ruliology.CellularAutomata.Rule30Prize.center (t + 2) = Ruliology.CellularAutomata.Rule30Prize.center t
-'Ruliology.CellularAutomata.Rule30DyadicStarts.dyadic_no_collision' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30EditedTraceResets.edited_resets {L : Nat → Bool} {W d E t : Nat}
-  (finite : ∀ (i : Nat), i > W → L i = false) (v : Nat → Bool)
-  (early : ∀ (i : Nat), i < d → v i = Ruliology.CellularAutomata.Rule30ZeroBoundary.zrow L i 1)
-  (changed : v d ≠ Ruliology.CellularAutomata.Rule30ZeroBoundary.zrow L d 1)
-  (suffix : ∀ (i : Nat), i ≥ E → v i = Ruliology.CellularAutomata.Rule30ZeroBoundary.zrow L i 1)
-  (late : W + 2 * (t + 1) ≤ d) :
-  ∃ i,
-    ¬Ruliology.CellularAutomata.Rule30ResetFreeStrip.EventuallyAvoidReset
-        (Ruliology.CellularAutomata.Rule30ZeroBoundary.zrow (Ruliology.CellularAutomata.Rule30ZeroBoundary.lam v)
-          (t + ↑i))
-'Ruliology.CellularAutomata.Rule30EditedTraceResets.edited_resets' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30EditedTraceResets.singleton_edited_resets {A d E t : Nat}
-  (alt :
-    ∀ (k : Nat),
-      Ruliology.CellularAutomata.Rule30Jen.cell (A + 2 * k) 0 = true ∧
-        Ruliology.CellularAutomata.Rule30Jen.cell (A + 2 * k + 1) 0 = false)
-  (v : Nat → Bool) (early : ∀ (i : Nat), i < d → v i = Ruliology.CellularAutomata.Rule30Jen.cell (A + i) (-1))
-  (changed : v d ≠ Ruliology.CellularAutomata.Rule30Jen.cell (A + d) (-1))
-  (suffix : ∀ (i : Nat), i ≥ E → v i = Ruliology.CellularAutomata.Rule30Jen.cell (A + i) (-1))
-  (late : A + 2 * (t + 1) ≤ d) :
-  ∃ i,
-    ¬Ruliology.CellularAutomata.Rule30ResetFreeStrip.EventuallyAvoidReset
-        (Ruliology.CellularAutomata.Rule30ZeroBoundary.zrow (Ruliology.CellularAutomata.Rule30ZeroBoundary.lam v)
-          (t + ↑i))
-'Ruliology.CellularAutomata.Rule30EditedTraceResets.singleton_edited_resets' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30GE2Budget.check20 : Ruliology.CellularAutomata.Rule30GE2Budget.dead 66 1 0 10 20 = true
-'Ruliology.CellularAutomata.Rule30GE2Budget.check20' depends on axioms: [propext]
-Ruliology.CellularAutomata.Rule30GE2Budget.sound {x m : Nat}
-  (h : Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.GE2 (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.tr x) m)
-  (n t q k : Nat) (pos : 0 < t) (ht : t + n ≤ 2 * m)
-  (hq : Ruliology.CellularAutomata.Rule30GE2Budget.state x (t - 1) = some q)
-  (hk :
-    Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.wtH (t + n) x ≤
-      Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.wtH t x + k) :
-  Ruliology.CellularAutomata.Rule30GE2Budget.dead n t (x % 2 ^ t) q k = false
-'Ruliology.CellularAutomata.Rule30GE2Budget.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
-Ruliology.CellularAutomata.Rule30GE2Budget.floor_of_check {x m n k : Nat}
-  (h : Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.GE2 (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.tr x) m)
-  (ht : 1 + n ≤ 2 * m) (cert : Ruliology.CellularAutomata.Rule30GE2Budget.dead n 1 0 10 k = true) :
-  k < Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.wtH (1 + n) x
-'Ruliology.CellularAutomata.Rule30GE2Budget.floor_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
-Ruliology.CellularAutomata.Rule30GE2Budget.valid_of_bool {x m : Nat}
-  (h : Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.ge2B m x = true) :
-  Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.GE2 (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.tr x) m
-'Ruliology.CellularAutomata.Rule30GE2Budget.valid_of_bool' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30GE2Budget.sharp :
-  ∃ x,
-    x < 2 ^ 66 ∧
-      Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.wtH 66 x = 20 ∧
-        Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.GE2 (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.tr x)
-          33
-'Ruliology.CellularAutomata.Rule30GE2Budget.sharp' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30GE2Budget.floor67 {x : Nat}
-  (h :
-    Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.GE2 (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.tr x) 34) :
-  21 ≤ Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.wtH 67 x
-'Ruliology.CellularAutomata.Rule30GE2Budget.floor67' depends on axioms: [propext, Classical.choice, Quot.sound]
-Ruliology.CellularAutomata.Rule30GE2Budget.exclude20 {x : Nat}
-  (small : Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.wtH x x ≤ 20) :
-  ¬Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.GE2 (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.tr x) 34
-'Ruliology.CellularAutomata.Rule30GE2Budget.exclude20' depends on axioms: [propext, Classical.choice, Quot.sound]
-Ruliology.CellularAutomata.Rule30GE2Budget.schedule
-  (h : ∀ (k : Nat), 21 ≤ k → ∃ n, Ruliology.CellularAutomata.Rule30GE2Budget.dead n 1 0 10 k = true) :
-  Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.NoSeedGE2
-'Ruliology.CellularAutomata.Rule30GE2Budget.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
-Ruliology.CellularAutomata.Rule30GE2Cover.length_tails (n : Nat) (p : Bool) (q : Option Nat) :
-  (Ruliology.CellularAutomata.Rule30GE2Cover.tails n p q).length = Ruliology.CellularAutomata.Rule30GE2Cover.count n p q
-'Ruliology.CellularAutomata.Rule30GE2Cover.length_tails' depends on axioms: [propext]
-Ruliology.CellularAutomata.Rule30GE2Cover.total76 : Ruliology.CellularAutomata.Rule30GE2Cover.total 76 = 158280
-'Ruliology.CellularAutomata.Rule30GE2Cover.total76' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30GE2Cover.covered_tail {y : Nat}
-  (h :
-    ∀ (m : Nat),
-      Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.GE2 (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.tr y) m)
-  (n s : Nat) :
-  ∃ f,
-    f ∈
-        Ruliology.CellularAutomata.Rule30GE2Cover.tails n ((s + 1) % 2 == 0)
-          (Ruliology.CellularAutomata.Rule30GE2Budget.state y s) ∧
-      ∀ (i : Nat), i < n → Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.tr y (s + 1 + i) = f i
-'Ruliology.CellularAutomata.Rule30GE2Cover.covered_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
-Ruliology.CellularAutomata.Rule30GE2Cover.length_cover (N : Nat) :
-  (Ruliology.CellularAutomata.Rule30GE2Cover.cover N).length = Ruliology.CellularAutomata.Rule30GE2Cover.total N
-'Ruliology.CellularAutomata.Rule30GE2Cover.length_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
-Ruliology.CellularAutomata.Rule30GE2Cover.cover_orbit {y : Nat}
-  (h :
-    ∀ (m : Nat),
-      Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.GE2 (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.tr y) m)
-  (t N : Nat) :
-  Ruliology.CellularAutomata.Rule30ZeroBoundary.IntegerForm.iter
-        Ruliology.CellularAutomata.Rule30ZeroBoundary.IntegerForm.F t y %
-      2 ^ N ∈
-    Ruliology.CellularAutomata.Rule30GE2Cover.cover N
-'Ruliology.CellularAutomata.Rule30GE2Cover.cover_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
-Ruliology.CellularAutomata.Rule30GE2Cover.late_cover
-  (per :
-    ∃ T₀,
-      ∀ (t : Nat),
-        t ≥ T₀ →
-          Ruliology.CellularAutomata.Rule30Prize.center (t + 2) = Ruliology.CellularAutomata.Rule30Prize.center t) :
-  ∃ B,
-    ∀ (t : Nat),
-      t ≥ B →
-        ∀ (N : Nat),
-          Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.rowNat t % 2 ^ N ∈
-            Ruliology.CellularAutomata.Rule30GE2Cover.cover N
-'Ruliology.CellularAutomata.Rule30GE2Cover.late_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
-Ruliology.CellularAutomata.Rule30GE2Cover.cover76 : (Ruliology.CellularAutomata.Rule30GE2Cover.cover 76).length = 158280
-'Ruliology.CellularAutomata.Rule30GE2Cover.cover76' depends on axioms: [propext, Classical.choice, Quot.sound]
-Ruliology.CellularAutomata.Rule30GE2Cover.exclude_of_escape
-  (esc :
-    ∀ (B : Nat),
-      ∃ t,
-        t ≥ B ∧
-          ∃ N,
-            ¬Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.rowNat t % 2 ^ N ∈
-                Ruliology.CellularAutomata.Rule30GE2Cover.cover N) :
-  ¬∃ T₀,
-      ∀ (t : Nat),
-        t ≥ T₀ → Ruliology.CellularAutomata.Rule30Prize.center (t + 2) = Ruliology.CellularAutomata.Rule30Prize.center t
-'Ruliology.CellularAutomata.Rule30GE2Cover.exclude_of_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
-Ruliology.CellularAutomata.Rule30GE2Growth.all_widths (N : Nat) :
-  7 ^ N * Ruliology.CellularAutomata.Rule30GE2Cover.total N ≤ 8 ^ N * 2890
-'Ruliology.CellularAutomata.Rule30GE2Growth.all_widths' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30GE2Growth.west_growth_limit
-  (per :
-    ∃ T₀,
-      ∀ (t : Nat),
-        t ≥ T₀ →
-          Ruliology.CellularAutomata.Rule30Prize.center (t + 2) = Ruliology.CellularAutomata.Rule30Prize.center t) :
-  ∃ B,
-    ∀ (N : Nat) (words : List Nat),
-      words.Nodup →
-        (∀ (w : Nat), w ∈ words → ∃ t, t ≥ B ∧ Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.rowNat t % 2 ^ N = w) →
-          7 ^ N * words.length ≤ 8 ^ N * 2890
-'Ruliology.CellularAutomata.Rule30GE2Growth.west_growth_limit' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30GE2TraceInverse.topStep {X w : Nat}
-  (h : Ruliology.CellularAutomata.Rule30GE2TraceInverse.Top X w) :
-  Ruliology.CellularAutomata.Rule30GE2TraceInverse.Top (Ruliology.CellularAutomata.Rule30ZeroBoundary.IntegerForm.F X)
-    (w + 1)
-'Ruliology.CellularAutomata.Rule30GE2TraceInverse.topStep' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30GE2TraceInverse.topIter {X w : Nat}
-  (h : Ruliology.CellularAutomata.Rule30GE2TraceInverse.Top X w) (t : Nat) :
-  Ruliology.CellularAutomata.Rule30GE2TraceInverse.Top
-    (Ruliology.CellularAutomata.Rule30ZeroBoundary.IntegerForm.iter
-      Ruliology.CellularAutomata.Rule30ZeroBoundary.IntegerForm.F t X)
-    (w + t)
-'Ruliology.CellularAutomata.Rule30GE2TraceInverse.topIter' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30GE2TraceInverse.lagWitness {X w : Nat}
-  (h : Ruliology.CellularAutomata.Rule30GE2TraceInverse.Top X w) (T p : Nat) (hp : 0 < p) :
-  ∃ j,
-    j < w + T + p + 1 ∧
-      Ruliology.CellularAutomata.Rule30GE2Returns.trace X (T + j + p) ≠
-        Ruliology.CellularAutomata.Rule30GE2Returns.trace X (T + j)
-'Ruliology.CellularAutomata.Rule30GE2TraceInverse.lagWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
-Ruliology.CellularAutomata.Rule30GE2TraceInverse.homogeneousRunBound {X w : Nat}
-  (h : Ruliology.CellularAutomata.Rule30GE2TraceInverse.Top X w) (T p n : Nat) (hp : 0 < p)
-  (periodicBlock :
-    ∀ (j : Nat),
-      j + p ≤ p * n →
-        Ruliology.CellularAutomata.Rule30GE2Returns.trace X (T + j + p) =
-          Ruliology.CellularAutomata.Rule30GE2Returns.trace X (T + j)) :
-  p * n < w + T + 2 * p
-'Ruliology.CellularAutomata.Rule30GE2TraceInverse.homogeneousRunBound' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30GE2TraceInverse.existsWord (w : Nat → Bool) (N : Nat) :
-  ∃ X, X < 2 ^ N ∧ Ruliology.CellularAutomata.Rule30GE2Returns.Word N X w
-'Ruliology.CellularAutomata.Rule30GE2TraceInverse.existsWord' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30GE2TraceInverse.uniqueWord {N X Y : Nat} {w : Nat → Bool} (hx : X < 2 ^ N)
-  (hy : Y < 2 ^ N) (wx : Ruliology.CellularAutomata.Rule30GE2Returns.Word N X w)
-  (wy : Ruliology.CellularAutomata.Rule30GE2Returns.Word N Y w) : X = Y
-'Ruliology.CellularAutomata.Rule30GE2TraceInverse.uniqueWord' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30GE2TraceInverse.canonical_spec (w : Nat → Bool) (N : Nat) :
-  Ruliology.CellularAutomata.Rule30GE2TraceInverse.canonical w N < 2 ^ N ∧
-    Ruliology.CellularAutomata.Rule30GE2Returns.Word N (Ruliology.CellularAutomata.Rule30GE2TraceInverse.canonical w N)
-      w
-'Ruliology.CellularAutomata.Rule30GE2TraceInverse.canonical_spec' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30GE2TraceInverse.canonical_compatible (w : Nat → Bool) {M N : Nat} (h : M ≤ N) :
-  Ruliology.CellularAutomata.Rule30GE2TraceInverse.canonical w N % 2 ^ M =
-    Ruliology.CellularAutomata.Rule30GE2TraceInverse.canonical w M
-'Ruliology.CellularAutomata.Rule30GE2TraceInverse.canonical_compatible' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30GE2TraceInverse.finiteSeed_iff_stabilizes (w : Nat → Bool) :
-  (∃ X, ∀ (t : Nat), Ruliology.CellularAutomata.Rule30GE2Returns.trace X t = w t) ↔
-    ∃ N,
-      ∀ (n : Nat),
-        n ≥ N →
-          Ruliology.CellularAutomata.Rule30GE2TraceInverse.canonical w n =
-            Ruliology.CellularAutomata.Rule30GE2TraceInverse.canonical w N
-'Ruliology.CellularAutomata.Rule30GE2TraceInverse.finiteSeed_iff_stabilizes' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30GE2Variety.bound {f : Nat → Nat} {B N : Nat}
-  (h : ∀ (t : Nat), t ≥ B → f t % 2 ^ N ∈ Ruliology.CellularAutomata.Rule30GE2Cover.cover N) :
-  ¬Ruliology.CellularAutomata.Rule30GE2Variety.Many f B N (Ruliology.CellularAutomata.Rule30GE2Cover.total N)
-'Ruliology.CellularAutomata.Rule30GE2Variety.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-Ruliology.CellularAutomata.Rule30GE2Variety.exclude_by_variety
-  (h :
-    ∀ (B : Nat),
-      ∃ N,
-        Ruliology.CellularAutomata.Rule30GE2Variety.Many Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.rowNat B N
-          (Ruliology.CellularAutomata.Rule30GE2Cover.total N)) :
-  ¬∃ T₀,
-      ∀ (t : Nat),
-        t ≥ T₀ → Ruliology.CellularAutomata.Rule30Prize.center (t + 2) = Ruliology.CellularAutomata.Rule30Prize.center t
-'Ruliology.CellularAutomata.Rule30GE2Variety.exclude_by_variety' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30GE2Variety.exclude_by_76
-  (h :
-    ∀ (B : Nat),
-      Ruliology.CellularAutomata.Rule30GE2Variety.Many Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.rowNat B 76
-        158280) :
-  ¬∃ T₀,
-      ∀ (t : Nat),
-        t ≥ T₀ → Ruliology.CellularAutomata.Rule30Prize.center (t + 2) = Ruliology.CellularAutomata.Rule30Prize.center t
-'Ruliology.CellularAutomata.Rule30GE2Variety.exclude_by_76' depends on axioms: [propext, Classical.choice, Quot.sound]
-Ruliology.CellularAutomata.Rule30GE2Variety.ge2_of_variety
-  (h :
-    ∀ (y : Nat),
-      21 ≤ Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.wtH 67 y →
-        Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.GE2 (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.tr y)
-            34 →
-          ∃ N,
-            Ruliology.CellularAutomata.Rule30GE2Variety.Many
-              (fun t =>
-                Ruliology.CellularAutomata.Rule30ZeroBoundary.IntegerForm.iter
-                  Ruliology.CellularAutomata.Rule30ZeroBoundary.IntegerForm.F t y)
-              0 N (Ruliology.CellularAutomata.Rule30GE2Cover.total N)) :
-  Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.NoSeedGE2
-'Ruliology.CellularAutomata.Rule30GE2Variety.ge2_of_variety' depends on axioms: [propext, Classical.choice, Quot.sound]
-Ruliology.CellularAutomata.Rule30GE2Window.nearby {y : Nat}
-  (h :
-    ∀ (m : Nat),
-      Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.GE2 (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.tr y) m)
-  (t : Nat) : ∃ j, t ≤ 2 * j ∧ 2 * j < t + 10 ∧ Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.tr y (2 * j) = false
-'Ruliology.CellularAutomata.Rule30GE2Window.nearby' depends on axioms: [propext, Classical.choice, Quot.sound]
-Ruliology.CellularAutomata.Rule30GE2Window.window_of_survival {y : Nat}
-  (h :
-    ∀ (m : Nat),
-      Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.GE2 (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.tr y) m)
-  (t : Nat) :
-  Ruliology.CellularAutomata.Rule30GE2Window.Window
-    (Ruliology.CellularAutomata.Rule30ZeroBoundary.IntegerForm.iter
-      Ruliology.CellularAutomata.Rule30ZeroBoundary.IntegerForm.F t y)
-'Ruliology.CellularAutomata.Rule30GE2Window.window_of_survival' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30GE2Window.late_orbit
-  (per :
-    ∃ T₀,
-      ∀ (t : Nat),
-        t ≥ T₀ →
-          Ruliology.CellularAutomata.Rule30Prize.center (t + 2) = Ruliology.CellularAutomata.Rule30Prize.center t) :
-  ∃ B,
-    (∀ (m : Nat),
-        Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.GE2
-          (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.tr
-            (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.rowNat B))
-          m) ∧
-      ∀ (t : Nat),
-        Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.rowNat (B + t) =
-          Ruliology.CellularAutomata.Rule30ZeroBoundary.IntegerForm.iter
-            Ruliology.CellularAutomata.Rule30ZeroBoundary.IntegerForm.F t
-            (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.rowNat B)
-'Ruliology.CellularAutomata.Rule30GE2Window.late_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
-Ruliology.CellularAutomata.Rule30GE2Window.late_windows
-  (per :
-    ∃ T₀,
-      ∀ (t : Nat),
-        t ≥ T₀ →
-          Ruliology.CellularAutomata.Rule30Prize.center (t + 2) = Ruliology.CellularAutomata.Rule30Prize.center t) :
-  ∃ B,
-    ∀ (t : Nat),
-      t ≥ B →
-        Ruliology.CellularAutomata.Rule30GE2Window.Window (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.rowNat t)
-'Ruliology.CellularAutomata.Rule30GE2Window.late_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
-Ruliology.CellularAutomata.Rule30GE2Window.exclude_of_misses
-  (miss :
-    ∀ (B : Nat),
-      ∃ t,
-        t ≥ B ∧
-          ¬Ruliology.CellularAutomata.Rule30GE2Window.Window
-              (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.rowNat t)) :
-  ¬∃ T₀,
-      ∀ (t : Nat),
-        t ≥ T₀ → Ruliology.CellularAutomata.Rule30Prize.center (t + 2) = Ruliology.CellularAutomata.Rule30Prize.center t
-'Ruliology.CellularAutomata.Rule30GE2Window.exclude_of_misses' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30NeighbourAges.altCol_add_even (j i : Nat) :
-  Ruliology.CellularAutomata.Rule30PeriodTwoCoupled.altCol (2 * j + i) =
-    Ruliology.CellularAutomata.Rule30PeriodTwoCoupled.altCol i
-'Ruliology.CellularAutomata.Rule30NeighbourAges.altCol_add_even' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30NeighbourAges.drv_upto {A n : Nat}
-  (alt :
-    ∀ (j : Nat),
-      j ≤ n →
-        Ruliology.CellularAutomata.Rule30Jen.cell (A + j) 0 =
-          Ruliology.CellularAutomata.Rule30PeriodTwoCoupled.altCol j)
-  (j : Nat) (hj : j ≤ n) (q : Nat) :
-  Ruliology.CellularAutomata.Rule30Jen.cell (A + j) ↑q =
-    Ruliology.CellularAutomata.Rule30Ether.drv Ruliology.CellularAutomata.Rule30PeriodTwoCoupled.altCol
-      (fun p => Ruliology.CellularAutomata.Rule30Jen.cell A ↑p) j q
-'Ruliology.CellularAutomata.Rule30NeighbourAges.drv_upto' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30NeighbourAges.alternates_of_agree {A D : Nat}
-  (black : Ruliology.CellularAutomata.Rule30Jen.cell A 0 = true)
-  (agree :
-    ∀ (i : Nat),
-      1 ≤ i →
-        i ≤ D →
-          Ruliology.CellularAutomata.Rule30ZeroBoundary.leftRow A i =
-            Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.candidate A i)
-  (j : Nat) :
-  j ≤ D →
-    Ruliology.CellularAutomata.Rule30Jen.cell (A + j) 0 = Ruliology.CellularAutomata.Rule30PeriodTwoCoupled.altCol j
-'Ruliology.CellularAutomata.Rule30NeighbourAges.alternates_of_agree' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30NeighbourAges.agree_of_alternates {B D : Nat}
-  (alt :
-    ∀ (j : Nat),
-      j ≤ D →
-        Ruliology.CellularAutomata.Rule30Jen.cell (B + j) 0 =
-          Ruliology.CellularAutomata.Rule30PeriodTwoCoupled.altCol j)
-  (i : Nat) :
-  1 ≤ i →
-    i ≤ D →
-      Ruliology.CellularAutomata.Rule30ZeroBoundary.leftRow B i =
-        Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.candidate B i
-'Ruliology.CellularAutomata.Rule30NeighbourAges.agree_of_alternates' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30NeighbourAges.passed_of_alternates {B : Nat}
-  (alt :
-    ∀ (j : Nat),
-      j ≤ B →
-        Ruliology.CellularAutomata.Rule30Jen.cell (B + j) 0 =
-          Ruliology.CellularAutomata.Rule30PeriodTwoCoupled.altCol j) :
-  Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.Passed B
-'Ruliology.CellularAutomata.Rule30NeighbourAges.passed_of_alternates' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30NeighbourAges.alternates_of_white {A M : Nat}
-  (pass : Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.Passed A)
-  (white :
-    ∀ (d : Nat), A < d → d ≤ A + M → Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.candidate A d = false)
-  (j : Nat) :
-  j ≤ A + M →
-    Ruliology.CellularAutomata.Rule30Jen.cell (A + j) 0 = Ruliology.CellularAutomata.Rule30PeriodTwoCoupled.altCol j
-'Ruliology.CellularAutomata.Rule30NeighbourAges.alternates_of_white' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30NeighbourAges.east_step {A : Nat}
-  (alt :
-    ∀ (j : Nat),
-      j ≤ 2 →
-        Ruliology.CellularAutomata.Rule30Jen.cell (A + j) 0 =
-          Ruliology.CellularAutomata.Rule30PeriodTwoCoupled.altCol j)
-  (s : Nat) :
-  Ruliology.CellularAutomata.Rule30NewtonEscape.east (A + 2) s =
-    Ruliology.CellularAutomata.Rule30NewtonEscape.east A (s + 1)
-'Ruliology.CellularAutomata.Rule30NeighbourAges.east_step' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30NeighbourAges.east_shift {A n : Nat}
-  (alt :
-    ∀ (j : Nat),
-      j ≤ n →
-        Ruliology.CellularAutomata.Rule30Jen.cell (A + j) 0 =
-          Ruliology.CellularAutomata.Rule30PeriodTwoCoupled.altCol j)
-  (j : Nat) :
-  2 * j ≤ n →
-    ∀ (s : Nat),
-      Ruliology.CellularAutomata.Rule30NewtonEscape.east (A + 2 * j) s =
-        Ruliology.CellularAutomata.Rule30NewtonEscape.east A (s + j)
-'Ruliology.CellularAutomata.Rule30NeighbourAges.east_shift' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30NeighbourAges.newton_shift (f : Nat → Bool) (j n : Nat) :
-  Ruliology.CellularAutomata.Rule30NewtonEscape.newton (fun s => f (s + j)) n =
-    Ruliology.CellularAutomata.Rule30NewtonEscape.D f n j
-'Ruliology.CellularAutomata.Rule30NeighbourAges.newton_shift' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30NeighbourAges.failed_test_propagates {A H : Nat}
-  (pass : Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.Passed A)
-  (white :
-    ∀ (d : Nat),
-      A < d → d ≤ A + 4 * H → Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.candidate A d = false)
-  (j : Nat) :
-  j ≤ H →
-    Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.Passed (A + 2 * j) ∧
-      ∀ (s : Nat),
-        Ruliology.CellularAutomata.Rule30NewtonEscape.east (A + 2 * j) s =
-          Ruliology.CellularAutomata.Rule30NewtonEscape.east A (s + j)
-'Ruliology.CellularAutomata.Rule30NeighbourAges.failed_test_propagates' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30NeighbourAges.failed_test_equations {A H : Nat}
-  (pass : Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.Passed A)
-  (white :
-    ∀ (d : Nat),
-      A < d → d ≤ A + 4 * H → Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.candidate A d = false)
-  (j : Nat) (hj : j ≤ H) :
-  (∀ (n : Nat),
-      A + 2 * j < 2 * n + 2 →
-        2 * n + 2 + 2 * j ≤ A + 4 * H →
-          Ruliology.CellularAutomata.Rule30NewtonEscape.D (Ruliology.CellularAutomata.Rule30NewtonEscape.east A) n j =
-            Ruliology.CellularAutomata.Rule30NewtonEscape.evenSource
-              (fun s => Ruliology.CellularAutomata.Rule30NewtonEscape.east A (s + j)) n) ∧
-    ∀ (n : Nat),
-      A + 2 * j < 2 * n + 3 →
-        2 * n + 3 + 2 * j ≤ A + 4 * H →
-          Ruliology.CellularAutomata.Rule30NewtonEscape.oddSource
-              (fun s => Ruliology.CellularAutomata.Rule30NewtonEscape.east A (s + j)) n =
-            false
-'Ruliology.CellularAutomata.Rule30NeighbourAges.failed_test_equations' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30NewtonEscape.decompose (v : Nat → Bool) (k t : Nat) :
-  Ruliology.CellularAutomata.Rule30NewtonEscape.X v (k + 1) t =
-    (Ruliology.CellularAutomata.Rule30NewtonEscape.D (Ruliology.CellularAutomata.Rule30NewtonEscape.wall v) k t ^^
-      Ruliology.CellularAutomata.Rule30NewtonEscape.correction v k t)
-'Ruliology.CellularAutomata.Rule30NewtonEscape.decompose' depends on axioms: [propext]
-Ruliology.CellularAutomata.Rule30NewtonEscape.twice (f : Nat → Bool) (n t : Nat) :
-  Ruliology.CellularAutomata.Rule30NewtonEscape.D f (n + 2) t =
-    (Ruliology.CellularAutomata.Rule30NewtonEscape.D f n t ^^
-      Ruliology.CellularAutomata.Rule30NewtonEscape.D f n (t + 2))
-'Ruliology.CellularAutomata.Rule30NewtonEscape.twice' does not depend on any axioms
-Ruliology.CellularAutomata.Rule30NewtonEscape.decimate (v : Nat → Bool) (n t : Nat) :
-  Ruliology.CellularAutomata.Rule30NewtonEscape.D (Ruliology.CellularAutomata.Rule30NewtonEscape.wall v) (2 * n + 1)
-      (2 * t) =
-    Ruliology.CellularAutomata.Rule30NewtonEscape.D v n t
-'Ruliology.CellularAutomata.Rule30NewtonEscape.decimate' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30NewtonEscape.constant_phase (v : Nat → Bool) (n t : Nat) :
-  Ruliology.CellularAutomata.Rule30NewtonEscape.D (Ruliology.CellularAutomata.Rule30NewtonEscape.wall v) (2 * n + 2)
-      (2 * t) =
-    false
-'Ruliology.CellularAutomata.Rule30NewtonEscape.constant_phase' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30NewtonEscape.even_depth (v : Nat → Bool) (n : Nat) :
-  Ruliology.CellularAutomata.Rule30NewtonEscape.X v (2 * n + 2) 0 =
-    (Ruliology.CellularAutomata.Rule30NewtonEscape.newton v n ^^
-      Ruliology.CellularAutomata.Rule30NewtonEscape.evenSource v n)
-'Ruliology.CellularAutomata.Rule30NewtonEscape.even_depth' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30NewtonEscape.odd_depth (v : Nat → Bool) (n : Nat) :
-  Ruliology.CellularAutomata.Rule30NewtonEscape.X v (2 * n + 3) 0 =
-    Ruliology.CellularAutomata.Rule30NewtonEscape.oddSource v n
-'Ruliology.CellularAutomata.Rule30NewtonEscape.odd_depth' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30NewtonEscape.causal (v w : Nat → Bool) (n : Nat) (h : ∀ (i : Nat), i < n → v i = w i) :
-  Ruliology.CellularAutomata.Rule30NewtonEscape.evenSource v n =
-    Ruliology.CellularAutomata.Rule30NewtonEscape.evenSource w n
-'Ruliology.CellularAutomata.Rule30NewtonEscape.causal' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30NewtonEscape.even_candidate (T n : Nat) :
-  Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.candidate T (2 * n + 2) =
-    (Ruliology.CellularAutomata.Rule30NewtonEscape.newton (Ruliology.CellularAutomata.Rule30NewtonEscape.east T) n ^^
-      Ruliology.CellularAutomata.Rule30NewtonEscape.evenSource (Ruliology.CellularAutomata.Rule30NewtonEscape.east T) n)
-'Ruliology.CellularAutomata.Rule30NewtonEscape.even_candidate' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30NewtonEscape.odd_candidate (T n : Nat) :
-  Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.candidate T (2 * n + 3) =
-    Ruliology.CellularAutomata.Rule30NewtonEscape.oddSource (Ruliology.CellularAutomata.Rule30NewtonEscape.east T) n
-'Ruliology.CellularAutomata.Rule30NewtonEscape.odd_candidate' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30NewtonEscape.prediction (T n : Nat) :
-  Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.candidate T (2 * n + 2) =
-    (Ruliology.CellularAutomata.Rule30NewtonEscape.east T n ^^
-      Ruliology.CellularAutomata.Rule30NewtonEscape.predict (Ruliology.CellularAutomata.Rule30NewtonEscape.east T) n)
-'Ruliology.CellularAutomata.Rule30NewtonEscape.prediction' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30NewtonEscape.predictor_iff :
-  Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.Escape ↔
-    ∀ (T : Nat),
-      0 < T →
-        Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.Passed T →
-          (∃ n,
-              T < 2 * n + 2 ∧
-                Ruliology.CellularAutomata.Rule30NewtonEscape.east T n ≠
-                  Ruliology.CellularAutomata.Rule30NewtonEscape.predict
-                    (Ruliology.CellularAutomata.Rule30NewtonEscape.east T) n) ∨
-            ∃ n,
-              T < 2 * n + 3 ∧
-                Ruliology.CellularAutomata.Rule30NewtonEscape.oddSource
-                    (Ruliology.CellularAutomata.Rule30NewtonEscape.east T) n =
-                  true
-'Ruliology.CellularAutomata.Rule30NewtonEscape.predictor_iff' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30NewtonEscape.add_order (f : Nat → Bool) (a b t : Nat) :
-  Ruliology.CellularAutomata.Rule30NewtonEscape.D f (a + b) t =
-    Ruliology.CellularAutomata.Rule30NewtonEscape.D (Ruliology.CellularAutomata.Rule30NewtonEscape.D f a) b t
-'Ruliology.CellularAutomata.Rule30NewtonEscape.add_order' does not depend on any axioms
-Ruliology.CellularAutomata.Rule30NewtonEscape.dyadic (f : Nat → Bool) (k t : Nat) :
-  Ruliology.CellularAutomata.Rule30NewtonEscape.D f (2 ^ k) t = (f t ^^ f (t + 2 ^ k))
-'Ruliology.CellularAutomata.Rule30NewtonEscape.dyadic' does not depend on any axioms
-Ruliology.CellularAutomata.Rule30NewtonEscape.transpose (f : Nat → Bool) (t n : Nat) :
-  Ruliology.CellularAutomata.Rule30NewtonEscape.D (Ruliology.CellularAutomata.Rule30NewtonEscape.newton f) t n =
-    Ruliology.CellularAutomata.Rule30NewtonEscape.D f n t
-'Ruliology.CellularAutomata.Rule30NewtonEscape.transpose' depends on axioms: [propext]
-Ruliology.CellularAutomata.Rule30NewtonEscape.gap (v : Nat → Bool) (k t : Nat)
-  (h : ∀ (i : Nat), i ≤ t → Ruliology.CellularAutomata.Rule30NewtonEscape.newton v (2 ^ k + i) = false) :
-  v (t + 2 ^ k) = v t
-'Ruliology.CellularAutomata.Rule30NewtonEscape.gap' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30NewtonEscape.band {T : Nat} (pos : 0 < T)
-  (pass : Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.Passed T) (k : Nat)
-  (white :
-    ∀ (d : Nat),
-      T < d → d ≤ T + 4 * 2 ^ k → Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.candidate T d = false) :
-  ∃ n,
-    2 ^ k ≤ n ∧
-      n < 2 * 2 ^ k + T / 2 ∧
-        Ruliology.CellularAutomata.Rule30NewtonEscape.newton (Ruliology.CellularAutomata.Rule30NewtonEscape.east T) n =
-          true
-'Ruliology.CellularAutomata.Rule30NewtonEscape.band' depends on axioms: [propext, Classical.choice, Quot.sound]
-Ruliology.CellularAutomata.Rule30NewtonEscape.collision {T : Nat} (pos : 0 < T)
-  (pass : Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.Passed T) (k : Nat) (large : T < 2 * 2 ^ k + 2) :
-  (∃ d, T < d ∧ d ≤ T + 4 * 2 ^ k ∧ Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.candidate T d = true) ∨
-    ∃ n,
-      2 ^ k ≤ n ∧
-        n < 2 * 2 ^ k + T / 2 ∧
-          Ruliology.CellularAutomata.Rule30NewtonEscape.newton (Ruliology.CellularAutomata.Rule30NewtonEscape.east T)
-                n =
-              true ∧
-            Ruliology.CellularAutomata.Rule30NewtonEscape.evenSource
-                (Ruliology.CellularAutomata.Rule30NewtonEscape.east T) n =
-              true
-'Ruliology.CellularAutomata.Rule30NewtonEscape.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
-Ruliology.CellularAutomata.Rule30NewtonObstruction.involution (f : Nat → Bool) :
-  Ruliology.CellularAutomata.Rule30NewtonEscape.newton (Ruliology.CellularAutomata.Rule30NewtonEscape.newton f) = f
-'Ruliology.CellularAutomata.Rule30NewtonObstruction.involution' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30NewtonObstruction.periodic_newton {f : Nat → Bool}
-  (h : Ruliology.CellularAutomata.Rule30Jen.EventuallyPeriodic f) :
-  Ruliology.CellularAutomata.Rule30Jen.EventuallyPeriodic (Ruliology.CellularAutomata.Rule30NewtonEscape.newton f)
-'Ruliology.CellularAutomata.Rule30NewtonObstruction.periodic_newton' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30NewtonObstruction.periodic_iff (f : Nat → Bool) :
-  Ruliology.CellularAutomata.Rule30Jen.EventuallyPeriodic (Ruliology.CellularAutomata.Rule30NewtonEscape.newton f) ↔
-    Ruliology.CellularAutomata.Rule30Jen.EventuallyPeriodic f
-'Ruliology.CellularAutomata.Rule30NewtonObstruction.periodic_iff' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30NewtonObstruction.obstruction (R : Nat → Bool)
-  (fin :
-    Ruliology.CellularAutomata.Rule30ZeroBoundary.FinSupp (Ruliology.CellularAutomata.Rule30PeriodTwoSideways.Psi R)) :
-  ¬Ruliology.CellularAutomata.Rule30WhitePhaseComplexity.Low
-      (Ruliology.CellularAutomata.Rule30NewtonEscape.evenSource
-        (Ruliology.CellularAutomata.Rule30PeriodTwoSideways.u R))
-'Ruliology.CellularAutomata.Rule30NewtonObstruction.obstruction' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30NewtonObstruction.cost (R : Nat → Bool)
-  (fin :
-    Ruliology.CellularAutomata.Rule30ZeroBoundary.FinSupp (Ruliology.CellularAutomata.Rule30PeriodTwoSideways.Psi R))
-  (s d : Nat) (ds : List Nat) (M : Nat) :
-  ∃ n,
-    n ≥ M ∧
-      n <
-        2 *
-          Ruliology.CellularAutomata.Rule30BerlekampMassey.linComp
-            (Ruliology.CellularAutomata.Rule30WhitePhaseComplexity.differences (d :: ds)
-              (Ruliology.CellularAutomata.Rule30WhitePhaseComplexity.dropSamples s
-                (Ruliology.CellularAutomata.Rule30NewtonEscape.evenSource
-                  (Ruliology.CellularAutomata.Rule30PeriodTwoSideways.u R))))
-            n
-'Ruliology.CellularAutomata.Rule30NewtonObstruction.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
-Ruliology.CellularAutomata.Rule30NewtonObstruction.escape_of_low
-  (h :
-    ∀ (T : Nat),
-      0 < T →
-        Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.Passed T →
-          Ruliology.CellularAutomata.Rule30WhitePhaseComplexity.Low
-            (Ruliology.CellularAutomata.Rule30NewtonEscape.evenSource
-              (Ruliology.CellularAutomata.Rule30NewtonEscape.east T))) :
-  ¬∃ T₀,
-      ∀ (t : Nat),
-        t ≥ T₀ → Ruliology.CellularAutomata.Rule30Prize.center (t + 2) = Ruliology.CellularAutomata.Rule30Prize.center t
-'Ruliology.CellularAutomata.Rule30NewtonObstruction.escape_of_low' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.no_ten_quiet_check :
-  ((List.range 60).all fun q => Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.run 1 (fun x => false) q 10 == none) =
-    true
-'Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.no_ten_quiet_check' does not depend on any axioms
-Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.no_ten_quiet {q : Nat} (hq : q < 60) :
-  Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.run 1 (fun x => false) q 10 = none
-'Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.no_ten_quiet' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.run_lt (k : Nat → Bool) (j q : Nat) :
-  Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.run 1 k 10 j = some q → q < 60
-'Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.run_lt' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.run_quiet (k : Nat → Bool) (q n : Nat) :
-  (∀ (i : Nat), 1 ≤ i → i ≤ n → k i = false) →
-    Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.run 1 k q n =
-      Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.run 1 (fun x => false) q n
-'Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.run_quiet' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.kick_within_ten (b : Nat → Bool) (j : Nat)
-  (hrun :
-    (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.run 1 (fun s => s % 2 == 0 && !b s) 10 (j + 10)).isSome = true) :
-  ∃ i, j < i ∧ i ≤ j + 10 ∧ i % 2 = 0 ∧ b i = false
-'Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.kick_within_ten' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.west_error_within_ten (T : Nat)
-  (hT : Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.AltFrom T) :
-  ∃ B, ∀ (t : Nat), B ≤ t → ∃ k, t < k ∧ k ≤ t + 10 ∧ ¬Ruliology.CellularAutomata.Rule30ClockEntry.West 2 k
-'Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.west_error_within_ten' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.not_longReturns_two_of_alt (T : Nat)
-  (hT : Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.AltFrom T) :
-  ¬Ruliology.CellularAutomata.Rule30ClockEntry.LongReturns 2
-'Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.not_longReturns_two_of_alt' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.alt_or_const {T : Nat}
-  (c : Ruliology.CellularAutomata.Rule30ClockEntry.Center T 2) :
-  Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.AltFrom T ∨
-    Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.AltFrom (T + 1) ∨
-      ∀ (t : Nat),
-        T ≤ t → Ruliology.CellularAutomata.Rule30Prize.center t = Ruliology.CellularAutomata.Rule30Prize.center T
-'Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.alt_or_const' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.not_longReturns_two {T : Nat}
-  (c : Ruliology.CellularAutomata.Rule30ClockEntry.Center T 2) :
-  ¬Ruliology.CellularAutomata.Rule30ClockEntry.LongReturns 2
-'Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.not_longReturns_two' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.no_lastError_two {T : Nat}
-  (c : Ruliology.CellularAutomata.Rule30ClockEntry.Center T 2) :
-  ¬∃ X,
-      Ruliology.CellularAutomata.Rule30ClockEntry.SeedLimit X ∧
-        Ruliology.CellularAutomata.Rule30ClockEntry.LastError 2 X
-'Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.no_lastError_two' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30ResetBeforeWhite.five_next {r : Nat → Nat → Bool}
-  (hr : Ruliology.CellularAutomata.Rule30ResetBeforeWhite.West r) (t : Nat)
-  (h : Ruliology.CellularAutomata.Rule30ResetBeforeWhite.Five (r t)) :
-  Ruliology.CellularAutomata.Rule30ResetBeforeWhite.Five (r (t + 1))
-'Ruliology.CellularAutomata.Rule30ResetBeforeWhite.five_next' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30ResetBeforeWhite.back {r : Nat → Nat → Bool}
-  (hr : Ruliology.CellularAutomata.Rule30ResetBeforeWhite.West r) (t : Nat)
-  (h : Ruliology.CellularAutomata.Rule30ResetBeforeWhite.Five (r t))
-  (w : Ruliology.CellularAutomata.Rule30ResetBeforeWhite.White (r (t + 2))) :
-  Ruliology.CellularAutomata.Rule30ResetBeforeWhite.White (r (t + 1))
-'Ruliology.CellularAutomata.Rule30ResetBeforeWhite.back' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30ResetBeforeWhite.five_bleaches {r : Nat → Nat → Bool}
-  (hr : Ruliology.CellularAutomata.Rule30ResetBeforeWhite.West r) (n t : Nat)
-  (h : Ruliology.CellularAutomata.Rule30ResetBeforeWhite.Five (r t))
-  (endWhite : Ruliology.CellularAutomata.Rule30ResetBeforeWhite.White (r (t + 1 + n))) :
-  Ruliology.CellularAutomata.Rule30ResetBeforeWhite.White (r (t + 1))
-'Ruliology.CellularAutomata.Rule30ResetBeforeWhite.five_bleaches' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30ResetBeforeWhite.resets_before_white {r : Nat → Nat → Bool}
-  (hr : Ruliology.CellularAutomata.Rule30ResetBeforeWhite.West r) {t E : Nat} (lt : t + 1 ≤ E)
-  (endWhite : Ruliology.CellularAutomata.Rule30ResetBeforeWhite.White (r E))
-  (non : ¬Ruliology.CellularAutomata.Rule30ResetBeforeWhite.White (r (t + 1))) :
-  ∃ i, ¬Ruliology.CellularAutomata.Rule30ResetFreeStrip.EventuallyAvoidReset (r (t + ↑i))
-'Ruliology.CellularAutomata.Rule30ResetBeforeWhite.resets_before_white' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.restart {T : Nat}
-  (black : Ruliology.CellularAutomata.Rule30Jen.cell T 0 = true) (t : Nat) (i : Int) :
-  Ruliology.CellularAutomata.Rule30Realization.evol
-      (Ruliology.CellularAutomata.Rule30PeriodTwoSideways.glue (Ruliology.CellularAutomata.Rule30ZeroBoundary.leftRow T)
-        (Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.right T))
-      t i =
-    Ruliology.CellularAutomata.Rule30Jen.cell (T + t) i
-'Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.restart' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.match_iff {T : Nat}
-  (black : Ruliology.CellularAutomata.Rule30Jen.cell T 0 = true) :
-  (∀ (i : Nat),
-      1 ≤ i →
-        Ruliology.CellularAutomata.Rule30ZeroBoundary.leftRow T i =
-          Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.candidate T i) ↔
-    ∀ (j : Nat),
-      Ruliology.CellularAutomata.Rule30Jen.cell (T + j) 0 = Ruliology.CellularAutomata.Rule30PeriodTwoCoupled.altCol j
-'Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.match_iff' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.first_escape {T d : Nat}
-  (h : Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.Passed T) (hd : T < d)
-  (gap : ∀ (i : Nat), T < i → i < d → Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.candidate T i = false)
-  (black : Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.candidate T d = true) :
-  (∀ (j : Nat),
-      j < d →
-        Ruliology.CellularAutomata.Rule30Jen.cell (T + j) 0 =
-          Ruliology.CellularAutomata.Rule30PeriodTwoCoupled.altCol j) ∧
-    Ruliology.CellularAutomata.Rule30Jen.cell (T + d) 0 ≠ Ruliology.CellularAutomata.Rule30PeriodTwoCoupled.altCol d
-'Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.first_escape' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.reconstruction_iff :
-  Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.Escape ↔
-    ∀ (T : Nat),
-      Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.Passed T →
-        ∃ d,
-          d > T ∧
-            Ruliology.CellularAutomata.Rule30ZeroBoundary.recon
-                (Ruliology.CellularAutomata.Rule30ZeroBoundary.alt fun i =>
-                  !Ruliology.CellularAutomata.Rule30PeriodTwoSideways.u
-                      (Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.right T) i)
-                d 0 =
-              true
-'Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.reconstruction_iff' does not depend on any axioms
-Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.escape_iff :
-  Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.Escape ↔
-    ¬∃ T0,
-        ∀ (t : Nat),
-          t ≥ T0 →
-            Ruliology.CellularAutomata.Rule30Prize.center (t + 2) = Ruliology.CellularAutomata.Rule30Prize.center t
-'Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.escape_iff' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30SingletonScales.every_scale {P T : Nat} (hp : 0 < P)
-  (per :
-    ∀ (t : Nat),
-      T ≤ t → Ruliology.CellularAutomata.Rule30Jen.cell (t + P) 0 = Ruliology.CellularAutomata.Rule30Jen.cell t 0)
-  (m : Nat) : ∃ K, ∀ (k : Nat), k ≥ K → ∃ r, r < P ∧ Ruliology.CellularAutomata.Rule30SingletonScales.Good P r m k
-'Ruliology.CellularAutomata.Rule30SingletonScales.every_scale' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30SingletonScales.fixed_phase {P T : Nat} (hp : 0 < P)
-  (per :
-    ∀ (t : Nat),
-      T ≤ t → Ruliology.CellularAutomata.Rule30Jen.cell (t + P) 0 = Ruliology.CellularAutomata.Rule30Jen.cell t 0) :
-  ∃ r,
-    r < P ∧
-      ∀ (a : Nat),
-        ∃ m,
-          m ≥ a ∧
-            ∃ n,
-              n > m ∧
-                m * n ≤
-                  (m + 1) *
-                    (P *
-                      Ruliology.CellularAutomata.Rule30SingletonScales.hits
-                        (Ruliology.CellularAutomata.Rule30SingletonScales.Good P r m) n)
-'Ruliology.CellularAutomata.Rule30SingletonScales.fixed_phase' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30SingletonScales.alternating {T : Nat}
-  (alt :
-    ∀ (i : Nat),
-      Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * i) 0 = true ∧
-        Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * i + 1) 0 = false)
-  (m : Nat) : ∃ K, ∀ (k : Nat), k ≥ K → Ruliology.CellularAutomata.Rule30SingletonScales.Good 2 ((T + 1) % 2) m k
-'Ruliology.CellularAutomata.Rule30SingletonScales.alternating' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30SingletonScales.prediction_error {T : Nat}
-  (alt :
-    ∀ (i : Nat),
-      Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * i) 0 = true ∧
-        Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * i + 1) 0 = false)
-  (m : Nat) :
-  ∃ K,
-    ∀ (k : Nat),
-      k ≥ K →
-        ∀ (d : Nat),
-          0 < d →
-            d ≤ m →
-              ∀ (f : Nat → Bool),
-                (∀ (t : Nat), 3 ^ k ≤ t → t + d * 2 < 3 ^ (k + 1) → t % 2 = (T + 1) % 2 → f t = f (t + d * 2)) →
-                  ∀ (x : Int),
-                    x = 1 ∨ x = -1 →
-                      ∃ u,
-                        3 ^ k ≤ u ∧
-                          u < 3 ^ (k + 1) ∧
-                            u % 2 = (T + 1) % 2 ∧
-                              Ruliology.CellularAutomata.Rule30Jen.cell u 0 = false ∧
-                                f u ≠ Ruliology.CellularAutomata.Rule30Jen.cell u x
-'Ruliology.CellularAutomata.Rule30SingletonScales.prediction_error' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30SingletonScales.error_deadline {T p : Nat} (hp : 0 < p)
-  (per :
-    ∀ (t : Nat),
-      T ≤ t → Ruliology.CellularAutomata.Rule30Jen.cell (t + p) 0 = Ruliology.CellularAutomata.Rule30Jen.cell t 0)
-  (f : Nat → Bool) (s : Nat) (hs : T ≤ s) (pos : 0 < s)
-  (period : ∀ (t : Nat), s ≤ t → t < 2 * s + p → f (t + p) = f t) :
-  ∃ t, s ≤ t ∧ t < 2 * (s + p) ∧ Ruliology.CellularAutomata.Rule30GapRepetitions.freeRight t ≠ f t
-'Ruliology.CellularAutomata.Rule30SingletonScales.error_deadline' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30SingletonScales.exceptional_blocks {T A n b : Nat}
-  (per :
-    ∀ (t : Nat),
-      T ≤ t → Ruliology.CellularAutomata.Rule30Jen.cell (t + 98) 0 = Ruliology.CellularAutomata.Rule30Jen.cell t 0)
-  (start : T ≤ A + 98 * (n + 1)) (f : Nat → Bool) (period : ∀ (t : Nat), f (t + 98) = f t)
-  (clean :
-    ∀ (t : Nat),
-      A + 98 * (n + 1) ≤ t → t < A + 98 * b → Ruliology.CellularAutomata.Rule30GapRepetitions.freeRight t = f t) :
-  98 * b < A + 196 * n + 392
-'Ruliology.CellularAutomata.Rule30SingletonScales.exceptional_blocks' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30SingletonScales.no_tripling {T A : Nat}
-  (per :
-    ∀ (t : Nat),
-      T ≤ t → Ruliology.CellularAutomata.Rule30Jen.cell (t + 2) 0 = Ruliology.CellularAutomata.Rule30Jen.cell t 0)
-  (f : Nat → Bool) (period : ∀ (t : Nat), f (t + 98) = f t) :
-  ¬∀ (j t : Nat),
-      A + 98 * (3 ^ j + 1) ≤ t →
-        t < A + 98 * 3 ^ (j + 1) → Ruliology.CellularAutomata.Rule30GapRepetitions.freeRight t = f t
-'Ruliology.CellularAutomata.Rule30SingletonScales.no_tripling' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30SingletonSwapExclusion.mark_tape (c : Nat → Bool) (n i : Nat) (hi : i < 49) :
-  (!Ruliology.CellularAutomata.Rule30PeriodTwoSwapBlocks.tape c (98 * n + 2 * i)) =
-    Ruliology.CellularAutomata.Rule30SwapCollapse.mark (c n) i
-'Ruliology.CellularAutomata.Rule30SingletonSwapExclusion.mark_tape' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30SingletonSwapExclusion.tape_bound {T : Nat}
-  (alt : Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.AltFrom T) (s N : Nat) (c : Nat → Bool)
-  (matchesTape :
-    ∀ (j : Nat),
-      j < 49 * N →
-        Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * s + 1 + 2 * j) (-1) =
-          Ruliology.CellularAutomata.Rule30PeriodTwoSwapBlocks.tape c (2 * j)) :
-  98 * N < T + 2 * s + 590
-'Ruliology.CellularAutomata.Rule30SingletonSwapExclusion.tape_bound' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30SingletonSwapExclusion.first_error {T : Nat}
-  (alt : Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.AltFrom T) (s : Nat) (c : Nat → Bool) :
-  ∃ j,
-    j < 49 * ((T + 2 * s + 589) / 98 + 1) ∧
-      Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * s + 1 + 2 * j) (-1) ≠
-        Ruliology.CellularAutomata.Rule30PeriodTwoSwapBlocks.tape c (2 * j)
-'Ruliology.CellularAutomata.Rule30SingletonSwapExclusion.first_error' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30SingletonSwapExclusion.no_singleton_swap_tail {T : Nat}
-  (alt : Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.AltFrom T) (s : Nat) (c : Nat → Bool) :
-  ¬∀ (t : Nat),
-      Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * s + 1 + t) (-1) =
-        Ruliology.CellularAutomata.Rule30PeriodTwoSwapBlocks.tape c t
-'Ruliology.CellularAutomata.Rule30SingletonSwapExclusion.no_singleton_swap_tail' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30SingletonTraceRigidity.initial_of_canonical (v : Nat → Bool) {N j : Nat} (h : j < N) :
-  Ruliology.CellularAutomata.Rule30SingletonTraceRigidity.initial v j =
-    (Ruliology.CellularAutomata.Rule30GE2TraceInverse.canonical v N).testBit j
-'Ruliology.CellularAutomata.Rule30SingletonTraceRigidity.initial_of_canonical' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30SingletonTraceRigidity.edited_tail_syndetic {X W d E : Nat} {v : Nat → Bool}
-  (hTop : Ruliology.CellularAutomata.Rule30GE2TraceInverse.Top X W) (hd : W < d)
-  (early : ∀ (t : Nat), t < d → v t = Ruliology.CellularAutomata.Rule30GE2Returns.trace X t)
-  (changed : v d ≠ Ruliology.CellularAutomata.Rule30GE2Returns.trace X d)
-  (suffix : ∀ (t : Nat), t ≥ E → v t = Ruliology.CellularAutomata.Rule30GE2Returns.trace X t) (K : Nat) :
-  ∃ j, K ≤ j ∧ j < K + 2 * E ∧ Ruliology.CellularAutomata.Rule30SingletonTraceRigidity.initial v j = true
-'Ruliology.CellularAutomata.Rule30SingletonTraceRigidity.edited_tail_syndetic' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30SingletonTraceRigidity.singleton_west_top {A : Nat} (hA : 0 < A) :
-  Ruliology.CellularAutomata.Rule30GE2TraceInverse.Top (Ruliology.CellularAutomata.Rule30PeriodTwoMass.rowNat A) (A - 1)
-'Ruliology.CellularAutomata.Rule30SingletonTraceRigidity.singleton_west_top' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30SingletonTraceRigidity.edited_singleton_west_syndetic {T k d E : Nat} {v : Nat → Bool}
-  (hAlt : Ruliology.CellularAutomata.Rule30PeriodTwoMass.AltFrom T) (late : T + 2 * k + 1 ≤ d)
-  (early : ∀ (t : Nat), t < d → v t = Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * k + 1 + t) (-1))
-  (different : v d ≠ Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * k + 1 + d) (-1))
-  (suffix : ∀ (t : Nat), t ≥ E → v t = Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * k + 1 + t) (-1)) (K : Nat) :
-  ∃ j, K ≤ j ∧ j < K + 2 * E ∧ Ruliology.CellularAutomata.Rule30SingletonTraceRigidity.initial v j = true
-'Ruliology.CellularAutomata.Rule30SingletonTraceRigidity.edited_singleton_west_syndetic' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30SingletonTraceRigidity.edited_singleton_west_no_finite_seed {T k d E : Nat}
-  {v : Nat → Bool} (hAlt : Ruliology.CellularAutomata.Rule30PeriodTwoMass.AltFrom T) (late : T + 2 * k + 1 ≤ d)
-  (early : ∀ (t : Nat), t < d → v t = Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * k + 1 + t) (-1))
-  (different : v d ≠ Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * k + 1 + d) (-1))
-  (suffix : ∀ (t : Nat), t ≥ E → v t = Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * k + 1 + t) (-1)) :
-  ¬∃ X, ∀ (t : Nat), Ruliology.CellularAutomata.Rule30GE2Returns.trace X t = v t
-'Ruliology.CellularAutomata.Rule30SingletonTraceRigidity.edited_singleton_west_no_finite_seed' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30SwapCollapse.forced_of_avoid {f : Nat → Bool} {s : Nat} {x y z : Bool}
-  (na : ¬Ruliology.CellularAutomata.Rule30GateTrapWords.Reads f (s + 44) Ruliology.CellularAutomata.Rule30SwapStrip.wa)
-  (nb : ¬Ruliology.CellularAutomata.Rule30GateTrapWords.Reads f (s + 39) Ruliology.CellularAutomata.Rule30SwapStrip.wb)
-  (a : Ruliology.CellularAutomata.Rule30SwapCollapse.Block f s x)
-  (b : Ruliology.CellularAutomata.Rule30SwapCollapse.Block f (s + 49) y)
-  (c : Ruliology.CellularAutomata.Rule30SwapCollapse.Block f (s + 98) z) : z = false
-'Ruliology.CellularAutomata.Rule30SwapCollapse.forced_of_avoid' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30SwapCollapse.forced (R : Nat → Bool) {s : Nat} {x y z : Bool}
-  (a : Ruliology.CellularAutomata.Rule30SwapCollapse.Block (Ruliology.CellularAutomata.Rule30PeriodTwoSideways.u R) s x)
-  (b :
-    Ruliology.CellularAutomata.Rule30SwapCollapse.Block (Ruliology.CellularAutomata.Rule30PeriodTwoSideways.u R)
-      (s + 49) y)
-  (c :
-    Ruliology.CellularAutomata.Rule30SwapCollapse.Block (Ruliology.CellularAutomata.Rule30PeriodTwoSideways.u R)
-      (s + 98) z) :
-  z = false
-'Ruliology.CellularAutomata.Rule30SwapCollapse.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
-Ruliology.CellularAutomata.Rule30SwapCollapse.tail_A (R : Nat → Bool) {s : Nat} {c : Nat → Bool}
-  (h :
-    Ruliology.CellularAutomata.Rule30SwapCollapse.Schedule (Ruliology.CellularAutomata.Rule30PeriodTwoSideways.u R) s c)
-  (n : Nat) : c (n + 2) = false
-'Ruliology.CellularAutomata.Rule30SwapCollapse.tail_A' depends on axioms: [propext, Classical.choice, Quot.sound]
-Ruliology.CellularAutomata.Rule30SwapCollapse.locks (R : Nat → Bool) {s : Nat} {c : Nat → Bool}
-  (h :
-    Ruliology.CellularAutomata.Rule30SwapCollapse.Schedule (Ruliology.CellularAutomata.Rule30PeriodTwoSideways.u R) s c)
-  (t : Nat) (ht : s + 98 ≤ t) :
-  Ruliology.CellularAutomata.Rule30PeriodTwoSideways.u R (t + 49) =
-    Ruliology.CellularAutomata.Rule30PeriodTwoSideways.u R t
-'Ruliology.CellularAutomata.Rule30SwapCollapse.locks' depends on axioms: [propext, Classical.choice, Quot.sound]
-Ruliology.CellularAutomata.Rule30SwapCollapse.no_finite_partner (R : Nat → Bool) {s : Nat} {c : Nat → Bool}
-  (h :
-    Ruliology.CellularAutomata.Rule30SwapCollapse.Schedule (Ruliology.CellularAutomata.Rule30PeriodTwoSideways.u R) s
-      c) :
-  ¬Ruliology.CellularAutomata.Rule30ZeroBoundary.FinSupp (Ruliology.CellularAutomata.Rule30PeriodTwoSideways.Psi R)
-'Ruliology.CellularAutomata.Rule30SwapCollapse.no_finite_partner' depends on axioms: [propext,
- Classical.choice,
- Quot.sound]
-Ruliology.CellularAutomata.Rule30SwapCollapse.east_eq {T : Nat}
-  (alt : Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.AltFrom T) (i : Nat) :
-  Ruliology.CellularAutomata.Rule30SwapCollapse.east T i =
-    Ruliology.CellularAutomata.Rule30PeriodTwoSideways.u
-      (Ruliology.CellularAutomata.Rule30PeriodTwoExclusions.cellRight T) i
-'Ruliology.CellularAutomata.Rule30SwapCollapse.east_eq' depends on axioms: [propext, Quot.sound]
-Ruliology.CellularAutomata.Rule30SwapCollapse.run_bound {T s N : Nat}
-  (alt : Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.AltFrom T) (c : Nat → Bool)
-  (h :
-    ∀ (n : Nat),
-      n < N →
-        Ruliology.CellularAutomata.Rule30SwapCollapse.Block (Ruliology.CellularAutomata.Rule30SwapCollapse.east T)
-          (s + 49 * n) (c n)) :
-  98 * N < T + 2 * s + 590
-'Ruliology.CellularAutomata.Rule30SwapCollapse.run_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
-Ruliology.CellularAutomata.Rule30SwapCollapse.no_schedule {T : Nat}
-  (alt : Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.AltFrom T) (s : Nat) (c : Nat → Bool) :
-  ¬Ruliology.CellularAutomata.Rule30SwapCollapse.Schedule (Ruliology.CellularAutomata.Rule30SwapCollapse.east T) s c
-'Ruliology.CellularAutomata.Rule30SwapCollapse.no_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
 Ruliology.CellularAutomata.Rule30SwapCoverData.startCheck :
   (List.range 1024).all
       (Ruliology.CellularAutomata.Rule30SwapCover.hit Ruliology.CellularAutomata.Rule30SwapCoverData.c6 10) =
@@ -1591,6 +638,1135 @@ Ruliology.CellularAutomata.Rule30SwapCoverData.edge132 :
       Ruliology.CellularAutomata.Rule30SwapCoverData.c133 =
     true
 'Ruliology.CellularAutomata.Rule30SwapCoverData.edge132' depends on axioms: [propext]
+Ruliology.CellularAutomata.Rule30DyadicStarts.dyadic_iff :
+  (¬∃ T₀,
+        ∀ (t : Nat),
+          t ≥ T₀ →
+            Ruliology.CellularAutomata.Rule30Prize.center (t + 2) = Ruliology.CellularAutomata.Rule30Prize.center t) ↔
+    ∀ (M : Nat), ∃ k, M ≤ 2 ^ k ∧ Ruliology.CellularAutomata.Rule30DyadicStarts.Test (2 ^ k)
+'Ruliology.CellularAutomata.Rule30DyadicStarts.dyadic_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruliology.CellularAutomata.Rule30DyadicStarts.dyadic_no_collision
+  (h :
+    ∀ (M : Nat),
+      ∃ k,
+        M ≤ 2 ^ k ∧
+          ∀ (A : Nat),
+            2 ^ k ≤ A →
+              A ≤ 2 ^ k + 1 →
+                Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.Passed A →
+                  ∀ (n : Nat),
+                    2 ^ k ≤ n →
+                      n < 2 * 2 ^ k + A / 2 →
+                        Ruliology.CellularAutomata.Rule30NewtonEscape.newton
+                              (Ruliology.CellularAutomata.Rule30NewtonEscape.east A) n =
+                            true →
+                          Ruliology.CellularAutomata.Rule30NewtonEscape.evenSource
+                              (Ruliology.CellularAutomata.Rule30NewtonEscape.east A) n =
+                            false) :
+  ¬∃ T₀,
+      ∀ (t : Nat),
+        t ≥ T₀ → Ruliology.CellularAutomata.Rule30Prize.center (t + 2) = Ruliology.CellularAutomata.Rule30Prize.center t
+'Ruliology.CellularAutomata.Rule30DyadicStarts.dyadic_no_collision' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30EditedTraceResets.edited_resets {L : Nat → Bool} {W d E t : Nat}
+  (finite : ∀ (i : Nat), i > W → L i = false) (v : Nat → Bool)
+  (early : ∀ (i : Nat), i < d → v i = Ruliology.CellularAutomata.Rule30ZeroBoundary.zrow L i 1)
+  (changed : v d ≠ Ruliology.CellularAutomata.Rule30ZeroBoundary.zrow L d 1)
+  (suffix : ∀ (i : Nat), i ≥ E → v i = Ruliology.CellularAutomata.Rule30ZeroBoundary.zrow L i 1)
+  (late : W + 2 * (t + 1) ≤ d) :
+  ∃ i,
+    ¬Ruliology.CellularAutomata.Rule30ResetFreeStrip.EventuallyAvoidReset
+        (Ruliology.CellularAutomata.Rule30ZeroBoundary.zrow (Ruliology.CellularAutomata.Rule30ZeroBoundary.lam v)
+          (t + ↑i))
+'Ruliology.CellularAutomata.Rule30EditedTraceResets.edited_resets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30EditedTraceResets.singleton_edited_resets {A d E t : Nat}
+  (alt :
+    ∀ (k : Nat),
+      Ruliology.CellularAutomata.Rule30Jen.cell (A + 2 * k) 0 = true ∧
+        Ruliology.CellularAutomata.Rule30Jen.cell (A + 2 * k + 1) 0 = false)
+  (v : Nat → Bool) (early : ∀ (i : Nat), i < d → v i = Ruliology.CellularAutomata.Rule30Jen.cell (A + i) (-1))
+  (changed : v d ≠ Ruliology.CellularAutomata.Rule30Jen.cell (A + d) (-1))
+  (suffix : ∀ (i : Nat), i ≥ E → v i = Ruliology.CellularAutomata.Rule30Jen.cell (A + i) (-1))
+  (late : A + 2 * (t + 1) ≤ d) :
+  ∃ i,
+    ¬Ruliology.CellularAutomata.Rule30ResetFreeStrip.EventuallyAvoidReset
+        (Ruliology.CellularAutomata.Rule30ZeroBoundary.zrow (Ruliology.CellularAutomata.Rule30ZeroBoundary.lam v)
+          (t + ↑i))
+'Ruliology.CellularAutomata.Rule30EditedTraceResets.singleton_edited_resets' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30GE2Budget.check20 : Ruliology.CellularAutomata.Rule30GE2Budget.dead 66 1 0 10 20 = true
+'Ruliology.CellularAutomata.Rule30GE2Budget.check20' depends on axioms: [propext]
+Ruliology.CellularAutomata.Rule30GE2Budget.sound {x m : Nat}
+  (h : Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.GE2 (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.tr x) m)
+  (n t q k : Nat) (pos : 0 < t) (ht : t + n ≤ 2 * m)
+  (hq : Ruliology.CellularAutomata.Rule30GE2Budget.state x (t - 1) = some q)
+  (hk :
+    Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.wtH (t + n) x ≤
+      Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.wtH t x + k) :
+  Ruliology.CellularAutomata.Rule30GE2Budget.dead n t (x % 2 ^ t) q k = false
+'Ruliology.CellularAutomata.Rule30GE2Budget.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruliology.CellularAutomata.Rule30GE2Budget.floor_of_check {x m n k : Nat}
+  (h : Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.GE2 (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.tr x) m)
+  (ht : 1 + n ≤ 2 * m) (cert : Ruliology.CellularAutomata.Rule30GE2Budget.dead n 1 0 10 k = true) :
+  k < Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.wtH (1 + n) x
+'Ruliology.CellularAutomata.Rule30GE2Budget.floor_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruliology.CellularAutomata.Rule30GE2Budget.valid_of_bool {x m : Nat}
+  (h : Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.ge2B m x = true) :
+  Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.GE2 (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.tr x) m
+'Ruliology.CellularAutomata.Rule30GE2Budget.valid_of_bool' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30GE2Budget.sharp :
+  ∃ x,
+    x < 2 ^ 66 ∧
+      Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.wtH 66 x = 20 ∧
+        Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.GE2 (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.tr x)
+          33
+'Ruliology.CellularAutomata.Rule30GE2Budget.sharp' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30GE2Budget.floor67 {x : Nat}
+  (h :
+    Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.GE2 (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.tr x) 34) :
+  21 ≤ Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.wtH 67 x
+'Ruliology.CellularAutomata.Rule30GE2Budget.floor67' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruliology.CellularAutomata.Rule30GE2Budget.exclude20 {x : Nat}
+  (small : Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.wtH x x ≤ 20) :
+  ¬Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.GE2 (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.tr x) 34
+'Ruliology.CellularAutomata.Rule30GE2Budget.exclude20' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruliology.CellularAutomata.Rule30GE2Budget.schedule
+  (h : ∀ (k : Nat), 21 ≤ k → ∃ n, Ruliology.CellularAutomata.Rule30GE2Budget.dead n 1 0 10 k = true) :
+  Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.NoSeedGE2
+'Ruliology.CellularAutomata.Rule30GE2Budget.schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruliology.CellularAutomata.Rule30GE2Cover.length_tails (n : Nat) (p : Bool) (q : Option Nat) :
+  (Ruliology.CellularAutomata.Rule30GE2Cover.tails n p q).length = Ruliology.CellularAutomata.Rule30GE2Cover.count n p q
+'Ruliology.CellularAutomata.Rule30GE2Cover.length_tails' depends on axioms: [propext]
+Ruliology.CellularAutomata.Rule30GE2Cover.total76 : Ruliology.CellularAutomata.Rule30GE2Cover.total 76 = 158280
+'Ruliology.CellularAutomata.Rule30GE2Cover.total76' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30GE2Cover.covered_tail {y : Nat}
+  (h :
+    ∀ (m : Nat),
+      Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.GE2 (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.tr y) m)
+  (n s : Nat) :
+  ∃ f,
+    f ∈
+        Ruliology.CellularAutomata.Rule30GE2Cover.tails n ((s + 1) % 2 == 0)
+          (Ruliology.CellularAutomata.Rule30GE2Budget.state y s) ∧
+      ∀ (i : Nat), i < n → Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.tr y (s + 1 + i) = f i
+'Ruliology.CellularAutomata.Rule30GE2Cover.covered_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruliology.CellularAutomata.Rule30GE2Cover.length_cover (N : Nat) :
+  (Ruliology.CellularAutomata.Rule30GE2Cover.cover N).length = Ruliology.CellularAutomata.Rule30GE2Cover.total N
+'Ruliology.CellularAutomata.Rule30GE2Cover.length_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruliology.CellularAutomata.Rule30GE2Cover.cover_orbit {y : Nat}
+  (h :
+    ∀ (m : Nat),
+      Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.GE2 (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.tr y) m)
+  (t N : Nat) :
+  Ruliology.CellularAutomata.Rule30ZeroBoundary.IntegerForm.iter
+        Ruliology.CellularAutomata.Rule30ZeroBoundary.IntegerForm.F t y %
+      2 ^ N ∈
+    Ruliology.CellularAutomata.Rule30GE2Cover.cover N
+'Ruliology.CellularAutomata.Rule30GE2Cover.cover_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruliology.CellularAutomata.Rule30GE2Cover.late_cover
+  (per :
+    ∃ T₀,
+      ∀ (t : Nat),
+        t ≥ T₀ →
+          Ruliology.CellularAutomata.Rule30Prize.center (t + 2) = Ruliology.CellularAutomata.Rule30Prize.center t) :
+  ∃ B,
+    ∀ (t : Nat),
+      t ≥ B →
+        ∀ (N : Nat),
+          Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.rowNat t % 2 ^ N ∈
+            Ruliology.CellularAutomata.Rule30GE2Cover.cover N
+'Ruliology.CellularAutomata.Rule30GE2Cover.late_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruliology.CellularAutomata.Rule30GE2Cover.cover76 : (Ruliology.CellularAutomata.Rule30GE2Cover.cover 76).length = 158280
+'Ruliology.CellularAutomata.Rule30GE2Cover.cover76' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruliology.CellularAutomata.Rule30GE2Cover.exclude_of_escape
+  (esc :
+    ∀ (B : Nat),
+      ∃ t,
+        t ≥ B ∧
+          ∃ N,
+            ¬Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.rowNat t % 2 ^ N ∈
+                Ruliology.CellularAutomata.Rule30GE2Cover.cover N) :
+  ¬∃ T₀,
+      ∀ (t : Nat),
+        t ≥ T₀ → Ruliology.CellularAutomata.Rule30Prize.center (t + 2) = Ruliology.CellularAutomata.Rule30Prize.center t
+'Ruliology.CellularAutomata.Rule30GE2Cover.exclude_of_escape' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruliology.CellularAutomata.Rule30GE2Growth.all_widths (N : Nat) :
+  7 ^ N * Ruliology.CellularAutomata.Rule30GE2Cover.total N ≤ 8 ^ N * 2890
+'Ruliology.CellularAutomata.Rule30GE2Growth.all_widths' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30GE2Growth.west_growth_limit
+  (per :
+    ∃ T₀,
+      ∀ (t : Nat),
+        t ≥ T₀ →
+          Ruliology.CellularAutomata.Rule30Prize.center (t + 2) = Ruliology.CellularAutomata.Rule30Prize.center t) :
+  ∃ B,
+    ∀ (N : Nat) (words : List Nat),
+      words.Nodup →
+        (∀ (w : Nat), w ∈ words → ∃ t, t ≥ B ∧ Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.rowNat t % 2 ^ N = w) →
+          7 ^ N * words.length ≤ 8 ^ N * 2890
+'Ruliology.CellularAutomata.Rule30GE2Growth.west_growth_limit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30GE2TraceInverse.topStep {X w : Nat}
+  (h : Ruliology.CellularAutomata.Rule30GE2TraceInverse.Top X w) :
+  Ruliology.CellularAutomata.Rule30GE2TraceInverse.Top (Ruliology.CellularAutomata.Rule30ZeroBoundary.IntegerForm.F X)
+    (w + 1)
+'Ruliology.CellularAutomata.Rule30GE2TraceInverse.topStep' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30GE2TraceInverse.topIter {X w : Nat}
+  (h : Ruliology.CellularAutomata.Rule30GE2TraceInverse.Top X w) (t : Nat) :
+  Ruliology.CellularAutomata.Rule30GE2TraceInverse.Top
+    (Ruliology.CellularAutomata.Rule30ZeroBoundary.IntegerForm.iter
+      Ruliology.CellularAutomata.Rule30ZeroBoundary.IntegerForm.F t X)
+    (w + t)
+'Ruliology.CellularAutomata.Rule30GE2TraceInverse.topIter' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30GE2TraceInverse.lagWitness {X w : Nat}
+  (h : Ruliology.CellularAutomata.Rule30GE2TraceInverse.Top X w) (T p : Nat) (hp : 0 < p) :
+  ∃ j,
+    j < w + T + p + 1 ∧
+      Ruliology.CellularAutomata.Rule30GE2Returns.trace X (T + j + p) ≠
+        Ruliology.CellularAutomata.Rule30GE2Returns.trace X (T + j)
+'Ruliology.CellularAutomata.Rule30GE2TraceInverse.lagWitness' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruliology.CellularAutomata.Rule30GE2TraceInverse.homogeneousRunBound {X w : Nat}
+  (h : Ruliology.CellularAutomata.Rule30GE2TraceInverse.Top X w) (T p n : Nat) (hp : 0 < p)
+  (periodicBlock :
+    ∀ (j : Nat),
+      j + p ≤ p * n →
+        Ruliology.CellularAutomata.Rule30GE2Returns.trace X (T + j + p) =
+          Ruliology.CellularAutomata.Rule30GE2Returns.trace X (T + j)) :
+  p * n < w + T + 2 * p
+'Ruliology.CellularAutomata.Rule30GE2TraceInverse.homogeneousRunBound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30GE2TraceInverse.existsWord (w : Nat → Bool) (N : Nat) :
+  ∃ X, X < 2 ^ N ∧ Ruliology.CellularAutomata.Rule30GE2Returns.Word N X w
+'Ruliology.CellularAutomata.Rule30GE2TraceInverse.existsWord' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30GE2TraceInverse.uniqueWord {N X Y : Nat} {w : Nat → Bool} (hx : X < 2 ^ N)
+  (hy : Y < 2 ^ N) (wx : Ruliology.CellularAutomata.Rule30GE2Returns.Word N X w)
+  (wy : Ruliology.CellularAutomata.Rule30GE2Returns.Word N Y w) : X = Y
+'Ruliology.CellularAutomata.Rule30GE2TraceInverse.uniqueWord' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30GE2TraceInverse.canonical_spec (w : Nat → Bool) (N : Nat) :
+  Ruliology.CellularAutomata.Rule30GE2TraceInverse.canonical w N < 2 ^ N ∧
+    Ruliology.CellularAutomata.Rule30GE2Returns.Word N (Ruliology.CellularAutomata.Rule30GE2TraceInverse.canonical w N)
+      w
+'Ruliology.CellularAutomata.Rule30GE2TraceInverse.canonical_spec' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30GE2TraceInverse.canonical_compatible (w : Nat → Bool) {M N : Nat} (h : M ≤ N) :
+  Ruliology.CellularAutomata.Rule30GE2TraceInverse.canonical w N % 2 ^ M =
+    Ruliology.CellularAutomata.Rule30GE2TraceInverse.canonical w M
+'Ruliology.CellularAutomata.Rule30GE2TraceInverse.canonical_compatible' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30GE2TraceInverse.finiteSeed_iff_stabilizes (w : Nat → Bool) :
+  (∃ X, ∀ (t : Nat), Ruliology.CellularAutomata.Rule30GE2Returns.trace X t = w t) ↔
+    ∃ N,
+      ∀ (n : Nat),
+        n ≥ N →
+          Ruliology.CellularAutomata.Rule30GE2TraceInverse.canonical w n =
+            Ruliology.CellularAutomata.Rule30GE2TraceInverse.canonical w N
+'Ruliology.CellularAutomata.Rule30GE2TraceInverse.finiteSeed_iff_stabilizes' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30GE2Variety.bound {f : Nat → Nat} {B N : Nat}
+  (h : ∀ (t : Nat), t ≥ B → f t % 2 ^ N ∈ Ruliology.CellularAutomata.Rule30GE2Cover.cover N) :
+  ¬Ruliology.CellularAutomata.Rule30GE2Variety.Many f B N (Ruliology.CellularAutomata.Rule30GE2Cover.total N)
+'Ruliology.CellularAutomata.Rule30GE2Variety.bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruliology.CellularAutomata.Rule30GE2Variety.exclude_by_variety
+  (h :
+    ∀ (B : Nat),
+      ∃ N,
+        Ruliology.CellularAutomata.Rule30GE2Variety.Many Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.rowNat B N
+          (Ruliology.CellularAutomata.Rule30GE2Cover.total N)) :
+  ¬∃ T₀,
+      ∀ (t : Nat),
+        t ≥ T₀ → Ruliology.CellularAutomata.Rule30Prize.center (t + 2) = Ruliology.CellularAutomata.Rule30Prize.center t
+'Ruliology.CellularAutomata.Rule30GE2Variety.exclude_by_variety' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30GE2Variety.exclude_by_76
+  (h :
+    ∀ (B : Nat),
+      Ruliology.CellularAutomata.Rule30GE2Variety.Many Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.rowNat B 76
+        158280) :
+  ¬∃ T₀,
+      ∀ (t : Nat),
+        t ≥ T₀ → Ruliology.CellularAutomata.Rule30Prize.center (t + 2) = Ruliology.CellularAutomata.Rule30Prize.center t
+'Ruliology.CellularAutomata.Rule30GE2Variety.exclude_by_76' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruliology.CellularAutomata.Rule30GE2Variety.ge2_of_variety
+  (h :
+    ∀ (y : Nat),
+      21 ≤ Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.wtH 67 y →
+        Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.GE2 (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.tr y)
+            34 →
+          ∃ N,
+            Ruliology.CellularAutomata.Rule30GE2Variety.Many
+              (fun t =>
+                Ruliology.CellularAutomata.Rule30ZeroBoundary.IntegerForm.iter
+                  Ruliology.CellularAutomata.Rule30ZeroBoundary.IntegerForm.F t y)
+              0 N (Ruliology.CellularAutomata.Rule30GE2Cover.total N)) :
+  Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.NoSeedGE2
+'Ruliology.CellularAutomata.Rule30GE2Variety.ge2_of_variety' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruliology.CellularAutomata.Rule30GE2Window.nearby {y : Nat}
+  (h :
+    ∀ (m : Nat),
+      Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.GE2 (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.tr y) m)
+  (t : Nat) : ∃ j, t ≤ 2 * j ∧ 2 * j < t + 10 ∧ Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.tr y (2 * j) = false
+'Ruliology.CellularAutomata.Rule30GE2Window.nearby' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruliology.CellularAutomata.Rule30GE2Window.window_of_survival {y : Nat}
+  (h :
+    ∀ (m : Nat),
+      Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.GE2 (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.tr y) m)
+  (t : Nat) :
+  Ruliology.CellularAutomata.Rule30GE2Window.Window
+    (Ruliology.CellularAutomata.Rule30ZeroBoundary.IntegerForm.iter
+      Ruliology.CellularAutomata.Rule30ZeroBoundary.IntegerForm.F t y)
+'Ruliology.CellularAutomata.Rule30GE2Window.window_of_survival' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30GE2Window.late_orbit
+  (per :
+    ∃ T₀,
+      ∀ (t : Nat),
+        t ≥ T₀ →
+          Ruliology.CellularAutomata.Rule30Prize.center (t + 2) = Ruliology.CellularAutomata.Rule30Prize.center t) :
+  ∃ B,
+    (∀ (m : Nat),
+        Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.GE2
+          (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.tr
+            (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.rowNat B))
+          m) ∧
+      ∀ (t : Nat),
+        Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.rowNat (B + t) =
+          Ruliology.CellularAutomata.Rule30ZeroBoundary.IntegerForm.iter
+            Ruliology.CellularAutomata.Rule30ZeroBoundary.IntegerForm.F t
+            (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.rowNat B)
+'Ruliology.CellularAutomata.Rule30GE2Window.late_orbit' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruliology.CellularAutomata.Rule30GE2Window.late_windows
+  (per :
+    ∃ T₀,
+      ∀ (t : Nat),
+        t ≥ T₀ →
+          Ruliology.CellularAutomata.Rule30Prize.center (t + 2) = Ruliology.CellularAutomata.Rule30Prize.center t) :
+  ∃ B,
+    ∀ (t : Nat),
+      t ≥ B →
+        Ruliology.CellularAutomata.Rule30GE2Window.Window (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.rowNat t)
+'Ruliology.CellularAutomata.Rule30GE2Window.late_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruliology.CellularAutomata.Rule30GE2Window.exclude_of_misses
+  (miss :
+    ∀ (B : Nat),
+      ∃ t,
+        t ≥ B ∧
+          ¬Ruliology.CellularAutomata.Rule30GE2Window.Window
+              (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.rowNat t)) :
+  ¬∃ T₀,
+      ∀ (t : Nat),
+        t ≥ T₀ → Ruliology.CellularAutomata.Rule30Prize.center (t + 2) = Ruliology.CellularAutomata.Rule30Prize.center t
+'Ruliology.CellularAutomata.Rule30GE2Window.exclude_of_misses' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30NeighbourAges.altCol_add_even (j i : Nat) :
+  Ruliology.CellularAutomata.Rule30PeriodTwoCoupled.altCol (2 * j + i) =
+    Ruliology.CellularAutomata.Rule30PeriodTwoCoupled.altCol i
+'Ruliology.CellularAutomata.Rule30NeighbourAges.altCol_add_even' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30NeighbourAges.drv_upto {A n : Nat}
+  (alt :
+    ∀ (j : Nat),
+      j ≤ n →
+        Ruliology.CellularAutomata.Rule30Jen.cell (A + j) 0 =
+          Ruliology.CellularAutomata.Rule30PeriodTwoCoupled.altCol j)
+  (j : Nat) (hj : j ≤ n) (q : Nat) :
+  Ruliology.CellularAutomata.Rule30Jen.cell (A + j) ↑q =
+    Ruliology.CellularAutomata.Rule30Ether.drv Ruliology.CellularAutomata.Rule30PeriodTwoCoupled.altCol
+      (fun p => Ruliology.CellularAutomata.Rule30Jen.cell A ↑p) j q
+'Ruliology.CellularAutomata.Rule30NeighbourAges.drv_upto' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30NeighbourAges.alternates_of_agree {A D : Nat}
+  (black : Ruliology.CellularAutomata.Rule30Jen.cell A 0 = true)
+  (agree :
+    ∀ (i : Nat),
+      1 ≤ i →
+        i ≤ D →
+          Ruliology.CellularAutomata.Rule30ZeroBoundary.leftRow A i =
+            Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.candidate A i)
+  (j : Nat) :
+  j ≤ D →
+    Ruliology.CellularAutomata.Rule30Jen.cell (A + j) 0 = Ruliology.CellularAutomata.Rule30PeriodTwoCoupled.altCol j
+'Ruliology.CellularAutomata.Rule30NeighbourAges.alternates_of_agree' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30NeighbourAges.agree_of_alternates {B D : Nat}
+  (alt :
+    ∀ (j : Nat),
+      j ≤ D →
+        Ruliology.CellularAutomata.Rule30Jen.cell (B + j) 0 =
+          Ruliology.CellularAutomata.Rule30PeriodTwoCoupled.altCol j)
+  (i : Nat) :
+  1 ≤ i →
+    i ≤ D →
+      Ruliology.CellularAutomata.Rule30ZeroBoundary.leftRow B i =
+        Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.candidate B i
+'Ruliology.CellularAutomata.Rule30NeighbourAges.agree_of_alternates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30NeighbourAges.passed_of_alternates {B : Nat}
+  (alt :
+    ∀ (j : Nat),
+      j ≤ B →
+        Ruliology.CellularAutomata.Rule30Jen.cell (B + j) 0 =
+          Ruliology.CellularAutomata.Rule30PeriodTwoCoupled.altCol j) :
+  Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.Passed B
+'Ruliology.CellularAutomata.Rule30NeighbourAges.passed_of_alternates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30NeighbourAges.alternates_of_white {A M : Nat}
+  (pass : Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.Passed A)
+  (white :
+    ∀ (d : Nat), A < d → d ≤ A + M → Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.candidate A d = false)
+  (j : Nat) :
+  j ≤ A + M →
+    Ruliology.CellularAutomata.Rule30Jen.cell (A + j) 0 = Ruliology.CellularAutomata.Rule30PeriodTwoCoupled.altCol j
+'Ruliology.CellularAutomata.Rule30NeighbourAges.alternates_of_white' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30NeighbourAges.east_step {A : Nat}
+  (alt :
+    ∀ (j : Nat),
+      j ≤ 2 →
+        Ruliology.CellularAutomata.Rule30Jen.cell (A + j) 0 =
+          Ruliology.CellularAutomata.Rule30PeriodTwoCoupled.altCol j)
+  (s : Nat) :
+  Ruliology.CellularAutomata.Rule30NewtonEscape.east (A + 2) s =
+    Ruliology.CellularAutomata.Rule30NewtonEscape.east A (s + 1)
+'Ruliology.CellularAutomata.Rule30NeighbourAges.east_step' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30NeighbourAges.east_shift {A n : Nat}
+  (alt :
+    ∀ (j : Nat),
+      j ≤ n →
+        Ruliology.CellularAutomata.Rule30Jen.cell (A + j) 0 =
+          Ruliology.CellularAutomata.Rule30PeriodTwoCoupled.altCol j)
+  (j : Nat) :
+  2 * j ≤ n →
+    ∀ (s : Nat),
+      Ruliology.CellularAutomata.Rule30NewtonEscape.east (A + 2 * j) s =
+        Ruliology.CellularAutomata.Rule30NewtonEscape.east A (s + j)
+'Ruliology.CellularAutomata.Rule30NeighbourAges.east_shift' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30NeighbourAges.newton_shift (f : Nat → Bool) (j n : Nat) :
+  Ruliology.CellularAutomata.Rule30NewtonEscape.newton (fun s => f (s + j)) n =
+    Ruliology.CellularAutomata.Rule30NewtonEscape.D f n j
+'Ruliology.CellularAutomata.Rule30NeighbourAges.newton_shift' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30NeighbourAges.failed_test_propagates {A H : Nat}
+  (pass : Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.Passed A)
+  (white :
+    ∀ (d : Nat),
+      A < d → d ≤ A + 4 * H → Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.candidate A d = false)
+  (j : Nat) :
+  j ≤ H →
+    Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.Passed (A + 2 * j) ∧
+      ∀ (s : Nat),
+        Ruliology.CellularAutomata.Rule30NewtonEscape.east (A + 2 * j) s =
+          Ruliology.CellularAutomata.Rule30NewtonEscape.east A (s + j)
+'Ruliology.CellularAutomata.Rule30NeighbourAges.failed_test_propagates' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30NeighbourAges.failed_test_equations {A H : Nat}
+  (pass : Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.Passed A)
+  (white :
+    ∀ (d : Nat),
+      A < d → d ≤ A + 4 * H → Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.candidate A d = false)
+  (j : Nat) (hj : j ≤ H) :
+  (∀ (n : Nat),
+      A + 2 * j < 2 * n + 2 →
+        2 * n + 2 + 2 * j ≤ A + 4 * H →
+          Ruliology.CellularAutomata.Rule30NewtonEscape.D (Ruliology.CellularAutomata.Rule30NewtonEscape.east A) n j =
+            Ruliology.CellularAutomata.Rule30NewtonEscape.evenSource
+              (fun s => Ruliology.CellularAutomata.Rule30NewtonEscape.east A (s + j)) n) ∧
+    ∀ (n : Nat),
+      A + 2 * j < 2 * n + 3 →
+        2 * n + 3 + 2 * j ≤ A + 4 * H →
+          Ruliology.CellularAutomata.Rule30NewtonEscape.oddSource
+              (fun s => Ruliology.CellularAutomata.Rule30NewtonEscape.east A (s + j)) n =
+            false
+'Ruliology.CellularAutomata.Rule30NeighbourAges.failed_test_equations' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30NewtonEscape.decompose (v : Nat → Bool) (k t : Nat) :
+  Ruliology.CellularAutomata.Rule30NewtonEscape.X v (k + 1) t =
+    (Ruliology.CellularAutomata.Rule30NewtonEscape.D (Ruliology.CellularAutomata.Rule30NewtonEscape.wall v) k t ^^
+      Ruliology.CellularAutomata.Rule30NewtonEscape.correction v k t)
+'Ruliology.CellularAutomata.Rule30NewtonEscape.decompose' depends on axioms: [propext]
+Ruliology.CellularAutomata.Rule30NewtonEscape.twice (f : Nat → Bool) (n t : Nat) :
+  Ruliology.CellularAutomata.Rule30NewtonEscape.D f (n + 2) t =
+    (Ruliology.CellularAutomata.Rule30NewtonEscape.D f n t ^^
+      Ruliology.CellularAutomata.Rule30NewtonEscape.D f n (t + 2))
+'Ruliology.CellularAutomata.Rule30NewtonEscape.twice' does not depend on any axioms
+Ruliology.CellularAutomata.Rule30NewtonEscape.decimate (v : Nat → Bool) (n t : Nat) :
+  Ruliology.CellularAutomata.Rule30NewtonEscape.D (Ruliology.CellularAutomata.Rule30NewtonEscape.wall v) (2 * n + 1)
+      (2 * t) =
+    Ruliology.CellularAutomata.Rule30NewtonEscape.D v n t
+'Ruliology.CellularAutomata.Rule30NewtonEscape.decimate' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30NewtonEscape.constant_phase (v : Nat → Bool) (n t : Nat) :
+  Ruliology.CellularAutomata.Rule30NewtonEscape.D (Ruliology.CellularAutomata.Rule30NewtonEscape.wall v) (2 * n + 2)
+      (2 * t) =
+    false
+'Ruliology.CellularAutomata.Rule30NewtonEscape.constant_phase' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30NewtonEscape.even_depth (v : Nat → Bool) (n : Nat) :
+  Ruliology.CellularAutomata.Rule30NewtonEscape.X v (2 * n + 2) 0 =
+    (Ruliology.CellularAutomata.Rule30NewtonEscape.newton v n ^^
+      Ruliology.CellularAutomata.Rule30NewtonEscape.evenSource v n)
+'Ruliology.CellularAutomata.Rule30NewtonEscape.even_depth' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30NewtonEscape.odd_depth (v : Nat → Bool) (n : Nat) :
+  Ruliology.CellularAutomata.Rule30NewtonEscape.X v (2 * n + 3) 0 =
+    Ruliology.CellularAutomata.Rule30NewtonEscape.oddSource v n
+'Ruliology.CellularAutomata.Rule30NewtonEscape.odd_depth' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30NewtonEscape.causal (v w : Nat → Bool) (n : Nat) (h : ∀ (i : Nat), i < n → v i = w i) :
+  Ruliology.CellularAutomata.Rule30NewtonEscape.evenSource v n =
+    Ruliology.CellularAutomata.Rule30NewtonEscape.evenSource w n
+'Ruliology.CellularAutomata.Rule30NewtonEscape.causal' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30NewtonEscape.even_candidate (T n : Nat) :
+  Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.candidate T (2 * n + 2) =
+    (Ruliology.CellularAutomata.Rule30NewtonEscape.newton (Ruliology.CellularAutomata.Rule30NewtonEscape.east T) n ^^
+      Ruliology.CellularAutomata.Rule30NewtonEscape.evenSource (Ruliology.CellularAutomata.Rule30NewtonEscape.east T) n)
+'Ruliology.CellularAutomata.Rule30NewtonEscape.even_candidate' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30NewtonEscape.odd_candidate (T n : Nat) :
+  Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.candidate T (2 * n + 3) =
+    Ruliology.CellularAutomata.Rule30NewtonEscape.oddSource (Ruliology.CellularAutomata.Rule30NewtonEscape.east T) n
+'Ruliology.CellularAutomata.Rule30NewtonEscape.odd_candidate' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30NewtonEscape.prediction (T n : Nat) :
+  Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.candidate T (2 * n + 2) =
+    (Ruliology.CellularAutomata.Rule30NewtonEscape.east T n ^^
+      Ruliology.CellularAutomata.Rule30NewtonEscape.predict (Ruliology.CellularAutomata.Rule30NewtonEscape.east T) n)
+'Ruliology.CellularAutomata.Rule30NewtonEscape.prediction' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30NewtonEscape.predictor_iff :
+  Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.Escape ↔
+    ∀ (T : Nat),
+      0 < T →
+        Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.Passed T →
+          (∃ n,
+              T < 2 * n + 2 ∧
+                Ruliology.CellularAutomata.Rule30NewtonEscape.east T n ≠
+                  Ruliology.CellularAutomata.Rule30NewtonEscape.predict
+                    (Ruliology.CellularAutomata.Rule30NewtonEscape.east T) n) ∨
+            ∃ n,
+              T < 2 * n + 3 ∧
+                Ruliology.CellularAutomata.Rule30NewtonEscape.oddSource
+                    (Ruliology.CellularAutomata.Rule30NewtonEscape.east T) n =
+                  true
+'Ruliology.CellularAutomata.Rule30NewtonEscape.predictor_iff' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30NewtonEscape.add_order (f : Nat → Bool) (a b t : Nat) :
+  Ruliology.CellularAutomata.Rule30NewtonEscape.D f (a + b) t =
+    Ruliology.CellularAutomata.Rule30NewtonEscape.D (Ruliology.CellularAutomata.Rule30NewtonEscape.D f a) b t
+'Ruliology.CellularAutomata.Rule30NewtonEscape.add_order' does not depend on any axioms
+Ruliology.CellularAutomata.Rule30NewtonEscape.dyadic (f : Nat → Bool) (k t : Nat) :
+  Ruliology.CellularAutomata.Rule30NewtonEscape.D f (2 ^ k) t = (f t ^^ f (t + 2 ^ k))
+'Ruliology.CellularAutomata.Rule30NewtonEscape.dyadic' does not depend on any axioms
+Ruliology.CellularAutomata.Rule30NewtonEscape.transpose (f : Nat → Bool) (t n : Nat) :
+  Ruliology.CellularAutomata.Rule30NewtonEscape.D (Ruliology.CellularAutomata.Rule30NewtonEscape.newton f) t n =
+    Ruliology.CellularAutomata.Rule30NewtonEscape.D f n t
+'Ruliology.CellularAutomata.Rule30NewtonEscape.transpose' depends on axioms: [propext]
+Ruliology.CellularAutomata.Rule30NewtonEscape.gap (v : Nat → Bool) (k t : Nat)
+  (h : ∀ (i : Nat), i ≤ t → Ruliology.CellularAutomata.Rule30NewtonEscape.newton v (2 ^ k + i) = false) :
+  v (t + 2 ^ k) = v t
+'Ruliology.CellularAutomata.Rule30NewtonEscape.gap' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30NewtonEscape.band {T : Nat} (pos : 0 < T)
+  (pass : Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.Passed T) (k : Nat)
+  (white :
+    ∀ (d : Nat),
+      T < d → d ≤ T + 4 * 2 ^ k → Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.candidate T d = false) :
+  ∃ n,
+    2 ^ k ≤ n ∧
+      n < 2 * 2 ^ k + T / 2 ∧
+        Ruliology.CellularAutomata.Rule30NewtonEscape.newton (Ruliology.CellularAutomata.Rule30NewtonEscape.east T) n =
+          true
+'Ruliology.CellularAutomata.Rule30NewtonEscape.band' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruliology.CellularAutomata.Rule30NewtonEscape.collision {T : Nat} (pos : 0 < T)
+  (pass : Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.Passed T) (k : Nat) (large : T < 2 * 2 ^ k + 2) :
+  (∃ d, T < d ∧ d ≤ T + 4 * 2 ^ k ∧ Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.candidate T d = true) ∨
+    ∃ n,
+      2 ^ k ≤ n ∧
+        n < 2 * 2 ^ k + T / 2 ∧
+          Ruliology.CellularAutomata.Rule30NewtonEscape.newton (Ruliology.CellularAutomata.Rule30NewtonEscape.east T)
+                n =
+              true ∧
+            Ruliology.CellularAutomata.Rule30NewtonEscape.evenSource
+                (Ruliology.CellularAutomata.Rule30NewtonEscape.east T) n =
+              true
+'Ruliology.CellularAutomata.Rule30NewtonEscape.collision' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruliology.CellularAutomata.Rule30NewtonObstruction.involution (f : Nat → Bool) :
+  Ruliology.CellularAutomata.Rule30NewtonEscape.newton (Ruliology.CellularAutomata.Rule30NewtonEscape.newton f) = f
+'Ruliology.CellularAutomata.Rule30NewtonObstruction.involution' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30NewtonObstruction.periodic_newton {f : Nat → Bool}
+  (h : Ruliology.CellularAutomata.Rule30Jen.EventuallyPeriodic f) :
+  Ruliology.CellularAutomata.Rule30Jen.EventuallyPeriodic (Ruliology.CellularAutomata.Rule30NewtonEscape.newton f)
+'Ruliology.CellularAutomata.Rule30NewtonObstruction.periodic_newton' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30NewtonObstruction.periodic_iff (f : Nat → Bool) :
+  Ruliology.CellularAutomata.Rule30Jen.EventuallyPeriodic (Ruliology.CellularAutomata.Rule30NewtonEscape.newton f) ↔
+    Ruliology.CellularAutomata.Rule30Jen.EventuallyPeriodic f
+'Ruliology.CellularAutomata.Rule30NewtonObstruction.periodic_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30NewtonObstruction.obstruction (R : Nat → Bool)
+  (fin :
+    Ruliology.CellularAutomata.Rule30ZeroBoundary.FinSupp (Ruliology.CellularAutomata.Rule30PeriodTwoSideways.Psi R)) :
+  ¬Ruliology.CellularAutomata.Rule30WhitePhaseComplexity.Low
+      (Ruliology.CellularAutomata.Rule30NewtonEscape.evenSource
+        (Ruliology.CellularAutomata.Rule30PeriodTwoSideways.u R))
+'Ruliology.CellularAutomata.Rule30NewtonObstruction.obstruction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30NewtonObstruction.cost (R : Nat → Bool)
+  (fin :
+    Ruliology.CellularAutomata.Rule30ZeroBoundary.FinSupp (Ruliology.CellularAutomata.Rule30PeriodTwoSideways.Psi R))
+  (s d : Nat) (ds : List Nat) (M : Nat) :
+  ∃ n,
+    n ≥ M ∧
+      n <
+        2 *
+          Ruliology.CellularAutomata.Rule30BerlekampMassey.linComp
+            (Ruliology.CellularAutomata.Rule30WhitePhaseComplexity.differences (d :: ds)
+              (Ruliology.CellularAutomata.Rule30WhitePhaseComplexity.dropSamples s
+                (Ruliology.CellularAutomata.Rule30NewtonEscape.evenSource
+                  (Ruliology.CellularAutomata.Rule30PeriodTwoSideways.u R))))
+            n
+'Ruliology.CellularAutomata.Rule30NewtonObstruction.cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruliology.CellularAutomata.Rule30NewtonObstruction.escape_of_low
+  (h :
+    ∀ (T : Nat),
+      0 < T →
+        Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.Passed T →
+          Ruliology.CellularAutomata.Rule30WhitePhaseComplexity.Low
+            (Ruliology.CellularAutomata.Rule30NewtonEscape.evenSource
+              (Ruliology.CellularAutomata.Rule30NewtonEscape.east T))) :
+  ¬∃ T₀,
+      ∀ (t : Nat),
+        t ≥ T₀ → Ruliology.CellularAutomata.Rule30Prize.center (t + 2) = Ruliology.CellularAutomata.Rule30Prize.center t
+'Ruliology.CellularAutomata.Rule30NewtonObstruction.escape_of_low' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30PeriodTwoSynthesis.equivalent_forms :
+  (¬Ruliology.CellularAutomata.Rule30PeriodTwoSynthesis.PeriodTwo ↔
+      Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.Escape) ∧
+    (¬Ruliology.CellularAutomata.Rule30PeriodTwoSynthesis.PeriodTwo ↔
+        ∀ (M : Nat), ∃ k, M ≤ 2 ^ k ∧ Ruliology.CellularAutomata.Rule30DyadicStarts.Test (2 ^ k)) ∧
+      (¬Ruliology.CellularAutomata.Rule30PeriodTwoSynthesis.PeriodTwo ↔
+        ∀ (T : Nat),
+          0 < T →
+            Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.Passed T →
+              (∃ n,
+                  T < 2 * n + 2 ∧
+                    Ruliology.CellularAutomata.Rule30NewtonEscape.east T n ≠
+                      Ruliology.CellularAutomata.Rule30NewtonEscape.predict
+                        (Ruliology.CellularAutomata.Rule30NewtonEscape.east T) n) ∨
+                ∃ n,
+                  T < 2 * n + 3 ∧
+                    Ruliology.CellularAutomata.Rule30NewtonEscape.oddSource
+                        (Ruliology.CellularAutomata.Rule30NewtonEscape.east T) n =
+                      true)
+'Ruliology.CellularAutomata.Rule30PeriodTwoSynthesis.equivalent_forms' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30PeriodTwoSynthesis.language_chain :
+  (∀ (b : Nat → Bool) (m : Nat),
+      Ruliology.CellularAutomata.Rule30ThreeBlockLanguage.Strong b m →
+        Ruliology.CellularAutomata.Rule30SwapLanguage.Refined b m) ∧
+    (∀ (b : Nat → Bool) (m : Nat),
+        Ruliology.CellularAutomata.Rule30SwapLanguage.Refined b m →
+          Ruliology.CellularAutomata.Rule30PeriodTwoGapFamilies.GE2FamilyWords b m) ∧
+      (∀ (b : Nat → Bool) (m : Nat),
+          Ruliology.CellularAutomata.Rule30PeriodTwoGapFamilies.GE2FamilyWords b m →
+            Ruliology.CellularAutomata.Rule30PeriodTwoGE6Exclusions.GE2ThirtyWords b m) ∧
+        (∃ b,
+            (∀ (m : Nat), Ruliology.CellularAutomata.Rule30SwapLanguage.Refined b m) ∧
+              ¬Ruliology.CellularAutomata.Rule30ThreeBlockLanguage.Strong b 133) ∧
+          (∃ b,
+              (∀ (m : Nat), Ruliology.CellularAutomata.Rule30PeriodTwoGapFamilies.GE2FamilyWords b m) ∧
+                ¬∀ (m : Nat), Ruliology.CellularAutomata.Rule30SwapLanguage.Refined b m) ∧
+            ∃ b,
+              (∀ (m : Nat), Ruliology.CellularAutomata.Rule30PeriodTwoGE6Exclusions.GE2ThirtyWords b m) ∧
+                ¬∀ (m : Nat), Ruliology.CellularAutomata.Rule30PeriodTwoGapFamilies.GE2FamilyWords b m
+'Ruliology.CellularAutomata.Rule30PeriodTwoSynthesis.language_chain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30PeriodTwoSynthesis.noSeed_chain :
+  (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.NoSeedGE2 →
+      Ruliology.CellularAutomata.Rule30PeriodTwoGE6Exclusions.NoSeedGE2ThirtyWords) ∧
+    (Ruliology.CellularAutomata.Rule30PeriodTwoGE6Exclusions.NoSeedGE2ThirtyWords →
+        Ruliology.CellularAutomata.Rule30PeriodTwoGapFamilies.NoSeedGE2FamilyWords) ∧
+      (Ruliology.CellularAutomata.Rule30PeriodTwoGapFamilies.NoSeedGE2FamilyWords →
+          Ruliology.CellularAutomata.Rule30SwapLanguage.NoSeed) ∧
+        (Ruliology.CellularAutomata.Rule30SwapLanguage.NoSeed →
+            Ruliology.CellularAutomata.Rule30ThreeBlockLanguage.NoSeed) ∧
+          (Ruliology.CellularAutomata.Rule30ThreeBlockLanguage.NoSeed →
+            ¬Ruliology.CellularAutomata.Rule30PeriodTwoSynthesis.PeriodTwo)
+'Ruliology.CellularAutomata.Rule30PeriodTwoSynthesis.noSeed_chain' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30PeriodTwoSynthesis.sufficient :
+  (Ruliology.CellularAutomata.Rule30ThreeBlockLanguage.NoSeed →
+      ¬Ruliology.CellularAutomata.Rule30PeriodTwoSynthesis.PeriodTwo) ∧
+    ((∀ (k : Nat), 21 ≤ k → ∃ n, Ruliology.CellularAutomata.Rule30GE2Budget.dead n 1 0 10 k = true) →
+        ¬Ruliology.CellularAutomata.Rule30PeriodTwoSynthesis.PeriodTwo) ∧
+      ((∀ (B : Nat),
+            ∃ t,
+              t ≥ B ∧
+                ∃ N,
+                  ¬Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.rowNat t % 2 ^ N ∈
+                      Ruliology.CellularAutomata.Rule30GE2Cover.cover N) →
+          ¬Ruliology.CellularAutomata.Rule30PeriodTwoSynthesis.PeriodTwo) ∧
+        ((∀ (B : Nat),
+              ∃ t,
+                t ≥ B ∧
+                  ¬Ruliology.CellularAutomata.Rule30GE2Window.Window
+                      (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.rowNat t)) →
+            ¬Ruliology.CellularAutomata.Rule30PeriodTwoSynthesis.PeriodTwo) ∧
+          ((∀ (B : Nat),
+                Ruliology.CellularAutomata.Rule30GE2Variety.Many
+                  Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.rowNat B 76 158280) →
+              ¬Ruliology.CellularAutomata.Rule30PeriodTwoSynthesis.PeriodTwo) ∧
+            ((∀ (T : Nat),
+                  0 < T →
+                    Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.Passed T →
+                      Ruliology.CellularAutomata.Rule30WhitePhaseComplexity.Low
+                        (Ruliology.CellularAutomata.Rule30NewtonEscape.evenSource
+                          (Ruliology.CellularAutomata.Rule30NewtonEscape.east T))) →
+                ¬Ruliology.CellularAutomata.Rule30PeriodTwoSynthesis.PeriodTwo) ∧
+              ((∀ (M : Nat),
+                  ∃ k,
+                    M ≤ 2 ^ k ∧
+                      ∀ (A : Nat),
+                        2 ^ k ≤ A →
+                          A ≤ 2 ^ k + 1 →
+                            Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.Passed A →
+                              ∀ (n : Nat),
+                                2 ^ k ≤ n →
+                                  n < 2 * 2 ^ k + A / 2 →
+                                    Ruliology.CellularAutomata.Rule30NewtonEscape.newton
+                                          (Ruliology.CellularAutomata.Rule30NewtonEscape.east A) n =
+                                        true →
+                                      Ruliology.CellularAutomata.Rule30NewtonEscape.evenSource
+                                          (Ruliology.CellularAutomata.Rule30NewtonEscape.east A) n =
+                                        false) →
+                ¬Ruliology.CellularAutomata.Rule30PeriodTwoSynthesis.PeriodTwo)
+'Ruliology.CellularAutomata.Rule30PeriodTwoSynthesis.sufficient' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30PeriodTwoSynthesis.consequences
+  (per : Ruliology.CellularAutomata.Rule30PeriodTwoSynthesis.PeriodTwo) :
+  (∃ B,
+      ∀ (t : Nat),
+        t ≥ B →
+          ∀ (N : Nat),
+            Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.rowNat t % 2 ^ N ∈
+              Ruliology.CellularAutomata.Rule30GE2Cover.cover N) ∧
+    (∃ B,
+        ∀ (t : Nat),
+          t ≥ B →
+            Ruliology.CellularAutomata.Rule30GE2Window.Window
+              (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.rowNat t)) ∧
+      (∃ B,
+          ∀ (N : Nat) (words : List Nat),
+            words.Nodup →
+              (∀ (w : Nat),
+                  w ∈ words → ∃ t, t ≥ B ∧ Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.rowNat t % 2 ^ N = w) →
+                7 ^ N * words.length ≤ 8 ^ N * 2890) ∧
+        ¬Ruliology.CellularAutomata.Rule30ClockEntry.LongReturns 2 ∧
+          ∃ T,
+            Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.AltFrom T ∧
+              (∃ B,
+                  ∀ (t : Nat),
+                    B ≤ t → ∃ k, t < k ∧ k ≤ t + 10 ∧ ¬Ruliology.CellularAutomata.Rule30ClockEntry.West 2 k) ∧
+                (∀ (s : Nat) (c : Nat → Bool),
+                    ¬∀ (t : Nat),
+                        Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * s + 1 + t) (-1) =
+                          Ruliology.CellularAutomata.Rule30PeriodTwoSwapBlocks.tape c t) ∧
+                  (∃ K,
+                      ∀ (k : Nat),
+                        k ≥ K →
+                          Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * k + 1) (-1) = false →
+                            ∀ (m : Nat),
+                              Ruliology.CellularAutomata.Rule30ThreeBlockLanguage.Strong
+                                (fun t => Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * k + 1 + t) (-1)) m) ∧
+                    (∀ (m : Nat),
+                        ∃ K,
+                          ∀ (k : Nat),
+                            k ≥ K → Ruliology.CellularAutomata.Rule30SingletonScales.Good 2 ((T + 1) % 2) m k) ∧
+                      (∀ (A : Nat) (f : Nat → Bool),
+                          (∀ (t : Nat), f (t + 98) = f t) →
+                            ¬∀ (j t : Nat),
+                                A + 98 * (3 ^ j + 1) ≤ t →
+                                  t < A + 98 * 3 ^ (j + 1) →
+                                    Ruliology.CellularAutomata.Rule30GapRepetitions.freeRight t = f t) ∧
+                        (∀ (k d E : Nat) (v : Nat → Bool),
+                            T + 2 * k + 1 ≤ d →
+                              (∀ (t : Nat),
+                                  t < d → v t = Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * k + 1 + t) (-1)) →
+                                v d ≠ Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * k + 1 + d) (-1) →
+                                  (∀ (t : Nat),
+                                      t ≥ E →
+                                        v t = Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * k + 1 + t) (-1)) →
+                                    ¬∃ X, ∀ (t : Nat), Ruliology.CellularAutomata.Rule30GE2Returns.trace X t = v t) ∧
+                          ∀ (k d E t : Nat) (v : Nat → Bool),
+                            (∀ (i : Nat),
+                                i < d → v i = Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * k + i) (-1)) →
+                              v d ≠ Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * k + d) (-1) →
+                                (∀ (i : Nat),
+                                    i ≥ E → v i = Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * k + i) (-1)) →
+                                  T + 2 * k + 2 * (t + 1) ≤ d →
+                                    ∃ i,
+                                      ¬Ruliology.CellularAutomata.Rule30ResetFreeStrip.EventuallyAvoidReset
+                                          (Ruliology.CellularAutomata.Rule30ZeroBoundary.zrow
+                                            (Ruliology.CellularAutomata.Rule30ZeroBoundary.lam v) (t + ↑i))
+'Ruliology.CellularAutomata.Rule30PeriodTwoSynthesis.consequences' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.no_ten_quiet_check :
+  ((List.range 60).all fun q => Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.run 1 (fun x => false) q 10 == none) =
+    true
+'Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.no_ten_quiet_check' does not depend on any axioms
+Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.no_ten_quiet {q : Nat} (hq : q < 60) :
+  Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.run 1 (fun x => false) q 10 = none
+'Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.no_ten_quiet' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.run_lt (k : Nat → Bool) (j q : Nat) :
+  Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.run 1 k 10 j = some q → q < 60
+'Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.run_lt' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.run_quiet (k : Nat → Bool) (q n : Nat) :
+  (∀ (i : Nat), 1 ≤ i → i ≤ n → k i = false) →
+    Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.run 1 k q n =
+      Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.run 1 (fun x => false) q n
+'Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.run_quiet' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.kick_within_ten (b : Nat → Bool) (j : Nat)
+  (hrun :
+    (Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.run 1 (fun s => s % 2 == 0 && !b s) 10 (j + 10)).isSome = true) :
+  ∃ i, j < i ∧ i ≤ j + 10 ∧ i % 2 = 0 ∧ b i = false
+'Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.kick_within_ten' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.west_error_within_ten (T : Nat)
+  (hT : Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.AltFrom T) :
+  ∃ B, ∀ (t : Nat), B ≤ t → ∃ k, t < k ∧ k ≤ t + 10 ∧ ¬Ruliology.CellularAutomata.Rule30ClockEntry.West 2 k
+'Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.west_error_within_ten' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.not_longReturns_two_of_alt (T : Nat)
+  (hT : Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.AltFrom T) :
+  ¬Ruliology.CellularAutomata.Rule30ClockEntry.LongReturns 2
+'Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.not_longReturns_two_of_alt' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.alt_or_const {T : Nat}
+  (c : Ruliology.CellularAutomata.Rule30ClockEntry.Center T 2) :
+  Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.AltFrom T ∨
+    Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.AltFrom (T + 1) ∨
+      ∀ (t : Nat),
+        T ≤ t → Ruliology.CellularAutomata.Rule30Prize.center t = Ruliology.CellularAutomata.Rule30Prize.center T
+'Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.alt_or_const' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.not_longReturns_two {T : Nat}
+  (c : Ruliology.CellularAutomata.Rule30ClockEntry.Center T 2) :
+  ¬Ruliology.CellularAutomata.Rule30ClockEntry.LongReturns 2
+'Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.not_longReturns_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.no_lastError_two {T : Nat}
+  (c : Ruliology.CellularAutomata.Rule30ClockEntry.Center T 2) :
+  ¬∃ X,
+      Ruliology.CellularAutomata.Rule30ClockEntry.SeedLimit X ∧
+        Ruliology.CellularAutomata.Rule30ClockEntry.LastError 2 X
+'Ruliology.CellularAutomata.Rule30PeriodTwoWesternErrors.no_lastError_two' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30ResetBeforeWhite.five_next {r : Nat → Nat → Bool}
+  (hr : Ruliology.CellularAutomata.Rule30ResetBeforeWhite.West r) (t : Nat)
+  (h : Ruliology.CellularAutomata.Rule30ResetBeforeWhite.Five (r t)) :
+  Ruliology.CellularAutomata.Rule30ResetBeforeWhite.Five (r (t + 1))
+'Ruliology.CellularAutomata.Rule30ResetBeforeWhite.five_next' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30ResetBeforeWhite.back {r : Nat → Nat → Bool}
+  (hr : Ruliology.CellularAutomata.Rule30ResetBeforeWhite.West r) (t : Nat)
+  (h : Ruliology.CellularAutomata.Rule30ResetBeforeWhite.Five (r t))
+  (w : Ruliology.CellularAutomata.Rule30ResetBeforeWhite.White (r (t + 2))) :
+  Ruliology.CellularAutomata.Rule30ResetBeforeWhite.White (r (t + 1))
+'Ruliology.CellularAutomata.Rule30ResetBeforeWhite.back' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30ResetBeforeWhite.five_bleaches {r : Nat → Nat → Bool}
+  (hr : Ruliology.CellularAutomata.Rule30ResetBeforeWhite.West r) (n t : Nat)
+  (h : Ruliology.CellularAutomata.Rule30ResetBeforeWhite.Five (r t))
+  (endWhite : Ruliology.CellularAutomata.Rule30ResetBeforeWhite.White (r (t + 1 + n))) :
+  Ruliology.CellularAutomata.Rule30ResetBeforeWhite.White (r (t + 1))
+'Ruliology.CellularAutomata.Rule30ResetBeforeWhite.five_bleaches' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30ResetBeforeWhite.resets_before_white {r : Nat → Nat → Bool}
+  (hr : Ruliology.CellularAutomata.Rule30ResetBeforeWhite.West r) {t E : Nat} (lt : t + 1 ≤ E)
+  (endWhite : Ruliology.CellularAutomata.Rule30ResetBeforeWhite.White (r E))
+  (non : ¬Ruliology.CellularAutomata.Rule30ResetBeforeWhite.White (r (t + 1))) :
+  ∃ i, ¬Ruliology.CellularAutomata.Rule30ResetFreeStrip.EventuallyAvoidReset (r (t + ↑i))
+'Ruliology.CellularAutomata.Rule30ResetBeforeWhite.resets_before_white' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.restart {T : Nat}
+  (black : Ruliology.CellularAutomata.Rule30Jen.cell T 0 = true) (t : Nat) (i : Int) :
+  Ruliology.CellularAutomata.Rule30Realization.evol
+      (Ruliology.CellularAutomata.Rule30PeriodTwoSideways.glue (Ruliology.CellularAutomata.Rule30ZeroBoundary.leftRow T)
+        (Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.right T))
+      t i =
+    Ruliology.CellularAutomata.Rule30Jen.cell (T + t) i
+'Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.restart' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.match_iff {T : Nat}
+  (black : Ruliology.CellularAutomata.Rule30Jen.cell T 0 = true) :
+  (∀ (i : Nat),
+      1 ≤ i →
+        Ruliology.CellularAutomata.Rule30ZeroBoundary.leftRow T i =
+          Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.candidate T i) ↔
+    ∀ (j : Nat),
+      Ruliology.CellularAutomata.Rule30Jen.cell (T + j) 0 = Ruliology.CellularAutomata.Rule30PeriodTwoCoupled.altCol j
+'Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.match_iff' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.first_escape {T d : Nat}
+  (h : Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.Passed T) (hd : T < d)
+  (gap : ∀ (i : Nat), T < i → i < d → Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.candidate T i = false)
+  (black : Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.candidate T d = true) :
+  (∀ (j : Nat),
+      j < d →
+        Ruliology.CellularAutomata.Rule30Jen.cell (T + j) 0 =
+          Ruliology.CellularAutomata.Rule30PeriodTwoCoupled.altCol j) ∧
+    Ruliology.CellularAutomata.Rule30Jen.cell (T + d) 0 ≠ Ruliology.CellularAutomata.Rule30PeriodTwoCoupled.altCol d
+'Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.first_escape' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.reconstruction_iff :
+  Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.Escape ↔
+    ∀ (T : Nat),
+      Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.Passed T →
+        ∃ d,
+          d > T ∧
+            Ruliology.CellularAutomata.Rule30ZeroBoundary.recon
+                (Ruliology.CellularAutomata.Rule30ZeroBoundary.alt fun i =>
+                  !Ruliology.CellularAutomata.Rule30PeriodTwoSideways.u
+                      (Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.right T) i)
+                d 0 =
+              true
+'Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.reconstruction_iff' does not depend on any axioms
+Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.escape_iff :
+  Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.Escape ↔
+    ¬∃ T0,
+        ∀ (t : Nat),
+          t ≥ T0 →
+            Ruliology.CellularAutomata.Rule30Prize.center (t + 2) = Ruliology.CellularAutomata.Rule30Prize.center t
+'Ruliology.CellularAutomata.Rule30SingletonPeriodTwoTarget.escape_iff' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30SingletonScales.every_scale {P T : Nat} (hp : 0 < P)
+  (per :
+    ∀ (t : Nat),
+      T ≤ t → Ruliology.CellularAutomata.Rule30Jen.cell (t + P) 0 = Ruliology.CellularAutomata.Rule30Jen.cell t 0)
+  (m : Nat) : ∃ K, ∀ (k : Nat), k ≥ K → ∃ r, r < P ∧ Ruliology.CellularAutomata.Rule30SingletonScales.Good P r m k
+'Ruliology.CellularAutomata.Rule30SingletonScales.every_scale' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30SingletonScales.fixed_phase {P T : Nat} (hp : 0 < P)
+  (per :
+    ∀ (t : Nat),
+      T ≤ t → Ruliology.CellularAutomata.Rule30Jen.cell (t + P) 0 = Ruliology.CellularAutomata.Rule30Jen.cell t 0) :
+  ∃ r,
+    r < P ∧
+      ∀ (a : Nat),
+        ∃ m,
+          m ≥ a ∧
+            ∃ n,
+              n > m ∧
+                m * n ≤
+                  (m + 1) *
+                    (P *
+                      Ruliology.CellularAutomata.Rule30SingletonScales.hits
+                        (Ruliology.CellularAutomata.Rule30SingletonScales.Good P r m) n)
+'Ruliology.CellularAutomata.Rule30SingletonScales.fixed_phase' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30SingletonScales.alternating {T : Nat}
+  (alt :
+    ∀ (i : Nat),
+      Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * i) 0 = true ∧
+        Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * i + 1) 0 = false)
+  (m : Nat) : ∃ K, ∀ (k : Nat), k ≥ K → Ruliology.CellularAutomata.Rule30SingletonScales.Good 2 ((T + 1) % 2) m k
+'Ruliology.CellularAutomata.Rule30SingletonScales.alternating' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30SingletonScales.prediction_error {T : Nat}
+  (alt :
+    ∀ (i : Nat),
+      Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * i) 0 = true ∧
+        Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * i + 1) 0 = false)
+  (m : Nat) :
+  ∃ K,
+    ∀ (k : Nat),
+      k ≥ K →
+        ∀ (d : Nat),
+          0 < d →
+            d ≤ m →
+              ∀ (f : Nat → Bool),
+                (∀ (t : Nat), 3 ^ k ≤ t → t + d * 2 < 3 ^ (k + 1) → t % 2 = (T + 1) % 2 → f t = f (t + d * 2)) →
+                  ∀ (x : Int),
+                    x = 1 ∨ x = -1 →
+                      ∃ u,
+                        3 ^ k ≤ u ∧
+                          u < 3 ^ (k + 1) ∧
+                            u % 2 = (T + 1) % 2 ∧
+                              Ruliology.CellularAutomata.Rule30Jen.cell u 0 = false ∧
+                                f u ≠ Ruliology.CellularAutomata.Rule30Jen.cell u x
+'Ruliology.CellularAutomata.Rule30SingletonScales.prediction_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30SingletonScales.error_deadline {T p : Nat} (hp : 0 < p)
+  (per :
+    ∀ (t : Nat),
+      T ≤ t → Ruliology.CellularAutomata.Rule30Jen.cell (t + p) 0 = Ruliology.CellularAutomata.Rule30Jen.cell t 0)
+  (f : Nat → Bool) (s : Nat) (hs : T ≤ s) (pos : 0 < s)
+  (period : ∀ (t : Nat), s ≤ t → t < 2 * s + p → f (t + p) = f t) :
+  ∃ t, s ≤ t ∧ t < 2 * (s + p) ∧ Ruliology.CellularAutomata.Rule30GapRepetitions.freeRight t ≠ f t
+'Ruliology.CellularAutomata.Rule30SingletonScales.error_deadline' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30SingletonScales.exceptional_blocks {T A n b : Nat}
+  (per :
+    ∀ (t : Nat),
+      T ≤ t → Ruliology.CellularAutomata.Rule30Jen.cell (t + 98) 0 = Ruliology.CellularAutomata.Rule30Jen.cell t 0)
+  (start : T ≤ A + 98 * (n + 1)) (f : Nat → Bool) (period : ∀ (t : Nat), f (t + 98) = f t)
+  (clean :
+    ∀ (t : Nat),
+      A + 98 * (n + 1) ≤ t → t < A + 98 * b → Ruliology.CellularAutomata.Rule30GapRepetitions.freeRight t = f t) :
+  98 * b < A + 196 * n + 392
+'Ruliology.CellularAutomata.Rule30SingletonScales.exceptional_blocks' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30SingletonScales.no_tripling {T A : Nat}
+  (per :
+    ∀ (t : Nat),
+      T ≤ t → Ruliology.CellularAutomata.Rule30Jen.cell (t + 2) 0 = Ruliology.CellularAutomata.Rule30Jen.cell t 0)
+  (f : Nat → Bool) (period : ∀ (t : Nat), f (t + 98) = f t) :
+  ¬∀ (j t : Nat),
+      A + 98 * (3 ^ j + 1) ≤ t →
+        t < A + 98 * 3 ^ (j + 1) → Ruliology.CellularAutomata.Rule30GapRepetitions.freeRight t = f t
+'Ruliology.CellularAutomata.Rule30SingletonScales.no_tripling' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30SingletonSwapExclusion.mark_tape (c : Nat → Bool) (n i : Nat) (hi : i < 49) :
+  (!Ruliology.CellularAutomata.Rule30PeriodTwoSwapBlocks.tape c (98 * n + 2 * i)) =
+    Ruliology.CellularAutomata.Rule30SwapCollapse.mark (c n) i
+'Ruliology.CellularAutomata.Rule30SingletonSwapExclusion.mark_tape' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30SingletonSwapExclusion.tape_bound {T : Nat}
+  (alt : Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.AltFrom T) (s N : Nat) (c : Nat → Bool)
+  (matchesTape :
+    ∀ (j : Nat),
+      j < 49 * N →
+        Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * s + 1 + 2 * j) (-1) =
+          Ruliology.CellularAutomata.Rule30PeriodTwoSwapBlocks.tape c (2 * j)) :
+  98 * N < T + 2 * s + 590
+'Ruliology.CellularAutomata.Rule30SingletonSwapExclusion.tape_bound' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30SingletonSwapExclusion.first_error {T : Nat}
+  (alt : Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.AltFrom T) (s : Nat) (c : Nat → Bool) :
+  ∃ j,
+    j < 49 * ((T + 2 * s + 589) / 98 + 1) ∧
+      Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * s + 1 + 2 * j) (-1) ≠
+        Ruliology.CellularAutomata.Rule30PeriodTwoSwapBlocks.tape c (2 * j)
+'Ruliology.CellularAutomata.Rule30SingletonSwapExclusion.first_error' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30SingletonSwapExclusion.no_singleton_swap_tail {T : Nat}
+  (alt : Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.AltFrom T) (s : Nat) (c : Nat → Bool) :
+  ¬∀ (t : Nat),
+      Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * s + 1 + t) (-1) =
+        Ruliology.CellularAutomata.Rule30PeriodTwoSwapBlocks.tape c t
+'Ruliology.CellularAutomata.Rule30SingletonSwapExclusion.no_singleton_swap_tail' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30SingletonTraceRigidity.initial_of_canonical (v : Nat → Bool) {N j : Nat} (h : j < N) :
+  Ruliology.CellularAutomata.Rule30SingletonTraceRigidity.initial v j =
+    (Ruliology.CellularAutomata.Rule30GE2TraceInverse.canonical v N).testBit j
+'Ruliology.CellularAutomata.Rule30SingletonTraceRigidity.initial_of_canonical' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30SingletonTraceRigidity.edited_tail_syndetic {X W d E : Nat} {v : Nat → Bool}
+  (hTop : Ruliology.CellularAutomata.Rule30GE2TraceInverse.Top X W) (hd : W < d)
+  (early : ∀ (t : Nat), t < d → v t = Ruliology.CellularAutomata.Rule30GE2Returns.trace X t)
+  (changed : v d ≠ Ruliology.CellularAutomata.Rule30GE2Returns.trace X d)
+  (suffix : ∀ (t : Nat), t ≥ E → v t = Ruliology.CellularAutomata.Rule30GE2Returns.trace X t) (K : Nat) :
+  ∃ j, K ≤ j ∧ j < K + 2 * E ∧ Ruliology.CellularAutomata.Rule30SingletonTraceRigidity.initial v j = true
+'Ruliology.CellularAutomata.Rule30SingletonTraceRigidity.edited_tail_syndetic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30SingletonTraceRigidity.singleton_west_top {A : Nat} (hA : 0 < A) :
+  Ruliology.CellularAutomata.Rule30GE2TraceInverse.Top (Ruliology.CellularAutomata.Rule30PeriodTwoMass.rowNat A) (A - 1)
+'Ruliology.CellularAutomata.Rule30SingletonTraceRigidity.singleton_west_top' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30SingletonTraceRigidity.edited_singleton_west_syndetic {T k d E : Nat} {v : Nat → Bool}
+  (hAlt : Ruliology.CellularAutomata.Rule30PeriodTwoMass.AltFrom T) (late : T + 2 * k + 1 ≤ d)
+  (early : ∀ (t : Nat), t < d → v t = Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * k + 1 + t) (-1))
+  (different : v d ≠ Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * k + 1 + d) (-1))
+  (suffix : ∀ (t : Nat), t ≥ E → v t = Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * k + 1 + t) (-1)) (K : Nat) :
+  ∃ j, K ≤ j ∧ j < K + 2 * E ∧ Ruliology.CellularAutomata.Rule30SingletonTraceRigidity.initial v j = true
+'Ruliology.CellularAutomata.Rule30SingletonTraceRigidity.edited_singleton_west_syndetic' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30SingletonTraceRigidity.edited_singleton_west_no_finite_seed {T k d E : Nat}
+  {v : Nat → Bool} (hAlt : Ruliology.CellularAutomata.Rule30PeriodTwoMass.AltFrom T) (late : T + 2 * k + 1 ≤ d)
+  (early : ∀ (t : Nat), t < d → v t = Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * k + 1 + t) (-1))
+  (different : v d ≠ Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * k + 1 + d) (-1))
+  (suffix : ∀ (t : Nat), t ≥ E → v t = Ruliology.CellularAutomata.Rule30Jen.cell (T + 2 * k + 1 + t) (-1)) :
+  ¬∃ X, ∀ (t : Nat), Ruliology.CellularAutomata.Rule30GE2Returns.trace X t = v t
+'Ruliology.CellularAutomata.Rule30SingletonTraceRigidity.edited_singleton_west_no_finite_seed' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30SwapCollapse.forced_of_avoid {f : Nat → Bool} {s : Nat} {x y z : Bool}
+  (na : ¬Ruliology.CellularAutomata.Rule30GateTrapWords.Reads f (s + 44) Ruliology.CellularAutomata.Rule30SwapStrip.wa)
+  (nb : ¬Ruliology.CellularAutomata.Rule30GateTrapWords.Reads f (s + 39) Ruliology.CellularAutomata.Rule30SwapStrip.wb)
+  (a : Ruliology.CellularAutomata.Rule30SwapCollapse.Block f s x)
+  (b : Ruliology.CellularAutomata.Rule30SwapCollapse.Block f (s + 49) y)
+  (c : Ruliology.CellularAutomata.Rule30SwapCollapse.Block f (s + 98) z) : z = false
+'Ruliology.CellularAutomata.Rule30SwapCollapse.forced_of_avoid' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30SwapCollapse.forced (R : Nat → Bool) {s : Nat} {x y z : Bool}
+  (a : Ruliology.CellularAutomata.Rule30SwapCollapse.Block (Ruliology.CellularAutomata.Rule30PeriodTwoSideways.u R) s x)
+  (b :
+    Ruliology.CellularAutomata.Rule30SwapCollapse.Block (Ruliology.CellularAutomata.Rule30PeriodTwoSideways.u R)
+      (s + 49) y)
+  (c :
+    Ruliology.CellularAutomata.Rule30SwapCollapse.Block (Ruliology.CellularAutomata.Rule30PeriodTwoSideways.u R)
+      (s + 98) z) :
+  z = false
+'Ruliology.CellularAutomata.Rule30SwapCollapse.forced' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruliology.CellularAutomata.Rule30SwapCollapse.tail_A (R : Nat → Bool) {s : Nat} {c : Nat → Bool}
+  (h :
+    Ruliology.CellularAutomata.Rule30SwapCollapse.Schedule (Ruliology.CellularAutomata.Rule30PeriodTwoSideways.u R) s c)
+  (n : Nat) : c (n + 2) = false
+'Ruliology.CellularAutomata.Rule30SwapCollapse.tail_A' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruliology.CellularAutomata.Rule30SwapCollapse.locks (R : Nat → Bool) {s : Nat} {c : Nat → Bool}
+  (h :
+    Ruliology.CellularAutomata.Rule30SwapCollapse.Schedule (Ruliology.CellularAutomata.Rule30PeriodTwoSideways.u R) s c)
+  (t : Nat) (ht : s + 98 ≤ t) :
+  Ruliology.CellularAutomata.Rule30PeriodTwoSideways.u R (t + 49) =
+    Ruliology.CellularAutomata.Rule30PeriodTwoSideways.u R t
+'Ruliology.CellularAutomata.Rule30SwapCollapse.locks' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruliology.CellularAutomata.Rule30SwapCollapse.no_finite_partner (R : Nat → Bool) {s : Nat} {c : Nat → Bool}
+  (h :
+    Ruliology.CellularAutomata.Rule30SwapCollapse.Schedule (Ruliology.CellularAutomata.Rule30PeriodTwoSideways.u R) s
+      c) :
+  ¬Ruliology.CellularAutomata.Rule30ZeroBoundary.FinSupp (Ruliology.CellularAutomata.Rule30PeriodTwoSideways.Psi R)
+'Ruliology.CellularAutomata.Rule30SwapCollapse.no_finite_partner' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+Ruliology.CellularAutomata.Rule30SwapCollapse.east_eq {T : Nat}
+  (alt : Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.AltFrom T) (i : Nat) :
+  Ruliology.CellularAutomata.Rule30SwapCollapse.east T i =
+    Ruliology.CellularAutomata.Rule30PeriodTwoSideways.u
+      (Ruliology.CellularAutomata.Rule30PeriodTwoExclusions.cellRight T) i
+'Ruliology.CellularAutomata.Rule30SwapCollapse.east_eq' depends on axioms: [propext, Quot.sound]
+Ruliology.CellularAutomata.Rule30SwapCollapse.run_bound {T s N : Nat}
+  (alt : Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.AltFrom T) (c : Nat → Bool)
+  (h :
+    ∀ (n : Nat),
+      n < N →
+        Ruliology.CellularAutomata.Rule30SwapCollapse.Block (Ruliology.CellularAutomata.Rule30SwapCollapse.east T)
+          (s + 49 * n) (c n)) :
+  98 * N < T + 2 * s + 590
+'Ruliology.CellularAutomata.Rule30SwapCollapse.run_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ruliology.CellularAutomata.Rule30SwapCollapse.no_schedule {T : Nat}
+  (alt : Ruliology.CellularAutomata.Rule30PeriodTwoWidth13.AltFrom T) (s : Nat) (c : Nat → Bool) :
+  ¬Ruliology.CellularAutomata.Rule30SwapCollapse.Schedule (Ruliology.CellularAutomata.Rule30SwapCollapse.east T) s c
+'Ruliology.CellularAutomata.Rule30SwapCollapse.no_schedule' depends on axioms: [propext, Classical.choice, Quot.sound]
 Ruliology.CellularAutomata.Rule30SwapCoverRun.impossible (R : Nat → Bool) (s : Nat)
   (obs :
     ∀ (t : Nat),

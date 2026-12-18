@@ -1,3 +1,4 @@
+Rule30Certificates.SwapCoverData
 Rule30DyadicStarts
 Rule30EditedTraceResets
 Rule30GE2Budget
@@ -9,6 +10,7 @@ Rule30GE2Window
 Rule30NeighbourAges
 Rule30NewtonEscape
 Rule30NewtonObstruction
+Rule30PeriodTwoSynthesis
 Rule30PeriodTwoWesternErrors
 Rule30ResetBeforeWhite
 Rule30SingletonPeriodTwoTarget
@@ -17,7 +19,6 @@ Rule30SingletonSwapExclusion
 Rule30SingletonTraceRigidity
 Rule30SwapCollapse
 Rule30SwapCover
-Rule30Certificates.SwapCoverData
 Rule30SwapCoverRun
 Rule30SwapCoverSound
 Rule30SwapLanguage
