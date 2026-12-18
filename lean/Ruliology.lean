@@ -638,6 +638,7 @@ public import Ruliology.CellularAutomata.Rule30GE2Growth
 public import Ruliology.CellularAutomata.Rule30SingletonTraceRigidity
 public import Ruliology.CellularAutomata.Rule30ResetBeforeWhite
 public import Ruliology.CellularAutomata.Rule30EditedTraceResets
+public import Ruliology.CellularAutomata.Rule30ResetTailObstruction
 public import Ruliology.CellularAutomata.Rule30SingletonScales
 public import Ruliology.CellularAutomata.Rule30SwapStrip
 public import Ruliology.CellularAutomata.Rule30SwapCollapse
