@@ -1,6 +1,6 @@
 # Reprise de la preuve Lean de la règle 30, période 2
 
-**Dernière revue le 18 décembre 2026.** Branche `rule30-singleton-trace-rigidity` du fork `seabnb-fr/Rule30PrizeKit`, base du kit `0cc30b8795dc192b6c1596c8522b2276a0f2b1e1` (main amont, qui contient déjà les PR #725 et #727). La section [Reprise du 18 décembre](#reprise-du-18-décembre) décrit les deux modules ajoutés après `15446da`. Ce document synthétise la discussion et les résultats techniques. Les noms et les hypothèses du code Lean font foi.
+**Dernière revue le 18 décembre 2026.** Branche `rule30-singleton-trace-rigidity` du fork `seabnb-fr/Rule30PrizeKit`, base du kit `0cc30b8795dc192b6c1596c8522b2276a0f2b1e1` (main amont, qui contient déjà les PR #725 et #727). La section [Reprise du 18 décembre](#reprise-du-18-décembre) décrit les deux modules ajoutés après `15446da`, la mise aux conventions du kit et le module de synthèse `Rule30PeriodTwoSynthesis`. Ce document synthétise la discussion et les résultats techniques. Les noms et les hypothèses du code Lean font foi.
 
 **La période 2 reste ouverte.** Aucun résultat de cette branche ne résout le problème 1 général. Les réductions, les exclusions de familles et les certificats finis sont démontrés. Le passage à des témoins arbitrairement tardifs pour la vraie graine manque encore.
 
@@ -10,7 +10,7 @@
 2. Exécuter les contrôles ci-dessous. La branche ne modifie pas le catalogue officiel. Un simple build des cibles par défaut ne suffit pas pour vérifier ces ajouts.
 3. Choisir une seule des deux équivalences exactes ci-dessous. Énoncer le lemme intermédiaire en Lean avant de chercher à le prouver. Une piste suffisante plus forte peut être fausse même si le but est vrai.
 4. Travailler dans un module séparé de `lean/Ruliology/CellularAutomata/`. Ajouter son nom sans extension dans [modules.txt](experiments/period2/modules.txt), puis régénérer les signatures et actualiser cette note. Conserver les quantificateurs, la phase et les conventions d’indices. Ne pas remplacer un problème ouvert par un axiome, un `sorry`, un calcul non certifié ou une prémisse passée sous silence.
-5. Committer sur cette branche du fork. La branche `period-two-synthesis` du fork regroupe le même travail en un seul commit sur main, prêt pour une PR. L’utilisatrice réserve la publication à un résultat final : ne pas ouvrir de PR amont ni faire de soumission sans instruction explicite.
+5. Committer sur cette branche du fork. La branche `period-two-synthesis-v2` du fork regroupe les 29 fichiers Lean en un seul commit sur main (0cc30b8), intégrés au catalogue : imports de `lean/Ruliology.lean`, lignes de `lean/README.md`, compte 875 dans `Rule30PrizeKit.lean`. Elle ne contient ni ce document ni `experiments/`. Après chaque nouveau module, l’y reporter de la même façon. L’ancienne branche `period-two-synthesis` (base 2f87d37, avant la fusion de #725 et #727) est périmée. L’utilisatrice réserve la publication à un résultat final : ne pas ouvrir de PR amont ni faire de soumission sans instruction explicite.
 
 ### But exact et point d’entrée Lean
 
@@ -67,7 +67,7 @@ Pour un âge passant la comparaison, poser v = east A, Δf(t) = f(t) XOR f(t+1),
 
 Le kit fournit `Rule30PeriodTwoWidth13.lang_GE2` et `not_eventually_period_two_of_noSeed_GE2`. `NoSeedGE2` signifie `∀ X : Nat, ¬ ∀ m, GE2 (tr X) m`. C’est une condition suffisante. Les écarts de GE2 sont 2, 3, 4, 5 en paires de ticks. Les couples admissibles sont 22, 24, 25, 33, 35, 45, 52, 53 et 55. La piste des retours de 6 et 10 ticks ne couvre que les écarts 3 et 5 sans réduction supplémentaire. Aucune borne uniforme sur les basculements de préfixes arbitrairement longs à front identique n’a été obtenue dans cette discussion.
 
-Les cinq fichiers ci-dessous exposent leurs théorèmes dans `Ruliology.CellularAutomata.Rule30GE2Budget`. Dans toutes ces bornes, la position spatiale est fixe, immédiatement à gauche du centre.
+Chaque fichier ci-dessous a son propre namespace, `Ruliology.CellularAutomata.<module>`. Dans toutes ces bornes, la position spatiale est fixe, immédiatement à gauche du centre.
 
 | Module | Résultat et portée |
 |---|---|
@@ -83,7 +83,7 @@ Les cinq fichiers ci-dessous exposent leurs théorèmes dans `Ruliology.Cellular
 
 Les modules de cette section sont dans [lean/Ruliology/CellularAutomata](lean/Ruliology/CellularAutomata). Voir [SingletonTraceRigidity.md](SingletonTraceRigidity.md), [SingletonSwap.md](SingletonSwap.md) et [Periode2.md](Periode2.md) pour les détails historiques. Le présent document fait foi pour l’état courant.
 
-- **Inversion et rigidité.** Rule30GE2TraceInverse prolonge Rule30GE2Returns dans son propre namespace. `modEq_iff_traceEq` du kit relie un préfixe de trace à un résidu. `canonical_spec`, `canonical_compatible`, `finiteSeed_iff_stabilizes`, `lagWitness` et `homogeneousRunBound` donnent reconstruction, compatibilité, critère de stabilisation et bornes de répétition. Dans Rule30SingletonTraceRigidity, les namespaces Rule30FiniteEditSyndetic et Rule30SingletonTraceRigidity sont à la racine. Sous alternance depuis T, à l’âge blanc A = T+2k+1, une première modification au tick relatif d ≥ A suivie d’un accord à partir de E impose un 1 reconstruit dans chaque intervalle [K,K+2E[. Aucune graine finie ne réalise cette modification. La trace d’origine ne satisfait pas l’hypothèse de différence.
+- **Inversion et rigidité.** Rule30GE2TraceInverse prolonge Rule30GE2Returns dans son propre namespace. `modEq_iff_traceEq` du kit relie un préfixe de trace à un résidu. `canonical_spec`, `canonical_compatible`, `finiteSeed_iff_stabilizes`, `lagWitness` et `homogeneousRunBound` donnent reconstruction, compatibilité, critère de stabilisation et bornes de répétition. Rule30SingletonTraceRigidity regroupe ses résultats dans un seul namespace. Sous alternance depuis T, à l’âge blanc A = T+2k+1, une première modification au tick relatif d ≥ A suivie d’un accord à partir de E impose un 1 reconstruit dans chaque intervalle [K,K+2E[. Aucune graine finie ne réalise cette modification. La trace d’origine ne satisfait pas l’hypothèse de différence.
 - **Échelles ternaires.** Rule30SingletonScales donne `every_scale`, `fixed_phase`, `alternating`, `prediction_error`, `error_deadline`, `exceptional_blocks` et `no_tripling`. Pour une alternance et une borne m fixée, chaque intervalle [3^k,3^(k+1)[ assez tardif contient sur la phase blanche une rupture simultanée des deux voisins pour chaque retard 2d, 1 ≤ d ≤ m. L’instant témoin peut dépendre de d. Pour une période générale, `fixed_phase` a des quantificateurs plus faibles, à relire avant emploi.
 - **Blocs de 98 ticks.** Rule30SwapStrip exclut deux mots d’écarts. Rule30SwapCollapse force le troisième choix à A dans la première réduction. Rule30SingletonSwapExclusion interdit toute queue faite des bandes A/B sous alternance. Rule30SwapLanguage donne une condition nécessaire `Refined`, strictement plus forte que GE2FamilyWords. Son `NoSeed` reste une hypothèse.
 - **Trois blocs.** Rule30SwapCover, Rule30Certificates/SwapCoverData, Rule30SwapCoverSound et Rule30SwapCoverRun certifient 127 transitions, 3 149 couples de préfixes et une largeur conservée maximale de 27, avec jusqu’à trois bits supplémentaires lus. Rule30ThreeBlock et Rule30ThreeSwapTapes excluent les huit triplets A/B pour toute moitié droite pilotée. Seuls 123 bits sont imposés aux indices 6 à 132 inclus, les indices 52, 54, 101 et 103 restant libres. Rule30ThreeBlockFinite suppose l’alternance du tick relatif 0 noir au tick 266 inclus et impose une erreur au plus tard au tick 265. Rule30ThreeBlockLanguage démontre la nécessité de `Strong` et sa séparation stricte de `Refined`. `exclude_of_noSeed` suppose encore le `NoSeed` de ce module. Rien ne force tous les candidats à être des bandes A/B.
@@ -168,6 +168,7 @@ Ajouter `--fresh` à verify.py pour réélaborer chaque source après le build. 
 | 15446da | Documentation et audit. Mêmes contenus que 8273e37, auteur réécrit. |
 | 1d11366 | WesternErrors et NeighbourAges, voir la reprise du 18 décembre. |
 | 3da8040 | Conventions du catalogue, voir « Mise aux conventions du kit ». |
-| suivant | Module de synthèse Rule30PeriodTwoSynthesis. |
+| 13e286f | Module de synthèse Rule30PeriodTwoSynthesis. |
+| suivant | Docstring autonome de SwapCoverData et branche `period-two-synthesis-v2`. |
 
 Les anciens patchs cumulatifs se recouvrent. Ne pas les appliquer sur cette branche. Pour reprendre, utiliser directement le dépôt fourni ou appliquer le dernier patch cumulatif une seule fois à la base indiquée. La documentation et les scripts de reprise sont dans le commit suivant 72e0eb8.
