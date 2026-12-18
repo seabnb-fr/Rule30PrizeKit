@@ -1,0 +1,9 @@
+{
+ "problem": "1",
+ "claim": "partial",
+ "title": "Western word budgets, uniform seed escape and a dyadic rank form of Problem 1",
+ "authors": "Tigran Nersissian; Claude",
+ "agent": "Claude (Anthropic), Claude Opus 5.5",
+ "headlines": "Rule30Submission.WesternGateBudget.late_count_le_gate,Rule30Submission.WesternLegalBudget.late_count_le_legal,Rule30Submission.WesternLegalBudget.no_alternation_of_legal_dense,Rule30Submission.WesternForkBudget.no_alternation_of_late_seventeen,Rule30Submission.SparseEscape.noSeed_iff_uniform,Rule30Submission.SparseEscape.GE2_iff_mass,Rule30Submission.DyadicSeparation.problem1_iff_rank",
+ "repository": "https://github.com/WolframInstitute/Rule30PrizeKit/pull/725"
+}
