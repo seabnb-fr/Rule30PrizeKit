@@ -587,6 +587,7 @@ public import Ruliology.CellularAutomata.Rule30NewtonCoprime
 public import Ruliology.CellularAutomata.Rule30RightRecordMaskOrder
 public import Ruliology.CellularAutomata.Rule30RecordTruncationDyadicOnset
 public import Ruliology.CellularAutomata.Rule30DeepPairProjection
+public import Ruliology.CellularAutomata.Rule30InteriorPairProjection
 public import Ruliology.CellularAutomata.Rule30SparseOrderQueries
 public import Ruliology.CellularAutomata.Rule30TruncationPeriods
 public import Ruliology.CellularAutomata.Rule30ZeroMaskVacuumAncestry
