@@ -14,9 +14,11 @@ Fork : https://github.com/seabnb-fr/Rule30PrizeKit
   - Tout le reste du travail des branches était déjà sur `main`, sous d'autres SHA. L'historique officiel a été écrasé en un seul commit le 2026-12-17, et le fork l'a fusionné via les PR internes #1 et #3.
 - **Retraits.** Aucune déclaration de l'ancien `main` n'a disparu. Seules 9 déclarations des branches sont absentes de l'arbre final, toutes retirées volontairement (voir §6).
 - **Vérification.**
+  - `bash build_all.sh -k` réussit (`all built`, catalogue de 885 modules), ainsi que `lake build` et `sh tests/run.sh`.
+  - Le vérificateur officiel `Check.lean` passe sur les 9 nouveaux fichiers : rejeu noyau de 3 130 constantes.
   - Les 659 théorèmes publics des nouveaux modules n'utilisent pas d'autres axiomes que `propext`, `Classical.choice` et `Quot.sound`.
   - Aucun `sorry`, `admit`, `native_decide` ni `axiom` n'a été ajouté.
-  - Le build complet est décrit au §7.
+  - Détails au §7.
 - **Problème 1.** Il n'est **pas** résolu. Aucun fichier de ce dépôt ne le prétend. Le §10 liste les obstacles restants.
 
 ## 1. Méthode
@@ -309,7 +311,42 @@ Environnement : Lean 4.35.0, Lake 5.0, Mathlib `56a005855e` (cache officiel), 4 
 
 ### Résultats
 
-<!-- BUILD-RESULTS -->
+Toutes les commandes ont été lancées sur le commit de consolidation, sur cette machine.
+
+| Vérification | Commande | Résultat |
+|---|---|---|
+| Build officiel complet | `bash build_all.sh -k` | `all built`, exit 0 : 110 cibles séquentielles OK, puis `lake build Ruliology` (888 jobs), 0 échec |
+| Cible par défaut (kit, Mathlib, équivalents) | `lake build` | exit 0, 4 302 jobs |
+| Vérificateur officiel sur le modèle | `lake env lean --run Check.lean Rule30Submission --claim partial --headline Rule30Submission.no_period_one` | `"verdict":"pass"`, replay OK, aucun nouvel axiome |
+| Contrôles du vérificateur | `sh tests/run.sh` | 10 exécutions sur 7 fichiers, « all checks behaved as expected » |
+| Vérificateur officiel sur les nouveaux modules | `Check.lean <module> --claim partial --headline …` | 9 fichiers `pass`, voir le tableau suivant |
+| Audit période 2 | `python3 experiments/period2/verify.py --report …` | 30 modules, 301 théorèmes publics, axiomes `propext`, `Classical.choice`, `Quot.sound` ; signatures identiques à `experiments/period2/signatures.txt` (2 132 lignes) |
+| `sorry` dans le build | recherche de ``declaration uses `sorry` `` dans les journaux | uniquement `comparator/Rule30Challenge.lean`, qui énonce les cibles officielles avec `sorry` par conception, inchangé |
+| Avertissements | journaux de build | aucun dans les 9 nouveaux fichiers ; ceux qui restent (linter, dépréciations) viennent de modules officiels inchangés |
+
+`Check.lean` sur les nouveaux modules : rejeu noyau de chaque constante du module, contrôle de type et audit d'axiomes des théorèmes principaux.
+
+| Module | Constantes rejouées | Théorèmes principaux vérifiés | Axiomes |
+|---|---|---|---|
+| Rule30SparseOrderQueries | 91 | `adaptive_query_lower` | propext, Classical.choice, Quot.sound |
+| Rule30InteriorPairProjection | 31 | `late_adjacent_interior_pair_collision` | propext, Quot.sound |
+| Rule30RightDiagonalPairRank | 41 | `independentAtPairs`, `realizeAtPairs` | propext, Quot.sound |
+| Rule30TwoSidedDiagonalPeriods | 39 | `matching_period_profiles`, `arbitrarily_deep_large_periods`, `white_precedes_large_periods` | propext, Classical.choice, Quot.sound |
+| Rule30Nersissian | 1 480 | `U1.complexity`, `U2.infinitely_many_doublings`, `U3.classification`, `U4.tower`, `U5.newton`, `U6.rigidity`, `kitLeastLeft` | propext, Classical.choice, Quot.sound |
+| Rule30Prefix65542 | 83 | `BMBridge.exact`, `Suffix.bound`, `Suffix.sharp` | propext, Classical.choice, Quot.sound |
+| Rule30Certificates.Prefix65542Core | 121 | `Replay.both` | propext, Quot.sound |
+| Rule30Certificates.Prefix65542Data | 139 | `Replay.second` | propext |
+| Rule30PartialLifting | 1 105 | `fourLifts`, `binomialParity`, `Rates.golden`, `Tri.tribonacci`, `Scale.logEquivalent`, `Poly.noPoly`, `ControlRate.sameGrowth`, `Smooth.orientedRatio` | propext, Classical.choice, Quot.sound |
+
+Total : 3 130 constantes rejouées par le noyau, 27 théorèmes principaux, aucun nouvel axiome.
+
+**Incident mémoire, documenté.** Au premier passage, trois modules officiels **non modifiés** ont été tués par le noyau Linux faute de mémoire (code 137) :
+
+- `Rule30Certificates.ZeroBoundaryWidth52Chunks2` : un `Check.lean` tournait en parallèle ;
+- `Rule30RestartVisibility` : pendant la phase parallèle de `lake build Ruliology` ;
+- `Rule30PeriodTwoPure35Exclusions` (#554, Krzysztof Woś) : il dépasse seul environ 13,7 Go de RSS, même avec `lean -j1`, pour une limite d'environ 15 Go dans cette session.
+
+Les deux premiers ont compilé seuls, sans changement. Pour le troisième, un fichier d'échange temporaire de 12 Go a été ajouté à la machine de build, hors dépôt. Le module a alors compilé par `lake build` en 117 s, sans modification. Le second passage complet de `build_all.sh -k` est ensuite propre. Une machine de build pour ce catalogue a besoin de plus de 15 Go de mémoire, swap compris.
 
 ### Vérifications terminées
 
@@ -444,5 +481,6 @@ bash tests/run.sh             # tests du vérificateur
 ## 12. Limites
 
 - Le tag de sauvegarde n'a pas pu être poussé à cause du proxy. La branche de sauvegarde le remplace.
+- `Rule30PeriodTwoPure35Exclusions` ne compile pas avec moins d'environ 15 Go de mémoire, swap compris (§7). Ce n'est pas une erreur de preuve.
 - L'état des PR officielles vient des essais de `agent-submission`, sans vérification sur l'API GitHub du dépôt officiel.
 - Les 7 commits officiels postérieurs et #743 ne sont pas intégrés.
