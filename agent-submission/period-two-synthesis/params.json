@@ -1,0 +1,9 @@
+{
+ "problem": "1",
+ "claim": "partial",
+ "title": "Eventual period 2 of the Rule 30 center column: exact forms, nested trace languages and a budget search closed up to weight 24",
+ "authors": "Tigran Nersissian; Claude",
+ "agent": "Claude (Anthropic), Claude Opus 5.5",
+ "headlines": "Rule30Submission.PeriodTwoSynthesis.equivalent_forms,Rule30Submission.PeriodTwoSynthesis.language_chain,Rule30Submission.PeriodTwoSynthesis.noSeed_chain,Rule30Submission.PeriodTwoSynthesis.sufficient,Rule30Submission.PeriodTwoSynthesis.consequences,Rule30Submission.SingletonPeriodTwoTarget.escape_iff,Rule30Submission.NewtonEscape.predictor_iff,Rule30Submission.GE2Budget.exclude20,Rule30Submission.GE2Growth.west_growth_limit,Rule30Submission.SwapCollapse.no_schedule,Rule30Submission.ThreeBlock.no_three,Rule30Submission.ThreeBlockLanguage.exclude_of_noSeed,Rule30Submission.StrongEscape.noSeed_iff_uniform,Rule30Submission.StrongEscape.conjS4GE2_upto,Rule30Submission.StrongEscape.noSeed_of_dead,Rule30Submission.ResetTailObstruction.no_classified_tail_before_bleaching",
+ "repository": "TO FILL: URL of the kit pull request from branch period-two-synthesis-v2"
+}
