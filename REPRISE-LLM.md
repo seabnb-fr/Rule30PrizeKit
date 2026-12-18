@@ -106,6 +106,8 @@ Deux modules ajoutés, listés dans [modules.txt](experiments/period2/modules.tx
 
 - *Moitié droite pilotée.* La vraie moitié droite à T = 50, 100, 200, 400, pilotée par un centre alterné pendant 20 000 ticks, garde une colonne 1 non périodique (densité ≈ 0,41). Le théorème de Jen ne s’applique donc pas par ce côté.
 - *Contrainte poussée vers la gauche.* Sous la demi-ligne à mur nul, la contrainte « trace noire aux ticks impairs » se transporte exactement : colonnes 0 et 1 jamais blanches ensemble, colonne 2 constante par paires, colonne 3 avec c3(2i) = c3(2i−3) ∧ c3(2i−1). La fenêtre de la contrainte grossit ensuite (environ 9 cellules à la colonne 7, au moins 24 à la colonne 12). Aucun certificat de largeur bornée n’apparaît.
+- *Bord du motif réel.* Près du bord gauche de la graine réelle, les diagonales sont périodiques (observé jusqu’au temps 1 500 : périodes 1, 1, 1, 2, 1, 2, 2, 1, 4, puis 4 et 2, puis 8 vers la profondeur 29 ; non démontré au-delà du kit). Elles ne servent pas : la cellule (t, −t+i), à distance i du bord, ne voit le centre qu’aux temps s ≤ i (cône de lumière). Elle ignore donc si le centre alterne plus tard. Avec `Rule30Realization.seed_perturbation` (le bord lointain n’agit que par la blancheur au-delà du bord) et `Rule30Realization.barrier` (permutativité à gauche, bord et théorème de Jen ne suffisent pas pour les règles 90, 150 et 210), une preuve pour la graine réelle doit porter sur la région centrale, avec le `or` propre à la règle 30 et la finitude des deux moitiés. Raisonnement non formalisé.
+- *Pilote cohérent.* La colonne centrale réelle est l’unique suite c telle que les deux demi-lignes vides pilotées par c restent cohérentes avec c (`Rule30Realization.column_realizable_unique`). Exclure la période 2 revient à montrer qu’aucun pilote p·(10)^∞ n’est cohérent à tout temps ; quantifier sur tous les préfixes p ne perd rien, la cohérence sur [0, |p|[ forçant p à être le vrai préfixe. C’est équivalent au but, pas plus facile. Non formalisé.
 - *Survie des graines.* Recherche exhaustive en C (GE2 et les 30 mots) : aucune graine de largeur W ≤ 160 ne survit, et toutes meurent avant le tick ≈ 1,15·W (W = 160 : 4 961 675 candidates au tick W, dernière mort au tick 184). Calcul non certifié.
 
 ### Mise aux conventions du kit
@@ -200,6 +202,7 @@ Ajouter `--fresh` à verify.py pour réélaborer chaque source après le build. 
 | 3da8040 | Conventions du catalogue, voir « Mise aux conventions du kit ». |
 | 13e286f | Module de synthèse Rule30PeriodTwoSynthesis. |
 | 0149e47 | Docstring autonome de SwapCoverData et branche `period-two-synthesis-v2`. |
-| suivant | Rule30StrongEscape : réductions de `NoSeed` et `ConjS4GE2` certifiée jusqu’au poids 24. Rule30SwapCover fusionné dans Rule30SwapCoverSound. Branche `period-two-synthesis-v2` refaite (7164641). |
+| 530301b | Rule30StrongEscape : réductions de `NoSeed` et `ConjS4GE2` certifiée jusqu’au poids 24. Rule30SwapCover fusionné dans Rule30SwapCoverSound. Branche `period-two-synthesis-v2` refaite (7164641). |
+| suivant | Voie de la graine réelle : bord gelé et pilote cohérent, notes sans résultat Lean. |
 
 Les anciens patchs cumulatifs se recouvrent. Ne pas les appliquer sur cette branche. Pour reprendre, utiliser directement le dépôt fourni ou appliquer le dernier patch cumulatif une seule fois à la base indiquée. La documentation et les scripts de reprise sont dans le commit suivant 72e0eb8.
