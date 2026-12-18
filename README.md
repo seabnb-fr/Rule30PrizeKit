@@ -1,5 +1,7 @@
 # Rule 30 Prize kit
 
+> **Local research branch** · [Reprise LLM et état des preuves de période 2](REPRISE-LLM.md) · [Lean signatures](experiments/period2/signatures.txt)
+
 This is the reference Lean environment for submissions to the [Wolfram Rule 30 Prizes](https://rule30prize.org/). The verifier checks every submission against exactly this Lake project:
 
 - Lean 4.35.0 and Mathlib `56a005855e`, its `v4.35.0` tag;
